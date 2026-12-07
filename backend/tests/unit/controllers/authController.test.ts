@@ -105,6 +105,40 @@ describe('Auth Controller', () => {
       expect(response.body.message).toContain('La contraseña debe');
     });
 
+    it('CP-001-01 salida 2 (borde/límite): acepta una contraseña que cumple exactamente el mínimo de 8 caracteres del validador', async () => {
+      const userData = testUtils.generateTestUser({
+        email: 'password-boundary@test.com',
+        password: 'Segur1a!' // 8 caracteres: minúscula, mayúscula, número y carácter especial
+      });
+
+      const response = await request(app)
+        .post('/api/v1/auth/register')
+        .send(userData)
+        .expect(201);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.token).toBeDefined();
+    });
+
+    it('CP-001-01 salida 4 (error de infraestructura): responde 500 si falla la conexión a la base de datos durante el registro', async () => {
+      const userData = testUtils.generateTestUser({
+        email: 'db-failure@test.com'
+      });
+
+      const findByEmailSpy = jest.spyOn(User, 'findByEmail').mockImplementationOnce(() => {
+        throw new Error('MongoNetworkError: connection lost');
+      });
+
+      const response = await request(app)
+        .post('/api/v1/auth/register')
+        .send(userData)
+        .expect(500);
+
+      expect(response.body.success).toBe(false);
+
+      findByEmailSpy.mockRestore();
+    });
+
     it('should return 500 when JWT secrets are missing', async () => {
       const originalJwtSecret = process.env.JWT_SECRET;
       const originalRefreshSecret = process.env.JWT_REFRESH_SECRET;
@@ -255,6 +289,23 @@ describe('Auth Controller', () => {
       const userAfterLogin = await User.findOne({ email: 'login@test.com' }).select('+failedLoginAttempts +lockUntil');
       expect(userAfterLogin?.failedLoginAttempts).toBe(0);
       expect(userAfterLogin?.lockUntil).toBeNull();
+    });
+
+    it('CP-001-02 salida 4 (error de infraestructura): responde 500 si falla la verificación de la contraseña durante el login', async () => {
+      const comparePasswordSpy = jest
+        .spyOn(User.prototype as any, 'comparePassword')
+        .mockImplementationOnce(() => {
+          throw new Error('bcrypt hashing service unavailable');
+        });
+
+      const response = await request(app)
+        .post('/api/v1/auth/login')
+        .send({ email: 'login@test.com', password: 'Password123!' })
+        .expect(500);
+
+      expect(response.body.success).toBe(false);
+
+      comparePasswordSpy.mockRestore();
     });
   });
 

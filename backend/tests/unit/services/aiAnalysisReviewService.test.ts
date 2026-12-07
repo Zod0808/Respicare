@@ -17,6 +17,10 @@
  *   [8] Ajusta diagnostico y urgencia corregidos por el medico
  *   [9] Permite que un usuario con rol admin revise la prediccion
  *   [10] No crea alerta si el analisis no tiene patientId asociado
+ *   [11] CP-007-01/02 salida 4 (error de infraestructura): si AIAnalysisModel.findById
+ *        falla por un error de BD/infraestructura, reviewPrediction no lo atrapa -- se
+ *        propaga tal cual al caller, ya que el metodo no tiene try/catch propio. Es ese
+ *        caller (asyncHandler -> errorHandler) quien lo normaliza a un 500 controlado.
  */
 
 import { aiAnalysisReviewService } from '../../../src/services/aiAnalysisReviewService';
@@ -300,6 +304,16 @@ describe('aiAnalysisReviewService', () => {
       await aiAnalysisReviewService.reviewPrediction('analysis-1', 'approved', 'doctor-1', undefined, signature);
 
       expect(alertService.createAlert).not.toHaveBeenCalled();
+    });
+
+    it('CP-007 salida 4: propaga sin atrapar un error de infraestructura al consultar el análisis', async () => {
+      (UserModel.findById as jest.Mock).mockResolvedValue(buildDoctor());
+      const dbError = new Error('MongoNetworkError: connection lost');
+      (AIAnalysisModel.findById as jest.Mock).mockRejectedValue(dbError);
+
+      await expect(
+        aiAnalysisReviewService.reviewPrediction('analysis-1', 'approved', 'doctor-1', undefined, signature)
+      ).rejects.toBe(dbError);
     });
   });
 });

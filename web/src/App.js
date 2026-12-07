@@ -37,6 +37,7 @@ const EmergencyPage        = lazy(() => import('./pages/EmergencyPage'));
 const LabResultsPage       = lazy(() => import('./pages/LabResultsPage'));
 const AdminPage            = lazy(() => import('./pages/AdminPage'));
 const PatientMonitoringPage = lazy(() => import('./pages/PatientMonitoringPage'));
+const DoctorReviewPage      = lazy(() => import('./pages/DoctorReviewPage'));
 
 const STAFF = ['doctor', 'admin'];
 
@@ -83,6 +84,7 @@ function App() {
                     <Route path="/referrals"  element={<ProtectedRoute roles={STAFF}><ReferralsPage /></ProtectedRoute>} />
                     <Route path="/emergency"  element={<ProtectedRoute roles={STAFF}><EmergencyPage /></ProtectedRoute>} />
                     <Route path="/monitoring" element={<ProtectedRoute roles={STAFF}><PatientMonitoringPage /></ProtectedRoute>} />
+                    <Route path="/doctor/dashboard" element={<ProtectedRoute roles={STAFF}><DoctorReviewPage /></ProtectedRoute>} />
 
                     {/* ── Solo admin ────────────────────────────────── */}
                     <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminPage /></ProtectedRoute>} />

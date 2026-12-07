@@ -403,9 +403,27 @@ export const listDoctors = asyncHandler(async (_req: AuthenticatedRequest, res: 
   res.status(200).json(response);
 });
 
-// Buscar pacientes por nombre (solo personal clínico, para flujos como derivaciones)
+// Buscar pacientes por nombre, o resolver nombres a partir de una lista de IDs
+// (solo personal clínico, para flujos como derivaciones y el panel de revisión de IA)
 export const searchPatients = asyncHandler(async (req: AuthenticatedRequest, res: Response) => {
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  const idsParam = typeof req.query.ids === 'string' ? req.query.ids.trim() : '';
+
+  if (idsParam) {
+    const ids = idsParam.split(',').map((id) => id.trim()).filter(Boolean).slice(0, 50);
+    const patients = await User.findByRole('patient');
+    const data = patients
+      .filter((p) => ids.includes(String(p._id)))
+      .map((p) => ({ _id: p._id, name: p.name }));
+
+    const response: ApiResponse = {
+      success: true,
+      message: 'Pacientes obtenidos exitosamente',
+      data,
+    };
+    res.status(200).json(response);
+    return;
+  }
 
   if (q.length < 2) {
     const response: ApiResponse = {

@@ -21,6 +21,7 @@ import aiIntegrationService, { SymptomAnalysisRequest, SymptomVitalsInput } from
 import MedicalHistory from '../models/MedicalHistory';
 import AIAnalysisModel from '../models/AIAnalysis';
 import WearableData from '../models/WearableData';
+import { captureMessage } from '../utils/sentry';
 
 // Sprint 13: los vitales de wearables solo se consideran "frescos" si fueron
 // sincronizados dentro de esta ventana relativa al momento del análisis de síntomas.
@@ -202,12 +203,20 @@ export const analyzeSymptomsML = asyncHandler(async (req: AuthenticatedRequest, 
         patientId,
         error: persistError.message
       });
+      // El análisis de IA ya se respondió al cliente, pero sin persistirlo nunca
+      // llegará al panel de revisión médica (RF-007). Se reporta a Sentry para que
+      // no quede como una pérdida de trazabilidad silenciosa.
+      captureMessage('Análisis de IA no persistido para revisión médica (RF-007)', 'error', {
+        patientId,
+        disease: mlResult.disease,
+        error: persistError.message
+      });
     }
 
     const response: ApiResponse = {
       success: true,
       message: 'Análisis ML de síntomas completado exitosamente',
-      data: { ...mlResult, aiAnalysisId }
+      data: { ...mlResult, aiAnalysisId, reviewQueued: !!aiAnalysisId }
     };
 
     res.status(200).json(response);

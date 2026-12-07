@@ -1,0 +1,246 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   AIAnalysisReview — detail/review panel for the doctor's AI-analysis review
+   list. Extends the shared "Clinical Breath" variables (--rc-*) declared on
+   the surrounding .clinical-page; adds only what clinical.css doesn't cover
+   (detail panel, decision form) so it stays visually consistent.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.ai-review-row {
+  cursor: pointer;
+}
+
+.ai-review-row--selected {
+  background: rgba(16, 60, 55, 0.06);
+}
+
+.ai-review-detail {
+  max-width: 1200px;
+  margin: 20px auto 0 auto;
+  background: #fffaf2;
+  border-radius: 2px 20px 20px 20px;
+  box-shadow: 0 14px 30px -18px rgba(16, 60, 55, 0.18);
+  padding: 22px 26px;
+}
+
+.ai-review-detail__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ai-review-detail__header h2 {
+  font-family: var(--rc-font-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--rc-petrol-ink);
+  margin: 0;
+}
+
+.ai-review-close {
+  background: none;
+  border: none;
+  color: rgba(21, 36, 32, 0.55);
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ai-review-section {
+  margin-bottom: 18px;
+}
+
+.ai-review-section h4 {
+  font-family: var(--rc-font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(21, 36, 32, 0.55);
+  margin: 0 0 8px 0;
+}
+
+.ai-review-symptoms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-review-symptoms li {
+  background: rgba(16, 60, 55, 0.08);
+  color: var(--rc-petrol);
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.ai-review-diagnosis {
+  border: 1px solid var(--rc-paper-dim);
+  border-radius: 2px 14px 14px 14px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.ai-review-diagnosis__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  color: var(--rc-petrol-ink);
+  margin-bottom: 6px;
+}
+
+.ai-review-diagnosis ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  color: rgba(21, 36, 32, 0.75);
+  font-size: 0.9rem;
+}
+
+.ai-review-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ai-review-actions button {
+  font-family: var(--rc-font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.ai-review-actions button:hover {
+  opacity: 0.85;
+}
+
+.ai-review-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-review-btn--approve {
+  background: var(--rc-petrol);
+  color: var(--rc-paper);
+}
+
+.ai-review-btn--reject {
+  background: rgba(179, 38, 30, 0.14);
+  color: #8a2f10;
+}
+
+.ai-review-btn--adjust {
+  background: rgba(217, 104, 63, 0.14);
+  color: var(--rc-clay);
+}
+
+.ai-review-form {
+  margin-top: 16px;
+  border-top: 1px solid var(--rc-paper-dim);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-review-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(21, 36, 32, 0.65);
+  margin-bottom: 4px;
+}
+
+.ai-review-field input,
+.ai-review-field select,
+.ai-review-field textarea {
+  width: 100%;
+  font-family: var(--rc-font-body);
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border: 1px solid var(--rc-paper-dim);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--rc-ink);
+  box-sizing: border-box;
+}
+
+.ai-review-field textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.ai-review-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.ai-review-submit {
+  background: var(--rc-petrol);
+  color: var(--rc-paper);
+}
+
+.ai-review-cancel {
+  background: rgba(21, 36, 32, 0.08);
+  color: rgba(21, 36, 32, 0.65);
+}
+
+.ai-review-success {
+  max-width: 1200px;
+  margin: 0 auto 20px auto;
+  background: rgba(16, 60, 55, 0.1);
+  color: var(--rc-petrol-ink);
+  border-left: 3px solid var(--rc-petrol);
+  border-radius: 2px 10px 10px 2px;
+  padding: 14px 18px;
+  font-weight: 500;
+}
+
+.theme-dark .ai-review-row--selected {
+  background: rgba(240, 166, 119, 0.08);
+}
+
+.theme-dark .ai-review-detail {
+  background: #1a2c27;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.5);
+}
+
+.theme-dark .ai-review-detail__header h2 {
+  color: var(--rc-clay-soft);
+}
+
+.theme-dark .ai-review-symptoms li {
+  background: rgba(240, 166, 119, 0.12);
+  color: var(--rc-clay-soft);
+}
+
+.theme-dark .ai-review-diagnosis {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-dark .ai-review-diagnosis__title {
+  color: var(--rc-clay-soft);
+}
+
+.theme-dark .ai-review-field input,
+.theme-dark .ai-review-field select,
+.theme-dark .ai-review-field textarea {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f0e9da;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.theme-dark .ai-review-success {
+  background: rgba(240, 166, 119, 0.1);
+  color: var(--rc-clay-soft);
+}

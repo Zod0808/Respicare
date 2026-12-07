@@ -217,5 +217,178 @@ describe('AI Analysis Review Endpoints Integration', () => {
         })
         .expect(403);
     });
+
+    it('CP-007 salida 4 (error de infraestructura): responde 500 controlado si falla la consulta a BD', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+      const findByIdSpy = jest
+        .spyOn(AIAnalysisModel, 'findById')
+        .mockRejectedValueOnce(new Error('MongoNetworkError: connection lost'));
+
+      const response = await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'approved',
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+        })
+        .expect(500);
+
+      expect(response.body.success).toBe(false);
+      expect(response.body.error.code).toBe('SERVER_ERROR');
+
+      findByIdSpy.mockRestore();
+      const persisted = await AIAnalysisModel.findById(analysis._id);
+      expect(persisted?.review?.status).toBeUndefined();
+    });
+
+    it('CP-007-03 (valores límite): comments con exactamente 2000 caracteres (límite máximo) es aceptado', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'approved',
+          comments: 'a'.repeat(2000),
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+        })
+        .expect(200);
+    });
+
+    it('CP-007-04 (valores límite): comments con 2001 caracteres (uno por encima del límite) es rechazado', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'approved',
+          comments: 'a'.repeat(2001),
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+        })
+        .expect(400);
+    });
+
+    it('CP-007-05 (valores límite): adjustedDiagnosis con exactamente 200 caracteres (límite máximo) es aceptado', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'adjusted',
+          adjustedDiagnosis: 'd'.repeat(200),
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+        })
+        .expect(200);
+    });
+
+    it('CP-007-06 (valores límite): adjustedDiagnosis con 201 caracteres (uno por encima del límite) es rechazado', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'adjusted',
+          adjustedDiagnosis: 'd'.repeat(201),
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+        })
+        .expect(400);
+    });
+
+    it('CP-007-07 (elementos inválidos — partición): decision con un valor fuera del enum permitido es rechazada', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'pending',
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+        })
+        .expect(400);
+    });
+
+    it('CP-007-08 (elementos inválidos — partición): signature.signatureMethod con un valor fuera del enum permitido es rechazada', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'approved',
+          signature: { signatureData: 'firma-base64', signatureMethod: 'fax' },
+        })
+        .expect(400);
+    });
+
+    it('CP-007-09 (reglas de negocio — dependencia de datos no declarada): un campo no reconocido en el body es rechazado por checkExactBody', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'approved',
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+          camposNoReconocidos: 'valor-inesperado',
+        })
+        .expect(400);
+    });
+
+    it('CP-007-10 (reglas de negocio — combinación válida): un ajuste con solo adjustedUrgency (sin adjustedDiagnosis) es aceptado', async () => {
+      const analysis = await AIAnalysisModel.create(buildAnalysisData());
+
+      const response = await request(app)
+        .post(`/api/v1/ai-analysis/${analysis._id}/review`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'adjusted',
+          adjustedUrgency: 'critical',
+          signature: { signatureData: 'firma-base64', signatureMethod: 'typed' },
+        })
+        .expect(200);
+
+      expect(response.body.data.review.adjustedUrgency).toBe('critical');
+      expect(response.body.data.review.adjustedDiagnosis).toBeUndefined();
+    });
+
+    it('CP-007-11 (ID inválido — borde): un :id que no es un ObjectId válido es rechazado antes de llegar al servicio', async () => {
+      await request(app)
+        .post('/api/v1/ai-analysis/no-es-un-object-id/review')
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .send({
+          decision: 'approved',
+          signature: { signatureData: 'firma-base64', signatureMethod: 'digital' },
+        })
+        .expect(400);
+    });
+  });
+
+  describe('GET /api/v1/ai-analysis/pending — paginación (valores límite)', () => {
+    it('CP-007-12 (borde): limit=1 retorna un único resultado aunque existan más análisis pendientes', async () => {
+      await AIAnalysisModel.create(buildAnalysisData());
+      await AIAnalysisModel.create(buildAnalysisData());
+
+      const response = await request(app)
+        .get('/api/v1/ai-analysis/pending?limit=1')
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .expect(200);
+
+      expect(response.body.data).toHaveLength(1);
+      expect(response.body.pagination.total).toBe(2);
+      expect(response.body.pagination.totalPages).toBe(2);
+    });
+
+    it('CP-007-13 (dependencia de datos — colección vacía): sin análisis pendientes retorna data vacía y total 0, no un error', async () => {
+      const response = await request(app)
+        .get('/api/v1/ai-analysis/pending')
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .expect(200);
+
+      expect(response.body.data).toEqual([]);
+      expect(response.body.pagination.total).toBe(0);
+    });
   });
 });
