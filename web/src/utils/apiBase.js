@@ -44,7 +44,7 @@ const maybeRewriteForBrowser = (rawUrl, fallbackPort) => {
 // (e.g. a `npm start` without a local backend). Rotated alongside the
 // Cloudflare quick tunnel — see `chore(infra): rotate Cloudflare tunnel URL`
 // commits for the sibling updates (backend CORS, mobile .env, capacitor).
-export const DEFAULT_BACKEND_URL = 'https://vhs-significantly-furniture-complicated.trycloudflare.com';
+export const DEFAULT_BACKEND_URL = 'https://handles-objects-tackle-roster.trycloudflare.com';
 export const DEFAULT_AI_URL = `${DEFAULT_BACKEND_URL}/ai`;
 
 const resolveBackendBase = () => {

@@ -24,7 +24,7 @@ const config: CapacitorConfig = {
 
     // ── DESARROLLO: descomentar para live reload ────────────────────────
     // url: 'http://10.0.2.2:8083',   // emulador Android
-    // url: 'https://vhs-significantly-furniture-complicated.trycloudflare.com',  // tunnel Cloudflare
+    // url: 'https://handles-objects-tackle-roster.trycloudflare.com',  // tunnel Cloudflare
     // cleartext: true,
 
     // Tiempo máximo de carga antes de mostrar error (ms)
