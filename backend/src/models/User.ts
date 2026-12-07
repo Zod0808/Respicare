@@ -86,6 +86,10 @@ const UserSchema = new Schema<UserDocument>({
     type: Date,
     default: null,
     select: false
+  },
+  dataConsentAcceptedAt: {
+    type: Date,
+    default: null
   }
 }, {
   timestamps: true,

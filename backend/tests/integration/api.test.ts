@@ -109,7 +109,8 @@ describe('API Integration Tests', () => {
         name: 'New User',
         email: uniqueEmail('newuser'),
         password: STRONG_PASSWORD,
-        role: 'patient'
+        role: 'patient',
+        dataConsentAccepted: true
       };
 
       const registerResponse = await request(app)

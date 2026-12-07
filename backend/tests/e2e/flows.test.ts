@@ -61,7 +61,8 @@ describe('E2E Tests - Flujos Completos', () => {
         email: uniqueEmail('flow-patient'),
         password: STRONG_PASSWORD,
         role: 'patient',
-        phone: '+51987654321'
+        phone: '+51987654321',
+        dataConsentAccepted: true
       };
 
       const registerResponse = await request(app)
@@ -651,7 +652,8 @@ describe('E2E Tests - Flujos Completos', () => {
         name: 'Usuario Token',
         email: uniqueEmail('token-user'),
         password: STRONG_PASSWORD,
-        role: 'patient'
+        role: 'patient',
+        dataConsentAccepted: true
       };
 
       const registerResponse = await request(app)
@@ -812,7 +814,8 @@ describe('E2E Tests - Flujos Completos', () => {
         email: uniqueEmail('perfil'),
         password: STRONG_PASSWORD,
         role: 'patient',
-        phone: '+51987654321'
+        phone: '+51987654321',
+        dataConsentAccepted: true
       };
 
       const registerResponse = await request(app)
@@ -1070,7 +1073,8 @@ describe('E2E Tests - Flujos Completos', () => {
         name: 'Usuario Multi-dispositivo',
         email: uniqueEmail('multidevice'),
         password: STRONG_PASSWORD,
-        role: 'patient'
+        role: 'patient',
+        dataConsentAccepted: true
       };
 
       const registerResponse = await request(app)
@@ -1138,7 +1142,8 @@ describe('E2E Tests - Flujos Completos', () => {
         name: 'Lucía Fernández',
         email: uniqueEmail('flow-edu-patient'),
         password: STRONG_PASSWORD,
-        role: 'patient'
+        role: 'patient',
+        dataConsentAccepted: true
       };
 
       const registerResponse = await request(app)
@@ -1228,7 +1233,8 @@ describe('E2E Tests - Flujos Completos', () => {
         name: 'Marco Salas',
         email: uniqueEmail('flow-geo-patient'),
         password: STRONG_PASSWORD,
-        role: 'patient'
+        role: 'patient',
+        dataConsentAccepted: true
       };
 
       const registerResponse = await request(app)

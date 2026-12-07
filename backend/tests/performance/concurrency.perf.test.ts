@@ -248,6 +248,7 @@ describe('Concurrencia — Escrituras Paralelas (sin Race Conditions)', () => {
             email: sharedEmail,
             password: STRONG_PASSWORD,
             role: 'patient',
+            dataConsentAccepted: true,
           })
       )
     );

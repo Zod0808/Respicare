@@ -37,11 +37,14 @@ const renderRegister = (authOverrides = {}) => {
 
 // El autorregistro público solo crea pacientes: no hay selector de rol
 // (médico/admin se crean desde el panel de administración).
-const fillForm = ({ name = 'Juan Pérez', email = 'j@test.com', password = 'Secure1!', confirm = 'Secure1!' } = {}) => {
+const fillForm = ({ name = 'Juan Pérez', email = 'j@test.com', password = 'Secure1!', confirm = 'Secure1!', acceptConsent = true } = {}) => {
   fireEvent.change(screen.getByLabelText(/nombre completo/i), { target: { value: name } });
   fireEvent.change(screen.getByLabelText(/correo electrónico/i), { target: { value: email } });
   fireEvent.change(screen.getByLabelText(/^contraseña/i), { target: { value: password } });
   fireEvent.change(screen.getByLabelText(/confirmar contraseña/i), { target: { value: confirm } });
+  if (acceptConsent) {
+    fireEvent.click(screen.getByRole('checkbox'));
+  }
 };
 
 describe('RegisterPage', () => {
@@ -126,10 +129,20 @@ describe('RegisterPage', () => {
     fireEvent.submit(screen.getByLabelText(/confirmar contraseña/i).closest('form'));
 
     await waitFor(() => {
-      expect(mockRegister).toHaveBeenCalledWith('Juan Pérez', 'j@test.com', 'Secure1!');
+      expect(mockRegister).toHaveBeenCalledWith('Juan Pérez', 'j@test.com', 'Secure1!', 'patient', true);
     });
     // El autorregistro siempre crea un paciente, así que el destino es '/'.
     expect(mockNavigate).toHaveBeenCalledWith('/', { replace: true });
+  });
+
+  it('shows error when consent checkbox is not accepted', async () => {
+    renderRegister();
+    fillForm({ acceptConsent: false });
+    fireEvent.submit(screen.getByLabelText(/confirmar contraseña/i).closest('form'));
+
+    await waitFor(() =>
+      expect(screen.getByRole('alert')).toHaveTextContent(/aceptar el consentimiento/i)
+    );
   });
 
   // ── registration error ────────────────────────────────────────────────────

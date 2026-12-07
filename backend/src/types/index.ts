@@ -22,6 +22,7 @@ export interface User {
   lastLogin?: Date;
   failedLoginAttempts?: number;
   lockUntil?: Date | null;
+  dataConsentAcceptedAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -358,6 +359,7 @@ export interface RegisterRequest {
   email: string;
   password: string;
   role: 'patient' | 'doctor' | 'admin';
+  dataConsentAccepted: boolean;
 }
 
 export interface AuthResponse {

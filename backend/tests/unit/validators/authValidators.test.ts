@@ -37,6 +37,7 @@ describe('authValidators', () => {
       email: 'maria@example.com',
       password: 'Password1!',
       role: 'patient',
+      dataConsentAccepted: true,
     };
 
     it('acepta datos válidos completos', () => {
@@ -45,9 +46,21 @@ describe('authValidators', () => {
     });
 
     it('role por defecto es patient cuando no se proporciona', () => {
-      const { value, error } = validate(registerSchema, { name: valid.name, email: valid.email, password: valid.password });
+      const { value, error } = validate(registerSchema, { name: valid.name, email: valid.email, password: valid.password, dataConsentAccepted: true });
       expect(error).toBeUndefined();
       expect(value.role).toBe('patient');
+    });
+
+    it('falla sin dataConsentAccepted', () => {
+      const { error } = validate(registerSchema, { ...valid, dataConsentAccepted: undefined });
+      expect(error).toBeDefined();
+      expect(error!.details.some(d => d.message.includes('consentimiento'))).toBe(true);
+    });
+
+    it('falla con dataConsentAccepted en false', () => {
+      const { error } = validate(registerSchema, { ...valid, dataConsentAccepted: false });
+      expect(error).toBeDefined();
+      expect(error!.details.some(d => d.message.includes('consentimiento'))).toBe(true);
     });
 
     it('falla sin name', () => {

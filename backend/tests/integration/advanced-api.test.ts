@@ -192,7 +192,8 @@ describe('Advanced API Integration Tests', () => {
           name: `User ${i}`,
           email: uniqueEmail(`user${i}`),
           password: STRONG_PASSWORD,
-          role: 'patient'
+          role: 'patient',
+          dataConsentAccepted: true
         };
 
         promises.push(

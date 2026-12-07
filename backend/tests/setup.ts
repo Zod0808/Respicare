@@ -286,6 +286,7 @@ export const testUtils = {
     email: 'test@example.com',
     password: 'Password123!',
     role: 'patient',
+    dataConsentAccepted: true,
     ...overrides
   }),
   

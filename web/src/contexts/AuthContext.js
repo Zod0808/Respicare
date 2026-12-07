@@ -126,8 +126,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   // Registra un nuevo usuario y arranca la sesión igual que login().
-  const register = async (name, email, password, role = 'patient') => {
-    const res = await axios.post(`${API_BASE}/auth/register`, { name, email, password, role }, { timeout: AUTH_TIMEOUT });
+  const register = async (name, email, password, role = 'patient', dataConsentAccepted = false) => {
+    const res = await axios.post(`${API_BASE}/auth/register`, { name, email, password, role, dataConsentAccepted }, { timeout: AUTH_TIMEOUT });
     const { token: t, user: u } = res.data.data;
     persistToken(t);
     persistUser(u);

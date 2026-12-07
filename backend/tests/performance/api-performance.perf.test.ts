@@ -178,6 +178,7 @@ describe('Performance — Auth Endpoints', () => {
           email: uniqueEmail('reg'),
           password: STRONG_PASSWORD,
           role: 'patient',
+          dataConsentAccepted: true,
         });
       expect([200, 201, 400]).toContain(res.status);
     });

@@ -39,6 +39,13 @@ export const registerSchema = Joi.object({
     .default('patient')
     .messages({
       'any.only': 'El rol debe ser patient, doctor o admin'
+    }),
+  dataConsentAccepted: Joi.boolean()
+    .valid(true)
+    .required()
+    .messages({
+      'any.only': 'Debes aceptar el consentimiento de tratamiento de datos para registrarte',
+      'any.required': 'Debes aceptar el consentimiento de tratamiento de datos para registrarte'
     })
 });
 

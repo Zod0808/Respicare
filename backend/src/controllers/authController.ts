@@ -68,7 +68,8 @@ export const register = asyncHandler(async (req: Request<{}, ApiResponse<AuthRes
     name,
     email,
     password,
-    role
+    role,
+    dataConsentAcceptedAt: new Date()
   }) as UserDocument;
 
   // Generar tokens

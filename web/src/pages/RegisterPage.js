@@ -31,6 +31,7 @@ const RegisterPage = () => {
   });
   const [showPwd, setShowPwd]         = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [error, setError]             = useState('');
   const [loading, setLoading]         = useState(false);
 
@@ -78,10 +79,14 @@ const RegisterPage = () => {
       setError('La contraseña debe contener al menos un carácter especial (ej: !@#$%).');
       return;
     }
+    if (!consentAccepted) {
+      setError('Debes aceptar el consentimiento de tratamiento de datos para registrarte.');
+      return;
+    }
     setError('');
     setLoading(true);
     try {
-      await register(form.name, form.email, form.password);
+      await register(form.name, form.email, form.password, 'patient', consentAccepted);
       navigate('/', { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Error al registrarse. Intenta de nuevo.');
@@ -230,6 +235,41 @@ const RegisterPage = () => {
                   <EyeIcon open={showConfirm} />
                 </button>
               </div>
+            </div>
+
+            {/* Consentimiento informado de tratamiento de datos — obligatorio
+                para autorregistrarse (requisito previo a pruebas con público
+                general/médicos: RF-001 ahora exige esta aceptación). */}
+            <div className="login-field">
+              <label htmlFor="reg-consent" style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontWeight: 400 }}>
+                <input
+                  id="reg-consent"
+                  type="checkbox"
+                  checked={consentAccepted}
+                  onChange={(e) => setConsentAccepted(e.target.checked)}
+                  required
+                  style={{ marginTop: '0.2rem' }}
+                />
+                <span>
+                  He leído y acepto el{' '}
+                  <strong>consentimiento informado y tratamiento de datos</strong>: mis
+                  datos de salud serán usados para el análisis de síntomas asistido por
+                  IA de RespiCare y, de forma anonimizada, para fines de investigación
+                  académica del proyecto.
+                </span>
+              </label>
+              <details style={{ marginTop: '0.4rem', fontSize: '0.85rem' }}>
+                <summary>Ver detalle del tratamiento de datos</summary>
+                <p>
+                  RespiCare recopila los síntomas, antecedentes y señales de
+                  dispositivos wearables que registres para generar un análisis
+                  orientativo mediante modelos de IA; este análisis no sustituye un
+                  diagnóstico médico profesional. Tus datos se almacenan cifrados y solo
+                  son accesibles por ti y por el personal médico que te atiende. Puedes
+                  revocar este consentimiento o solicitar la eliminación de tus datos en
+                  cualquier momento desde tu perfil o escribiendo al equipo del proyecto.
+                </p>
+              </details>
             </div>
 
             <button type="submit" disabled={loading} className="login-btn">

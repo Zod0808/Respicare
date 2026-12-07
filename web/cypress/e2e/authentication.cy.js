@@ -111,6 +111,7 @@ describe('Authentication E2E Tests', () => {
       cy.get('#reg-email').type('newuser@example.com');
       cy.get('#reg-password').type('Password123!');
       cy.get('#reg-confirm').type('Password123!');
+      cy.get('#reg-consent').click();
       cy.contains('button', /crear cuenta/i).click();
 
       cy.wait('@registerRequest');
