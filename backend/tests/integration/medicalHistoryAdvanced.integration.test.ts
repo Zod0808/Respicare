@@ -198,6 +198,63 @@ describe('Medical History Controller Advanced Integration', () => {
       .set('Authorization', `Bearer ${doctorToken}`)
       .expect(400);
   });
+
+  it('CP-008-01 salida 2 (borde/límite): preserva el orden cronológico descendente al cruzar el límite de página', async () => {
+    const baseDate = new Date();
+    const extraHistories = [];
+    for (let index = 4; index < 11; index++) {
+      extraHistories.push({
+        patientId: new mongoose.Types.ObjectId(),
+        doctorId: new mongoose.Types.ObjectId(doctor._id),
+        patientName: `Paciente ${index}`,
+        age: 30 + index,
+        diagnosis: `Diagnóstico ${index}`,
+        symptoms: [{ name: 'tos', severity: 'moderate', duration: '2 weeks' }],
+        description: 'Historia avanzada',
+        date: new Date(baseDate.getTime() - index * 86400000)
+      });
+    }
+    await MedicalHistory.insertMany(extraHistories);
+
+    const pageOne = await request(app)
+      .get('/api/v1/medical-histories')
+      .query({ page: 1, limit: 10 })
+      .set('Authorization', `Bearer ${doctorToken}`)
+      .expect(200);
+
+    const pageTwo = await request(app)
+      .get('/api/v1/medical-histories')
+      .query({ page: 2, limit: 10 })
+      .set('Authorization', `Bearer ${doctorToken}`)
+      .expect(200);
+
+    expect(pageOne.body.pagination.total).toBe(11);
+    expect(pageOne.body.data).toHaveLength(10);
+    expect(pageTwo.body.data).toHaveLength(1);
+
+    const lastOfPageOne = new Date(pageOne.body.data[pageOne.body.data.length - 1].date).getTime();
+    const firstOfPageTwo = new Date(pageTwo.body.data[0].date).getTime();
+    expect(lastOfPageOne).toBeGreaterThan(firstOfPageTwo);
+
+    const pageOneIds = pageOne.body.data.map((history: any) => history._id);
+    expect(pageOneIds).not.toContain(pageTwo.body.data[0]._id);
+  });
+
+  it('CP-008-01 salida 4 (error de infraestructura): responde 500 controlado si falla la consulta al listar historias', async () => {
+    const findSpy = jest.spyOn(MedicalHistory, 'find').mockImplementationOnce(() => {
+      throw new Error('MongoNetworkError: connection lost');
+    });
+
+    const response = await request(app)
+      .get('/api/v1/medical-histories')
+      .set('Authorization', `Bearer ${doctorToken}`)
+      .expect(500);
+
+    expect(response.body.success).toBe(false);
+    expect(response.body.error.code).toBe('SERVER_ERROR');
+
+    findSpy.mockRestore();
+  });
 });
 
 

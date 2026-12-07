@@ -216,6 +216,35 @@ describe('AutomaticReportService', () => {
       expect(report.metrics.growthMetrics.alertsGrowth).toBe(50);
     });
 
+    it('CP-010-03 (hallazgo real): getPreviousPeriod ignora reportType — daily/weekly/monthly producen el mismo período anterior para el mismo rango de fechas', async () => {
+      // getPreviousPeriod(period, reportType) recibe reportType pero su cuerpo real
+      // solo usa period.startDate/endDate (duración = endDate-startDate; período
+      // anterior = esa misma duración, inmediatamente antes de startDate). El
+      // parámetro reportType nunca se lee dentro de la función, así que el período
+      // de comparación de growthMetrics es idéntico sin importar si el reporte es
+      // diario, semanal o mensual -- no existe ninguna lógica calendario-aware
+      // (p. ej. "mes calendario anterior") pese a que la firma sugiere lo contrario.
+      const period = {
+        startDate: new Date('2026-04-01T00:00:00.000Z'),
+        endDate: new Date('2026-04-02T00:00:00.000Z'),
+      };
+
+      await automaticReportService.generateReport(buildOptions({ reportType: 'daily', period }));
+      const dailyPreviousPeriodArg = (metricAlertService.getCurrentMetrics as jest.Mock).mock.calls[1][0];
+
+      jest.clearAllMocks();
+      (fs.existsSync as jest.Mock).mockReturnValue(true);
+
+      await automaticReportService.generateReport(buildOptions({ reportType: 'monthly', period }));
+      const monthlyPreviousPeriodArg = (metricAlertService.getCurrentMetrics as jest.Mock).mock.calls[1][0];
+
+      expect(dailyPreviousPeriodArg).toEqual(monthlyPreviousPeriodArg);
+      expect(dailyPreviousPeriodArg).toEqual({
+        startDate: new Date(period.startDate.getTime() - (period.endDate.getTime() - period.startDate.getTime())),
+        endDate: new Date(period.startDate.getTime() - 1),
+      });
+    });
+
     it('calculateGrowth retorna 100 cuando previous=0 y current>0', async () => {
       metricAlertService.getCurrentMetrics
         .mockResolvedValueOnce({
@@ -284,6 +313,43 @@ describe('AutomaticReportService', () => {
       await expect(automaticReportService.generateReport(buildOptions())).rejects.toThrow(
         'metrics down',
       );
+    });
+
+    it('CP-010-02 salida 2 (borde/límite): el filtro de fecha usa $lte en el límite superior del rango', async () => {
+      const options = buildOptions({
+        period: { startDate: new Date('2026-04-01'), endDate: new Date('2026-04-02') },
+      });
+
+      await automaticReportService.generateReport(options);
+
+      // El pipeline de agregación de topDiagnoses y districtDistribution usa
+      // $lte (no $lt) sobre `period.endDate`: un episodio registrado exactamente
+      // en el último instante del rango no se excluye por un error de
+      // comparación de fechas.
+      const aggregateCalls = (MedicalHistory.aggregate as jest.Mock).mock.calls;
+      expect(aggregateCalls.length).toBeGreaterThan(0);
+      for (const [pipeline] of aggregateCalls) {
+        expect(pipeline[0].$match.date).toMatchObject({
+          $gte: options.period.startDate,
+          $lte: options.period.endDate,
+        });
+      }
+    });
+
+    it('CP-010-02 salida 4 (error de infraestructura): timeout de la agregación se degrada a status=failed, no cuelga la respuesta', async () => {
+      (MedicalHistory.aggregate as jest.Mock).mockRejectedValueOnce(
+        new Error('MongoServerError: operation exceeded time limit'),
+      );
+
+      await expect(automaticReportService.generateReport(buildOptions())).rejects.toThrow(
+        /time limit/,
+      );
+
+      const lastInstance = (AutomaticReport as jest.Mock).mock.instances[
+        (AutomaticReport as jest.Mock).mock.instances.length - 1
+      ] as any;
+      expect(lastInstance.status).toBe('failed');
+      expect(lastInstance.save).toHaveBeenCalled();
     });
 
     it('exporta automáticamente cuando autoExport=true (json)', async () => {

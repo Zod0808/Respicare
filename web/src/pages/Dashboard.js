@@ -50,8 +50,9 @@ function Dashboard() {
   const checkServices = useCallback(async () => {
     // Cancelar request anterior si aún está en vuelo
     if (abortRef.current) abortRef.current.abort();
-    abortRef.current = new AbortController();
-    const signal = abortRef.current.signal;
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const signal = controller.signal;
 
     setLoading(true);
     setError(null);
@@ -70,7 +71,12 @@ function Dashboard() {
         setError(err.message);
       }
     } finally {
-      setLoading(false);
+      // Only the most recent invocation should flip loading off - a stale
+      // call aborted by a newer one (e.g. React.StrictMode's double-invoke
+      // in dev) must not clear loading while the real request is pending.
+      if (abortRef.current === controller) {
+        setLoading(false);
+      }
     }
   }, [backendHealthCandidates, aiHealthUrl]);
 

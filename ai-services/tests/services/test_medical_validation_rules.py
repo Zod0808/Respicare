@@ -153,3 +153,48 @@ class TestMedicalValidationRules:
         assert result['urgency_escalation'] is True
         assert len(result['warnings']) == 3
         assert result['confidence_adjustment'] == pytest.approx(0.25)
+
+    def test_CP_005_03_heart_rate_mild_high_threshold_is_defined_but_never_checked(self, validator):
+        """
+        CP-005-03 (hallazgo real): 'heart_rate.mild_high' = 100 esta definido en
+        vitals_thresholds, pero validate_vitals() solo compara contra 'severe_high'
+        (120) con un 'if', sin el 'elif > mild_high' que SI tienen oxygen_saturation
+        y respiratory_rate. Una FC de 110 bpm (por encima del umbral "mild" pero por
+        debajo del "severe") no genera ninguna advertencia ni ajuste de confianza,
+        a diferencia de lo que ocurre con SpO2 y frecuencia respiratoria en el mismo
+        rango "mild". Se documenta como hallazgo, no como fallo bloqueante.
+        """
+        result = validator.validate_vitals({'heart_rate': 110})
+
+        assert result['warnings'] == []
+        assert result['confidence_adjustment'] == pytest.approx(0.0)
+        assert result['urgency_escalation'] is False
+
+    def test_CP_005_04_heart_rate_at_exact_severe_high_boundary_does_not_trigger(self, validator):
+        """CP-005-04 (borde/limite): FC = 120 exacto no dispara advertencia porque la comparacion es '>', no '>='."""
+        result = validator.validate_vitals({'heart_rate': 120})
+
+        assert result['warnings'] == []
+        assert result['confidence_adjustment'] == pytest.approx(0.0)
+
+    def test_CP_005_05_age_at_inclusive_upper_boundary_has_no_warning(self, validator):
+        """CP-005-05 (borde/limite): bronquiolitis con age=2 (limite superior inclusivo de (0,2)) no genera advertencia de edad."""
+        result = validator.validate_prediction(
+            disease='bronquiolitis',
+            symptoms='tos, dificultad respiratoria',
+            age=2,
+        )
+
+        assert not any('típicamente presenta en edad' in warning for warning in result['warnings'])
+        assert result['confidence_adjustment'] == pytest.approx(0.0)
+
+    def test_CP_005_06_age_one_point_past_upper_boundary_triggers_warning(self, validator):
+        """CP-005-06 (valores limite): bronquiolitis con age=3, un punto fuera del limite superior (0,2), SI genera advertencia."""
+        result = validator.validate_prediction(
+            disease='bronquiolitis',
+            symptoms='tos, dificultad respiratoria',
+            age=3,
+        )
+
+        assert any('típicamente presenta en edad' in warning for warning in result['warnings'])
+        assert result['confidence_adjustment'] == pytest.approx(-0.2)

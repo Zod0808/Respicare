@@ -208,6 +208,51 @@ describe('Medical History Controller', () => {
       expect(response.body.pagination.page).toBe(1);
       expect(response.body.pagination.limit).toBe(1);
     });
+
+    it('CP-008-01 (unitaria, aislada): el episodio más reciente aparece primero y el total refleja los episodios previos + 1, sin tocar la base de datos real', async () => {
+      const previousEpisode = {
+        _id: new mongoose.Types.ObjectId(),
+        patientId,
+        doctorId,
+        patientName: 'Test Patient',
+        diagnosis: 'Resfriado común',
+        date: new Date('2026-01-01T08:00:00.000Z')
+      };
+      const newEpisode = {
+        _id: new mongoose.Types.ObjectId(),
+        patientId,
+        doctorId,
+        patientName: 'Test Patient',
+        diagnosis: 'Bronquitis',
+        date: new Date('2026-01-02T08:00:00.000Z')
+      };
+
+      // El controlador delega el orden cronológico a Mongo (sort({date:-1})); esta
+      // prueba aísla la lógica del controlador (armado de filtros, paginación, forma
+      // de la respuesta) devolviendo directamente el orden ya resuelto, sin BD real.
+      const queryChain: any = {
+        sort: jest.fn().mockReturnThis(),
+        skip: jest.fn().mockReturnThis(),
+        limit: jest.fn().mockReturnThis(),
+        populate: jest.fn().mockReturnThis(),
+        lean: jest.fn().mockResolvedValue([newEpisode, previousEpisode])
+      };
+      const findSpy = jest.spyOn(MedicalHistory, 'find').mockReturnValue(queryChain);
+      const countSpy = jest.spyOn(MedicalHistory, 'countDocuments').mockResolvedValue(2);
+
+      const response = await request(app)
+        .get('/api/v1/medical-histories')
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .expect(200);
+
+      expect(response.body.data[0].diagnosis).toBe('Bronquitis');
+      expect(response.body.data[1].diagnosis).toBe('Resfriado común');
+      expect(response.body.pagination.total).toBe(2);
+      expect(queryChain.sort).toHaveBeenCalledWith({ date: -1 });
+
+      findSpy.mockRestore();
+      countSpy.mockRestore();
+    });
   });
 
   describe('GET /api/v1/medical-histories/location', () => {
@@ -249,6 +294,18 @@ describe('Medical History Controller', () => {
 
       expect(response.body.success).toBe(false);
       expect(response.body.message).toContain('Latitud y longitud son requeridas');
+    });
+
+    it('CP-008-03 (valor límite, hallazgo real): radius=0 no restringe a coincidencia exacta — MedicalHistory.findByLocation aplica un piso de 1 km (Math.max(radius, 1)), por lo que una historia a ~550m sigue apareciendo', async () => {
+      const response = await request(app)
+        .get('/api/v1/medical-histories/location')
+        // Punto a ~555m de la historia creada en beforeEach (-17.98, -70.25): 0.005° de latitud ≈ 555m.
+        .query({ latitude: -17.985, longitude: -70.25, radius: 0 })
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.length).toBeGreaterThan(0);
     });
   });
 
@@ -355,6 +412,56 @@ describe('Medical History Controller', () => {
         .get(`/api/v1/medical-histories/${fakeId}`)
         .set('Authorization', `Bearer ${doctorToken}`)
         .expect(404);
+    });
+
+    it('CP-008-02 salida 1 (esperada): bloquea con 403 a un médico que no es el dueño de la historia', async () => {
+      const otherDoctorToken = testUtils.generateTestToken({
+        userId: new mongoose.Types.ObjectId().toString(),
+        role: 'doctor',
+      });
+
+      await request(app)
+        .get(`/api/v1/medical-histories/${medicalHistoryId}`)
+        .set('Authorization', `Bearer ${otherDoctorToken}`)
+        .expect(403);
+    });
+
+    it('CP-008-02: bloquea con 403 al propio paciente de la historia (getMedicalHistoryById solo autoriza por doctorId, nunca por patientId)', async () => {
+      // La historia creada en el beforeEach tiene patientId === patientId (el paciente
+      // de esta prueba), pero el controlador solo compara doctorId con req.user._id --
+      // no existe una rama que compare patientId. Por eso el propio paciente dueño del
+      // registro recibe 403 al consultarlo por id, igual que cualquier otro paciente.
+      await request(app)
+        .get(`/api/v1/medical-histories/${medicalHistoryId}`)
+        .set('Authorization', `Bearer ${patientToken}`)
+        .expect(403);
+    });
+
+    it('CP-008-02 salida 2 (borde/límite): un admin puede ver la historia aunque no sea el doctor dueño', async () => {
+      const response = await request(app)
+        .get(`/api/v1/medical-histories/${medicalHistoryId}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .expect(200);
+
+      expect(response.body.data._id).toBe(medicalHistoryId);
+    });
+
+    it('CP-008-02 salida 4 (error de infraestructura): responde 500 controlado si falla la consulta a BD', async () => {
+      const findByIdSpy = jest
+        .spyOn(MedicalHistory, 'findById')
+        .mockImplementationOnce(() => {
+          throw new Error('MongoNetworkError: connection lost');
+        });
+
+      const response = await request(app)
+        .get(`/api/v1/medical-histories/${medicalHistoryId}`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .expect(500);
+
+      expect(response.body.success).toBe(false);
+      expect(response.body.error.code).toBe('SERVER_ERROR');
+
+      findByIdSpy.mockRestore();
     });
   });
 
@@ -644,6 +751,29 @@ describe('Medical History Controller', () => {
       await request(app)
         .get('/api/v1/medical-histories/date-range?startDate=2024-01-01&endDate=2024-12-31')
         .expect(401);
+    });
+
+    it('CP-008-04 (hallazgo real, dependencia de datos inválida): un rango invertido (startDate posterior a endDate) no es validado — MedicalHistory.findByDateRange usa $gte/$lte literales, por lo que responde 200 con un arreglo vacío en vez de un 400 controlado', async () => {
+      await MedicalHistory.create({
+        patientId: new mongoose.Types.ObjectId(patientId),
+        doctorId: new mongoose.Types.ObjectId(doctorId),
+        patientName: 'Reversed Range Patient',
+        age: 40,
+        diagnosis: 'Asma',
+        symptoms: [{ name: 'tos', severity: 'mild', duration: '2 days' }],
+        date: new Date()
+      });
+
+      const startDate = new Date().toISOString();
+      const endDate = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+
+      const response = await request(app)
+        .get(`/api/v1/medical-histories/date-range?startDate=${startDate}&endDate=${endDate}`)
+        .set('Authorization', `Bearer ${doctorToken}`)
+        .expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data).toEqual([]);
     });
   });
 

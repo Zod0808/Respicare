@@ -206,6 +206,7 @@ router.get(
       severityAgg,
       categoryAgg,
       recentActivity,
+      topDistricts,
     ] = await Promise.all([
       SymptomReport.countDocuments({}),
       SymptomReport.countDocuments({ createdAt: { $gte: last7d } }),
@@ -224,6 +225,29 @@ router.get(
         .limit(10)
         .select({ location: 1, symptoms: 1, category: 1, reportedAt: 1, overallSeverity: 1, createdAt: 1 })
         .lean(),
+      SymptomReport.aggregate([
+        { $match: { 'location.district': { $exists: true, $ne: null } } },
+        {
+          $group: {
+            _id: '$location.district',
+            count: { $sum: 1 },
+            avgSeverity: {
+              $avg: {
+                $switch: {
+                  branches: [
+                    { case: { $eq: ['$overallSeverity', 'high'] }, then: 3 },
+                    { case: { $eq: ['$overallSeverity', 'medium'] }, then: 2 },
+                    { case: { $eq: ['$overallSeverity', 'low'] }, then: 1 },
+                  ],
+                  default: 1,
+                },
+              },
+            },
+          },
+        },
+        { $sort: { count: -1 } },
+        { $limit: 10 },
+      ]),
     ]);
 
     const severityMap: Record<string, string> = { severe: 'high', moderate: 'medium', mild: 'low' };
@@ -244,6 +268,7 @@ router.get(
         severity: normalizedSeverity,
         category: categoryAgg,
       },
+      topDistricts,
       recentActivity: recentActivity.map((r: any) => ({
         severityLevel: severityMap[r.overallSeverity] || 'low',
         location: r.location,

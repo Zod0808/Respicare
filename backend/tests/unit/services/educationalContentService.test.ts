@@ -73,6 +73,17 @@ describe('educationalContentService', () => {
         age: 34,
       });
     });
+
+    it('CP-011-01 salida 4 (error de infraestructura): si falla la consulta a Mongo, el error se propaga y nunca se oculta devolviendo una lista vacía/obsoleta (este servicio no implementa ninguna capa de caché)', async () => {
+      (MedicalHistoryModel.findOne as jest.Mock).mockReturnValue(mockSort(null));
+      (EducationalContentModel.findRelevantFor as jest.Mock).mockRejectedValue(
+        new Error('MongoServerError: connection timed out')
+      );
+
+      await expect(educationalContentService.getPersonalizedContent('user-1')).rejects.toThrow(
+        'MongoServerError: connection timed out'
+      );
+    });
   });
 
   describe('getContentById', () => {
@@ -97,6 +108,100 @@ describe('educationalContentService', () => {
         contentId: 'content-1',
       });
       expect(result).toBe(content);
+    });
+
+    it('CP-011-03 (hallazgo real, ampliación EP/BVA): si falla el registro de la vista, el contador ya fue incrementado y no se revierte (dos escrituras independientes sin transacción)', async () => {
+      const incrementViewCount = jest.fn().mockResolvedValue(undefined);
+      const content = { _id: 'content-1', incrementViewCount };
+      (EducationalContentModel.findOne as jest.Mock).mockResolvedValue(content);
+      (EducationalContentViewModel.create as jest.Mock).mockRejectedValue(
+        new Error('MongoServerError: duplicate key')
+      );
+
+      await expect(educationalContentService.getContentById('content-1', 'user-1')).rejects.toThrow(
+        'MongoServerError: duplicate key'
+      );
+
+      // El incremento de vistas ya se ejecutó y persistió antes del fallo del
+      // segundo write: no hay rollback, por lo que viewCount queda
+      // inconsistente con el historial de actividad (sin registro de esta vista).
+      expect(incrementViewCount).toHaveBeenCalled();
+    });
+
+    it('CP-011-03 (orden de escritura): incrementViewCount se invoca antes de registrar la vista en el historial', async () => {
+      const callOrder: string[] = [];
+      const incrementViewCount = jest.fn().mockImplementation(async () => {
+        callOrder.push('incrementViewCount');
+      });
+      const content = { _id: 'content-1', incrementViewCount };
+      (EducationalContentModel.findOne as jest.Mock).mockResolvedValue(content);
+      (EducationalContentViewModel.create as jest.Mock).mockImplementation(async () => {
+        callOrder.push('EducationalContentViewModel.create');
+      });
+
+      await educationalContentService.getContentById('content-1', 'user-1');
+
+      expect(callOrder).toEqual(['incrementViewCount', 'EducationalContentViewModel.create']);
+    });
+  });
+
+  describe('listContent', () => {
+    it('CP-011-02 salida 4 (error de infraestructura): si falla la consulta filtrada por isActive, el error se propaga y nunca cae en un fallback que exponga contenido en borrador', async () => {
+      const mockFind = {
+        sort: jest.fn().mockReturnValue({
+          exec: jest.fn().mockRejectedValue(new Error('MongoServerError: connection timed out')),
+        }),
+      };
+      (EducationalContentModel.find as jest.Mock).mockReturnValue(mockFind);
+
+      await expect(educationalContentService.listContent({ isActive: false })).rejects.toThrow(
+        'MongoServerError: connection timed out'
+      );
+    });
+
+    it('CP-011-04 (ampliación EP/BVA, sin filtros): llama a find() con un query vacío cuando no se pasan filtros', async () => {
+      (EducationalContentModel.find as jest.Mock).mockReturnValue(mockSort([]));
+
+      await educationalContentService.listContent();
+
+      expect(EducationalContentModel.find).toHaveBeenCalledWith({});
+    });
+
+    it('CP-011-04 (partición: solo category): agrega category al query sin tocar isActive', async () => {
+      (EducationalContentModel.find as jest.Mock).mockReturnValue(mockSort([]));
+
+      await educationalContentService.listContent({ category: 'asma' });
+
+      expect(EducationalContentModel.find).toHaveBeenCalledWith({ category: 'asma' });
+    });
+
+    it('CP-011-04 (valor límite: isActive=false es un valor válido, no "ausencia de filtro")', async () => {
+      (EducationalContentModel.find as jest.Mock).mockReturnValue(mockSort([]));
+
+      await educationalContentService.listContent({ isActive: false });
+
+      // Hallazgo: el servicio usa `typeof filters.isActive === 'boolean'` (no
+      // un chequeo de truthy) precisamente para que `false` sí filtre por
+      // contenido inactivo en vez de comportarse como "sin filtro".
+      expect(EducationalContentModel.find).toHaveBeenCalledWith({ isActive: false });
+    });
+
+    it('CP-011-04 (combinación: category + isActive combinados en el mismo query)', async () => {
+      (EducationalContentModel.find as jest.Mock).mockReturnValue(mockSort([]));
+
+      await educationalContentService.listContent({ category: 'epoc', isActive: true });
+
+      expect(EducationalContentModel.find).toHaveBeenCalledWith({ category: 'epoc', isActive: true });
+    });
+
+    it('CP-011-04 (hallazgo real): listContent no implementa paginación — siempre devuelve todos los documentos que coinciden con el filtro', async () => {
+      const manyDocs = Array.from({ length: 50 }, (_, i) => ({ title: `doc-${i}` }));
+      (EducationalContentModel.find as jest.Mock).mockReturnValue(mockSort(manyDocs));
+
+      const result = await educationalContentService.listContent({ isActive: true });
+
+      expect(EducationalContentModel.find).toHaveBeenCalledWith({ isActive: true });
+      expect(result).toHaveLength(50);
     });
   });
 

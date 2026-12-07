@@ -74,4 +74,32 @@ describe('Health Centers Endpoints Integration', () => {
 
     expect(response.body.data.every((c: any) => c.hasRespiratoryCare)).toBe(true);
   });
+
+  it('CP-012-01 salida 2 (borde/límite): acepta una coordenada exactamente en el límite válido (lat=90, lng=180) sin confundirla con "fuera de rango"', async () => {
+    const response = await request(app)
+      .get('/api/v1/health-centers/nearby?latitude=90&longitude=180')
+      .set('Authorization', `Bearer ${authToken}`)
+      .expect(200);
+
+    expect(response.body.success).toBe(true);
+    expect(Array.isArray(response.body.data)).toBe(true);
+  });
+
+  it('CP-012-02 salida 2 (borde/límite): rechaza con 400 una coordenada apenas fuera del límite válido (lat=90.0001), no solo valores groseramente inválidos', async () => {
+    const response = await request(app)
+      .get('/api/v1/health-centers/nearby?latitude=90.0001&longitude=-70.2444')
+      .set('Authorization', `Bearer ${authToken}`)
+      .expect(400);
+
+    expect(response.body.success).toBe(false);
+  });
+
+  it('CP-012-02 salida 4 (error de infraestructura): una coordenada no numérica es interceptada por la validación de entrada (400), nunca provoca un 500 no controlado al intentar parsearla', async () => {
+    const response = await request(app)
+      .get('/api/v1/health-centers/nearby?latitude=abc&longitude=-70.2444')
+      .set('Authorization', `Bearer ${authToken}`)
+      .expect(400);
+
+    expect(response.body.success).toBe(false);
+  });
 });

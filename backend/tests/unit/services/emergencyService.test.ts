@@ -237,6 +237,55 @@ describe('EmergencyService', () => {
       );
       expect(result).toBeNull();
     });
+
+    it('CP-004-03 (borde/límite): SpO2 = 90 (límite exacto, NO crítico por comparación estricta "<") no dispara emergencia cuando no hay síntoma crítico', async () => {
+      const result = await service.detectEmergencyFromSymptoms(
+        'user-1',
+        'patient-1',
+        ['tos leve'],
+        { oxygenSaturation: 90 },
+        location as any,
+      );
+      expect(result).toBeNull();
+    });
+
+    it('CP-004-04 (valores límite): SpO2 = 89 (un punto por debajo del límite) dispara emergencia por signos vitales críticos aunque no haya síntoma de la lista crítica', async () => {
+      const result = await service.detectEmergencyFromSymptoms(
+        'user-1',
+        'patient-1',
+        ['tos leve'],
+        { oxygenSaturation: 89 },
+        location as any,
+      );
+      expect(result).toBeDefined();
+      expect(result).not.toBeNull();
+    });
+
+    it('CP-004-05 (reglas de negocio — partición por coincidencia exacta de subcadena): una variante similar pero que no contiene exactamente la palabra clave crítica NO dispara emergencia', async () => {
+      // "dificultad para respirar" no contiene la subcadena 'dificultad_respiratoria_severa' de criticalSymptoms
+      const result = await service.detectEmergencyFromSymptoms(
+        'user-1',
+        'patient-1',
+        ['dificultad para respirar'],
+        undefined,
+        location as any,
+      );
+      expect(result).toBeNull();
+    });
+
+    it('CP-004-06 (hallazgo real — dependencia de datos faltante): un síntoma crítico detectado SIN ubicación GPS disponible retorna null, exactamente igual que "no hay emergencia", en vez de señalar que se perdió una emergencia real por falta de datos', async () => {
+      const result = await service.detectEmergencyFromSymptoms(
+        'user-1',
+        'patient-1',
+        ['cianosis'],
+        undefined,
+        undefined,
+      );
+      // Mismo resultado (null) que el caso negativo legítimo de arriba: el llamador
+      // (emergencyController.detectEmergency) no puede distinguir "no es emergencia"
+      // de "era una emergencia crítica pero faltaba el GPS para escalarla".
+      expect(result).toBeNull();
+    });
   });
 
   describe('validateLocation - branches', () => {

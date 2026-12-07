@@ -6,6 +6,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import app from '../../src/index';
 import { testUtils } from '../setup';
+import MedicalHistory from '../../src/models/MedicalHistory';
 
 describe('Automatic Reports Endpoints Integration', () => {
   let adminToken: string;
@@ -182,6 +183,57 @@ describe('Automatic Reports Endpoints Integration', () => {
         .send(buildPayload({ reportType: 'quarterly' }));
 
       expect([400, 500]).toContain(response.status);
+    });
+
+    it('CP-010-01 (hallazgo: el esquema de MedicalHistory no declara location.district) agrega la distribución por distrito sobre datos reales', async () => {
+      const dayStart = new Date('2026-04-01T00:00:00.000Z');
+      const dayEnd = new Date('2026-04-01T23:59:59.999Z');
+
+      await MedicalHistory.create([
+        {
+          patientId: new mongoose.Types.ObjectId().toHexString(),
+          doctorId: new mongoose.Types.ObjectId().toHexString(),
+          diagnosis: 'Bronquitis aguda',
+          date: new Date('2026-04-01T08:00:00.000Z'),
+          location: { district: 'Alto de la Alianza', latitude: -18.0, longitude: -70.2 },
+        },
+        {
+          patientId: new mongoose.Types.ObjectId().toHexString(),
+          doctorId: new mongoose.Types.ObjectId().toHexString(),
+          diagnosis: 'Neumonía',
+          date: new Date('2026-04-01T09:00:00.000Z'),
+          location: { district: 'Alto de la Alianza', latitude: -18.0, longitude: -70.2 },
+        },
+        {
+          patientId: new mongoose.Types.ObjectId().toHexString(),
+          doctorId: new mongoose.Types.ObjectId().toHexString(),
+          diagnosis: 'Asma',
+          date: new Date('2026-04-01T10:00:00.000Z'),
+          location: { district: 'Pocollay', latitude: -17.9, longitude: -70.2 },
+        },
+      ]);
+
+      const response = await request(app)
+        .post('/api/v1/reports/automatic/generate')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          reportType: 'daily',
+          startDate: dayStart.toISOString(),
+          endDate: dayEnd.toISOString(),
+        })
+        .expect(201);
+
+      const { districtDistribution, topDiagnoses } = response.body.data.metrics;
+
+      // Hallazgo real: el sub-esquema `location` de MedicalHistory (src/models/MedicalHistory.ts)
+      // solo declara latitude/longitude/address; al no declarar `district`, Mongoose
+      // (modo strict por defecto) lo descarta al guardar, así que la agregación por
+      // `$location.district` de automaticReportService siempre cae en 'Desconocido',
+      // sin importar el distrito real enviado.
+      expect(districtDistribution).toHaveLength(1);
+      expect(districtDistribution[0].district).toBe('Desconocido');
+      expect(districtDistribution[0].count).toBe(3);
+      expect(topDiagnoses.length).toBe(3);
     });
   });
 

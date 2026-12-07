@@ -22,21 +22,22 @@ const VIEWPORTS = {
   desktopXL: { width: 1440, height: 900, label: 'desktop-1440' },
 };
 
-// Mock base de auth para todas las pruebas visuales
-const mockAuthDoctor = () => {
-  cy.window().then((win) => {
-    win.localStorage.setItem('token', 'visual-test-token');
-    win.localStorage.setItem('userRole', 'doctor');
-    win.localStorage.setItem('userId', '507f1f77bcf86cd799439001');
-  });
-
+// The app reads `auth_token`/`auth_user` from localStorage (contexts/AuthContext.js);
+// it must be set via onBeforeLoad so it's present before the app's JS runs on mount.
+const visitAs = (url, role) => {
   cy.intercept('GET', '**/api/v1/auth/profile', {
     statusCode: 200,
     body: {
       success: true,
-      data: { _id: 'doctor-1', name: 'Dr. Visual Test', email: 'visual@respicare.com', role: 'doctor' },
+      data: { _id: 'visual-test-user', name: 'Visual Test User', email: 'visual@respicare.com', role },
     },
   }).as('getProfile');
+
+  cy.visit(url, {
+    onBeforeLoad(win) {
+      win.localStorage.setItem('auth_token', 'visual-test-token');
+    },
+  });
 };
 
 // ─── Home Page — multi-viewport visual regression ─────────────────────────────
@@ -84,16 +85,18 @@ describe('Visual Regression — Navbar Component', () => {
 
   it('Navbar active link changes visually on route change', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000');
+    visitAs('http://localhost:3000', 'doctor');
+    cy.wait('@getProfile');
 
     // Home activo
     cy.get('.nav-link.active').should('exist');
     cy.screenshot('navbar-active-home');
 
-    // Navegar a analytics
-    cy.contains('Análisis').click();
+    // Navegar a analytics vía el dropdown "Analítica"
+    cy.contains('.nav-dropdown-btn', 'Analítica').click();
+    cy.contains('.nav-dropdown-item', 'Analítica Epidemiológica').click();
     cy.url().should('include', '/analytics');
-    cy.get('.nav-link.active').should('have.attr', 'href', '/analytics');
+    cy.contains('.nav-dropdown-btn', 'Analítica').should('have.class', 'active');
     cy.screenshot('navbar-active-analytics');
   });
 });
@@ -102,48 +105,62 @@ describe('Visual Regression — Navbar Component', () => {
 
 describe('Visual Regression — Dashboard Page', () => {
   beforeEach(() => {
-    mockAuthDoctor();
-
     cy.intercept('GET', '**/health*', {
       statusCode: 200,
       body: { status: 'ok', version: '1.0.0' },
     }).as('healthCheck');
+
+    // Dashboard also mounts AppointmentCalendar and AlertConsole, which fire
+    // their own requests on mount. Unmocked, they 401 against the real dev
+    // backend and trigger AuthContext's global auto-logout interceptor,
+    // redirecting to /login mid-test.
+    cy.intercept('GET', '**/api/v1/appointments*', { statusCode: 200, body: { success: true, data: [] } });
+    cy.intercept('GET', '**/api/v1/auth/doctors*', { statusCode: 200, body: { success: true, data: [] } });
+    cy.intercept('GET', '**/api/v1/alerts*', { statusCode: 200, body: { success: true, data: [] } });
   });
 
   it('Dashboard renders at desktop (1280px)', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000/dashboard');
+    visitAs('http://localhost:3000/dashboard', 'doctor');
     cy.contains(/estado del sistema/i).should('be.visible');
     cy.screenshot('dashboard-desktop');
   });
 
   it('Dashboard renders at tablet (768px)', () => {
     cy.viewport(VIEWPORTS.tablet.width, VIEWPORTS.tablet.height);
-    cy.visit('http://localhost:3000/dashboard');
+    visitAs('http://localhost:3000/dashboard', 'doctor');
     cy.contains(/estado del sistema/i).should('be.visible');
     cy.screenshot('dashboard-tablet');
   });
 
   it('Dashboard renders at mobile (375px)', () => {
     cy.viewport(VIEWPORTS.mobile.width, VIEWPORTS.mobile.height);
-    cy.visit('http://localhost:3000/dashboard');
+    visitAs('http://localhost:3000/dashboard', 'doctor');
     cy.contains(/estado del sistema/i).should('be.visible');
     cy.screenshot('dashboard-mobile');
   });
 
   it('Dashboard shows loading state initially', () => {
-    cy.intercept('GET', '**/health*', {
-      statusCode: 200,
-      body: { status: 'ok' },
-      delay: 500,
+    // Hold the health-check response open indefinitely (instead of a fixed
+    // delay) so the spinner assertion can't race a real timer - the request
+    // only resolves once this test explicitly releases it below.
+    let releaseHealth;
+    const healthGate = new Promise((resolve) => {
+      releaseHealth = resolve;
+    });
+    cy.intercept('GET', '**/health*', (req) => {
+      return healthGate.then(() => {
+        req.reply({ statusCode: 200, body: { status: 'ok' } });
+      });
     }).as('slowHealth');
 
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000/dashboard');
+    visitAs('http://localhost:3000/dashboard', 'doctor');
 
     // Loading indicator should be visible before data loads
-    cy.get('.spinner, .loading, [class*="loading"]').should('exist');
+    cy.get('.loading .spinner').should('exist');
     cy.screenshot('dashboard-loading-state');
+    cy.then(() => releaseHealth());
   });
 });
 
@@ -151,40 +168,46 @@ describe('Visual Regression — Dashboard Page', () => {
 
 describe('Visual Regression — Analytics Page', () => {
   beforeEach(() => {
-    mockAuthDoctor();
-
-    cy.intercept('GET', '**/api/v1/analytics*', {
+    cy.intercept('GET', '**/api/v1/analytics/dashboard', {
       statusCode: 200,
       body: {
         success: true,
         data: {
-          overview: { totalPatients: 1250, totalDoctors: 45, totalHistories: 3420 },
-          diseaseDistribution: [
-            { name: 'Bronquitis', value: 420 },
-            { name: 'Asma', value: 310 },
-          ],
+          overview: { totalReports: 100, recentReports: 15, urgentReports: 4, totalConversations: 50 },
+          distributions: { severity: [], category: [] },
+          topDistricts: [],
         },
       },
-    }).as('getAnalytics');
+    }).as('getDashboard');
+
+    cy.intercept('GET', '**/api/v1/analytics/ml/monitoring*', {
+      statusCode: 200,
+      body: { success: true, data: {} },
+    }).as('getMlMonitoring');
+
+    cy.intercept('GET', '**/api/v1/ml/experiments*', {
+      statusCode: 200,
+      body: { success: true, data: [] },
+    }).as('getMlExperiments');
   });
 
   it('Analytics page renders at desktop', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000/analytics');
+    visitAs('http://localhost:3000/analytics', 'doctor');
     cy.get('body').should('be.visible');
     cy.screenshot('analytics-desktop');
   });
 
   it('Analytics page renders at tablet', () => {
     cy.viewport(VIEWPORTS.tablet.width, VIEWPORTS.tablet.height);
-    cy.visit('http://localhost:3000/analytics');
+    visitAs('http://localhost:3000/analytics', 'doctor');
     cy.get('body').should('be.visible');
     cy.screenshot('analytics-tablet');
   });
 
   it('Analytics page renders at mobile', () => {
     cy.viewport(VIEWPORTS.mobile.width, VIEWPORTS.mobile.height);
-    cy.visit('http://localhost:3000/analytics');
+    visitAs('http://localhost:3000/analytics', 'doctor');
     cy.get('body').should('be.visible');
     cy.screenshot('analytics-mobile');
   });
@@ -232,15 +255,21 @@ describe('Visual Regression — Theme Dark/Light Mode', () => {
 
 describe('Visual Regression — ChatBot Visual States', () => {
   beforeEach(() => {
-    cy.intercept('POST', '**/chat-conversations*', {
-      statusCode: 200,
+    cy.intercept('POST', 'http://localhost:3001/api/chat-conversations', {
+      statusCode: 201,
       body: { success: true, data: { sessionId: 'visual-session-001' } },
     }).as('initSession');
+
+    cy.intercept('POST', 'http://localhost:3001/api/chat-conversations/*/messages', {
+      statusCode: 201,
+      body: { success: true },
+    }).as('saveMessage');
   });
 
   it('should capture chatbot initial state at desktop', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
     cy.visit('http://localhost:3000');
+    cy.wait('@initSession');
     cy.contains('RespiCare').should('be.visible');
     cy.screenshot('chatbot-initial-desktop');
   });
@@ -248,22 +277,25 @@ describe('Visual Regression — ChatBot Visual States', () => {
   it('should capture chatbot initial state at mobile', () => {
     cy.viewport(VIEWPORTS.mobile.width, VIEWPORTS.mobile.height);
     cy.visit('http://localhost:3000');
+    cy.wait('@initSession');
     cy.screenshot('chatbot-initial-mobile');
   });
 
   it('should capture chatbot with user message', () => {
-    cy.intercept('POST', '**/api/v1/analyze*', {
+    cy.intercept('POST', 'http://localhost:8000/api/v1/analyze', {
       statusCode: 200,
       body: { message: 'Entiendo que tienes tos. ¿Cuánto tiempo llevas con este síntoma?' },
     }).as('chatResponse');
 
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
     cy.visit('http://localhost:3000');
+    cy.wait('@initSession');
 
-    cy.get('input[placeholder*="mensaje"]').type('Tengo tos y fiebre');
-    cy.get('button').contains(/enviar/i).click();
+    cy.get('textarea[placeholder]').type('Tengo tos y fiebre');
+    cy.get('[aria-label="Enviar mensaje"]').click();
 
     cy.contains('Tengo tos y fiebre').should('be.visible');
+    cy.wait('@chatResponse');
     cy.screenshot('chatbot-with-user-message');
   });
 });
@@ -271,36 +303,39 @@ describe('Visual Regression — ChatBot Visual States', () => {
 // ─── Symptom Report Form — visual regression ─────────────────────────────────
 
 describe('Visual Regression — Symptom Report Form', () => {
+  beforeEach(() => {
+    // The "Reportar síntomas" entry point lives in PatientQuickAccess, which
+    // is only rendered for authenticated patients and fires these endpoints
+    // on mount - unmocked they'd 401 and auto-logout the test user.
+    cy.intercept('GET', '**/api/v1/appointments/me/upcoming*', { statusCode: 200, body: { success: true, data: [] } });
+    cy.intercept('GET', '**/api/v1/prescriptions*', { statusCode: 200, body: { success: true, data: [] } });
+    cy.intercept('GET', '**/api/v1/lab/results*', { statusCode: 200, body: { success: true, data: [] } });
+  });
+
   it('should capture empty form at desktop', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000');
+    visitAs('http://localhost:3000', 'patient');
 
-    cy.contains(/reportar/i).then(($btn) => {
-      if ($btn.length > 0) {
-        cy.wrap($btn.first()).click();
-        cy.screenshot('symptom-form-empty-desktop');
-      }
-    });
+    cy.contains('.quick-access__report-btn', /reportar síntomas/i).click();
+    cy.get('.symptom-report-modal').should('be.visible');
+    cy.screenshot('symptom-form-empty-desktop');
   });
 
   it('should capture form with selected symptoms', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000');
+    visitAs('http://localhost:3000', 'patient');
 
-    cy.contains(/reportar/i).then(($btn) => {
-      if ($btn.length > 0) {
-        cy.wrap($btn.first()).click();
-
-        // Select first checkbox
-        cy.get('input[type="checkbox"]').first().check();
-        cy.screenshot('symptom-form-with-selection');
-      }
-    });
+    cy.contains('.quick-access__report-btn', /reportar síntomas/i).click();
+    cy.get('.symptom-report-modal input[type="checkbox"]').first().check();
+    cy.screenshot('symptom-form-with-selection');
   });
 
   it('should capture form at mobile viewport', () => {
     cy.viewport(VIEWPORTS.mobile.width, VIEWPORTS.mobile.height);
-    cy.visit('http://localhost:3000');
+    visitAs('http://localhost:3000', 'patient');
+
+    cy.contains('.quick-access__report-btn', /reportar síntomas/i).click();
+    cy.get('.symptom-report-modal').should('be.visible');
     cy.screenshot('symptom-form-mobile');
   });
 });
@@ -309,6 +344,11 @@ describe('Visual Regression — Symptom Report Form', () => {
 
 describe('Visual Regression — Heatmap Page', () => {
   beforeEach(() => {
+    cy.intercept('GET', '**/api/v1/analytics/heatmap*', {
+      statusCode: 200,
+      body: { success: true, data: [] },
+    }).as('getHeatmapData');
+
     // Mock leaflet map tiles
     cy.intercept('GET', '**/tile.openstreetmap.org/**', {
       statusCode: 200,
@@ -318,14 +358,14 @@ describe('Visual Regression — Heatmap Page', () => {
 
   it('should capture heatmap page at desktop', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000/heatmap');
+    visitAs('http://localhost:3000/heatmap', 'doctor');
     cy.get('body').should('be.visible');
     cy.screenshot('heatmap-desktop');
   });
 
   it('should capture heatmap page at mobile', () => {
     cy.viewport(VIEWPORTS.mobile.width, VIEWPORTS.mobile.height);
-    cy.visit('http://localhost:3000/heatmap');
+    visitAs('http://localhost:3000/heatmap', 'doctor');
     cy.screenshot('heatmap-mobile');
   });
 });
@@ -333,20 +373,29 @@ describe('Visual Regression — Heatmap Page', () => {
 // ─── Error states — visual regression de errores ─────────────────────────────
 
 describe('Visual Regression — Error States', () => {
-  it('should capture 404 not found page', () => {
+  it('should redirect unknown routes back to Home', () => {
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
     cy.visit('http://localhost:3000/non-existent-page-xyz', { failOnStatusCode: false });
-    cy.screenshot('error-404-page');
+    cy.url().should('eq', 'http://localhost:3000/');
+    cy.contains('RespiCare').should('be.visible');
+    cy.screenshot('error-404-redirects-home');
   });
 
-  it('should capture error state when API is down', () => {
+  it('should capture error state when the backend health check is down', () => {
     cy.intercept('GET', '**/health*', {
       statusCode: 503,
       body: { status: 'error', message: 'Service unavailable' },
     }).as('healthError');
 
+    // AppointmentCalendar/AlertConsole also mount on Dashboard - mock them
+    // to avoid an unrelated 401 auto-logout before the screenshot is taken.
+    cy.intercept('GET', '**/api/v1/appointments*', { statusCode: 200, body: { success: true, data: [] } });
+    cy.intercept('GET', '**/api/v1/auth/doctors*', { statusCode: 200, body: { success: true, data: [] } });
+    cy.intercept('GET', '**/api/v1/alerts*', { statusCode: 200, body: { success: true, data: [] } });
+
     cy.viewport(VIEWPORTS.desktop.width, VIEWPORTS.desktop.height);
-    cy.visit('http://localhost:3000/dashboard');
+    visitAs('http://localhost:3000/dashboard', 'doctor');
+    cy.wait('@healthError');
 
     cy.screenshot('error-service-down');
   });

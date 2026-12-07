@@ -107,6 +107,30 @@ describe('institutionalAuth middleware', () => {
       expect(next).not.toHaveBeenCalled();
     });
 
+    it('CP-013-02 salida 4 (error de infraestructura): si falla la consulta a Mongo al validar la credencial, responde 500 con un mensaje genérico, sin filtrar el detalle interno del error en el cuerpo de la respuesta', async () => {
+      InstitutionalApiClient.findOne.mockRejectedValue(
+        new Error('MongoServerError: connection string contains password=supersecreto')
+      );
+      const req: any = {
+        headers: { 'x-api-key': 'rcinst_deadbeef000000' },
+        method: 'GET',
+        originalUrl: '/api/v1/institutional/x',
+        ip: '127.0.0.1',
+      };
+      const res = buildRes();
+      const next = buildNext();
+
+      await authenticateInstitutional(req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({
+        success: false,
+        message: 'Error interno de autenticación institucional',
+      });
+      expect(JSON.stringify(res.json.mock.calls[0])).not.toContain('supersecreto');
+      expect(next).not.toHaveBeenCalled();
+    });
+
     it('adjunta institutionalClient y llama next() cuando la key es válida', async () => {
       const save = jest.fn().mockResolvedValue(undefined);
       InstitutionalApiClient.findOne.mockResolvedValue({

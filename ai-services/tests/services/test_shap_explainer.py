@@ -129,6 +129,77 @@ class TestLoadModel:
         assert explainer.explainer == 'tree-explainer-instance'
 
 
+@pytest.fixture
+def loaded_explainer_multiclass(explainer):
+    """Explainer whose mocked TreeExplainer returns a 3-D SHAP values array
+    (clases, muestras, features), la forma real que produce un modelo
+    multiclase -- distinta del array 2-D que usa `loaded_explainer` arriba.
+    Ejercita la rama `if len(shap_values.shape) > 2` de explain_prediction,
+    que ninguna otra prueba de este archivo cubría."""
+    model = FakeModel()
+    label_encoder = FakeLabelEncoder(['neumonia', 'asma', 'epoc'])
+    vectorizer = FakeVectorizer()
+
+    fake_data = {
+        'model': model,
+        'label_encoder': label_encoder,
+        'vectorizer': vectorizer,
+        'feature_engineer': None,
+    }
+
+    fake_shap_explainer = MagicMock()
+    fake_shap_explainer.shap_values.return_value = np.array([
+        [[0.4, -0.2, 0.1]],
+        [[0.1, 0.1, 0.1]],
+        [[0.05, 0.05, 0.05]],
+    ])
+
+    with patch.object(_shap_explainer.joblib, 'load', return_value=fake_data), \
+         patch.object(_shap_explainer.shap, 'TreeExplainer', return_value=fake_shap_explainer):
+        explainer.load_model('models/fake_model.pkl')
+
+    return explainer
+
+
+class FakeVectorizerWide:
+    """Vectorizador con 8 features para generar más de 5 factores positivos
+    reales -- necesario para ejercitar el límite fijo de `decision_factors`."""
+
+    def get_feature_names_out(self):
+        return [f'sintoma_{i}' for i in range(1, 9)]
+
+    def transform(self, texts):
+        return MagicMock(toarray=lambda: np.array([[1.0] * 8] * len(texts)))
+
+
+@pytest.fixture
+def loaded_explainer_many_positive_factors(explainer):
+    """Explainer cuyo SHAP values mockeado produce 6 factores positivos y 2
+    negativos (8 features en total) -- más de los 5 que `decision_factors`
+    admite de forma fija dentro de explain_prediction."""
+    model = FakeModel()
+    label_encoder = FakeLabelEncoder(['neumonia', 'asma', 'epoc'])
+    vectorizer = FakeVectorizerWide()
+
+    fake_data = {
+        'model': model,
+        'label_encoder': label_encoder,
+        'vectorizer': vectorizer,
+        'feature_engineer': None,
+    }
+
+    fake_shap_explainer = MagicMock()
+    fake_shap_explainer.shap_values.return_value = np.array(
+        [[0.6, 0.5, 0.4, 0.3, 0.2, 0.1, -0.1, -0.2]]
+    )
+
+    with patch.object(_shap_explainer.joblib, 'load', return_value=fake_data), \
+         patch.object(_shap_explainer.shap, 'TreeExplainer', return_value=fake_shap_explainer):
+        explainer.load_model('models/fake_model.pkl')
+
+    return explainer
+
+
 class TestExplainPrediction:
     def test_returns_error_when_model_not_loaded(self, explainer):
         result = explainer.explain_prediction('tos, fiebre')
@@ -172,6 +243,81 @@ class TestExplainPrediction:
         result = loaded_explainer.explain_prediction('tos, fiebre')
 
         assert result['shap_values'] == pytest.approx([0.4, -0.2, 0.1])
+
+    def test_explain_prediction_handles_multiclass_shap_values_shape(self, loaded_explainer_multiclass):
+        """CP-006-01 salida 2 (borde/límite): cuando el modelo subyacente es
+        multiclase, shap_values() devuelve un array 3-D en vez del 2-D que
+        usan las demás pruebas de este archivo -- el límite real que separa
+        las dos ramas de `if len(shap_values.shape) > 2` en
+        explain_prediction. Verifica que, justo en ese límite de forma del
+        array, el resultado sigue siendo completo y sin error, indexando
+        correctamente shap_values[prediction_idx, 0]."""
+        result = loaded_explainer_multiclass.explain_prediction('tos, fiebre')
+
+        assert result['disease'] == 'neumonia'
+        assert result['shap_values'] == pytest.approx([0.4, -0.2, 0.1])
+        positive_names = {f['feature_name'] for f in result['explanation']['positive_factors']}
+        negative_names = {f['feature_name'] for f in result['explanation']['negative_factors']}
+        assert 'tos' in positive_names
+        assert 'fatiga' in positive_names
+        assert 'fiebre' in negative_names
+
+    def test_explain_prediction_with_top_k_zero_returns_result_without_factors(self, loaded_explainer):
+        """CP-006-02 salida 2 (borde/límite): top_k=0 es el límite inferior
+        del parámetro que controla cuántos factores se listan
+        (`positive[:top_k]`/`negative[:top_k]`). El resultado sigue siendo
+        una explicación completa y usable -- mismo disease/confidence/
+        top_3_predictions/shap_values que con el top_k por defecto -- solo
+        que sin factores positivos/negativos listados: el estado
+        "explicación incompleta" descrito en la sección XV del plan de
+        pruebas, verificado aquí contra el código real."""
+        result = loaded_explainer.explain_prediction('tos, fiebre', top_k=0)
+
+        assert result['disease'] == 'neumonia'
+        assert result['confidence'] == pytest.approx(0.7)
+        assert result['explanation']['positive_factors'] == []
+        assert result['explanation']['negative_factors'] == []
+        assert result['explanation']['decision_factors'] == []
+        assert result['explanation']['explainability_score'] == 1.0
+
+    def test_decision_factors_are_capped_at_5_even_when_top_k_allows_more(
+        self, loaded_explainer_many_positive_factors
+    ):
+        """CP-006-03 (hallazgo real): `decision_factors = positive[:5]` está
+        codificado de forma fija dentro de explain_prediction, sin depender
+        del parámetro top_k que sí controla positive_factors/negative_factors.
+        Con top_k=10 (valor por defecto) y 6 factores positivos reales,
+        positive_factors los lista los 6, pero decision_factors -- descrito
+        en el código como "Top 5 factors that led to this diagnosis" -- se
+        queda en 5, omitiendo en silencio el sexto factor positivo, aunque
+        ese mismo factor sí aparezca un campo más arriba en la respuesta."""
+        result = loaded_explainer_many_positive_factors.explain_prediction(
+            'ocho sintomas', top_k=10
+        )
+
+        assert len(result['explanation']['positive_factors']) == 6
+        assert len(result['explanation']['decision_factors']) == 5
+
+        positive_names = [f['feature_name'] for f in result['explanation']['positive_factors']]
+        decision_names = [f['feature_name'] for f in result['explanation']['decision_factors']]
+        assert positive_names[5] not in decision_names
+
+    def test_negative_top_k_truncates_via_python_slicing_instead_of_erroring(
+        self, loaded_explainer
+    ):
+        """CP-006-03 (hallazgo real): top_k no valida que sea >=0. Un valor
+        negativo (p. ej. -1) no produce error ni se interpreta como "sin
+        límite" -- cae directo en `positive[:top_k]`/`negative[:top_k]`, la
+        semántica de slicing negativo de Python, que descarta el ÚLTIMO
+        elemento de cada lista ya ordenada por importancia, en vez de
+        limitar la cantidad de elementos desde el inicio como con un top_k
+        positivo."""
+        result = loaded_explainer.explain_prediction('tos, fiebre', top_k=-1)
+
+        positive_names = [f['feature_name'] for f in result['explanation']['positive_factors']]
+        assert positive_names == ['tos']  # 'fatiga' (el 2do, menos importante) se descarta
+        assert result['explanation']['negative_factors'] == []  # único elemento, [:-1] lo vacía
+        assert [f['feature_name'] for f in result['explanation']['decision_factors']] == ['tos']
 
 
 class TestExplainBatch:

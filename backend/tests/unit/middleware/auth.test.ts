@@ -16,7 +16,13 @@
  *   [7] optionalAuth adjunta usuario si el token es valido, continua sin el si no lo hay
  */
 import { AppError } from '../../../src/utils/AppError';
-import { authenticate, authorize, authorizeOwnerOrAdmin, optionalAuth } from '../../../src/middleware/auth';
+import {
+  authenticate,
+  authorize,
+  authorizeOwnerOrAdmin,
+  authorizeInternalOrRoles,
+  optionalAuth,
+} from '../../../src/middleware/auth';
 
 jest.mock('../../../src/models/User', () => ({
   __esModule: true,
@@ -170,6 +176,27 @@ describe('auth middleware', () => {
       expect(req.user).toMatchObject({ role: 'doctor', name: 'Test User', _id: 'user-id' });
       expect(nextSuccess).toHaveBeenCalledWith();
     });
+
+    it('CP-001-03 (partición de equivalencia): cabecera Authorization sin el prefijo "Bearer" se trata igual que ausencia de token', async () => {
+      const req = buildRequest({ authorization: 'Basic dXNlcjpwYXNz' });
+
+      await authenticate(req, {} as any, next);
+
+      const error = next.mock.calls[0][0] as AppError;
+      expect(error.message).toBe('Token de acceso requerido');
+      expect(error.statusCode).toBe(401);
+      expect(verifyMock).not.toHaveBeenCalled();
+    });
+
+    it('CP-001-04 (valores límite): cabecera "Bearer" sin token tras el espacio también se trata como ausencia de token', async () => {
+      const req = buildRequest({ authorization: 'Bearer ' });
+
+      await authenticate(req, {} as any, next);
+
+      const error = next.mock.calls[0][0] as AppError;
+      expect(error.message).toBe('Token de acceso requerido');
+      expect(error.statusCode).toBe(401);
+    });
   });
 
   describe('authorize', () => {
@@ -201,6 +228,78 @@ describe('auth middleware', () => {
       const error = next.mock.calls[0][0] as AppError;
       expect(error.message).toContain('Acceso denegado');
       expect(error.statusCode).toBe(403);
+    });
+
+    it('CP-001-05 (reglas de negocio — combinación de roles): admin siempre pasa aunque no esté en la lista de roles exigidos', () => {
+      const middleware = authorize('doctor', 'patient');
+      const req: any = { user: { role: 'admin' } };
+      const nextSuccess = jest.fn();
+
+      middleware(req, {} as any, nextSuccess);
+
+      expect(nextSuccess).toHaveBeenCalledWith();
+    });
+  });
+
+  describe('authorizeInternalOrRoles', () => {
+    const buildReq = (overrides: Partial<any> = {}) => ({ headers: {}, ...overrides } as any);
+
+    it('CP-001-06 (dependencia disponible): token interno válido permite el paso sin usuario autenticado', () => {
+      const middleware = authorizeInternalOrRoles(['admin'], ['secreto-valido']);
+      const req = buildReq({ headers: { 'x-internal-service-token': 'secreto-valido' } });
+      const nextSuccess = jest.fn();
+
+      middleware(req, {} as any, nextSuccess);
+
+      expect(nextSuccess).toHaveBeenCalledWith();
+    });
+
+    it('CP-001-07 (dependencia caída — token inválido): token interno incorrecto no autoriza por sí solo y cae al chequeo de rol', () => {
+      const middleware = authorizeInternalOrRoles(['admin'], ['secreto-valido']);
+      const req = buildReq({
+        headers: { 'x-internal-service-token': 'token-incorrecto' },
+        user: { role: 'patient' },
+      });
+
+      middleware(req, {} as any, next);
+
+      const error = next.mock.calls[0][0] as AppError;
+      expect(error.statusCode).toBe(403);
+      expect(error.message).toContain('x-internal-service-token');
+    });
+
+    it('CP-001-08 (valores límite): token interno de longitud distinta al esperado no lanza excepción y cae al chequeo de rol', () => {
+      const middleware = authorizeInternalOrRoles(['admin'], ['secreto-valido']);
+      const req = buildReq({
+        headers: { 'x-internal-service-token': 'corto' },
+        user: { role: 'admin' },
+      });
+      const nextSuccess = jest.fn();
+
+      middleware(req, {} as any, nextSuccess);
+
+      expect(nextSuccess).toHaveBeenCalledWith();
+    });
+
+    it('CP-001-09 (flujo válido sin token interno): usuario con rol permitido pasa sin necesidad de token interno', () => {
+      const middleware = authorizeInternalOrRoles(['doctor'], ['secreto-valido']);
+      const req = buildReq({ user: { role: 'doctor' } });
+      const nextSuccess = jest.fn();
+
+      middleware(req, {} as any, nextSuccess);
+
+      expect(nextSuccess).toHaveBeenCalledWith();
+    });
+
+    it('CP-001-10 (campos ausentes): sin token interno y sin usuario autenticado retorna 401, no 403', () => {
+      const middleware = authorizeInternalOrRoles(['admin'], ['secreto-valido']);
+      const req = buildReq();
+
+      middleware(req, {} as any, next);
+
+      const error = next.mock.calls[0][0] as AppError;
+      expect(error.statusCode).toBe(401);
+      expect(error.message).toBe('No autenticado');
     });
   });
 

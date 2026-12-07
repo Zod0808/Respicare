@@ -116,6 +116,22 @@ describe('Educational Content Endpoints Integration', () => {
       expect(ids).toContain(relevant._id.toString());
       expect(ids).not.toContain(unrelated._id.toString());
     });
+
+    it('CP-011-01 salida 2 (borde/límite): el artículo publicado es visible de inmediato, sin ventana de staleness (no existe capa de caché en este módulo)', async () => {
+      const createRes = await request(app)
+        .post('/api/v1/educational-content')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send(buildContentPayload({ targetConditions: [] }))
+        .expect(201);
+
+      const response = await request(app)
+        .get('/api/v1/educational-content')
+        .set('Authorization', `Bearer ${patientToken}`)
+        .expect(200);
+
+      const ids = response.body.data.map((item: any) => item._id);
+      expect(ids).toContain(createRes.body.data._id);
+    });
   });
 
   describe('GET /api/v1/educational-content/:id — detalle y registro de consulta', () => {
@@ -200,6 +216,41 @@ describe('Educational Content Endpoints Integration', () => {
         .set('Authorization', `Bearer ${patientToken}`)
         .send({ title: 'Intento no autorizado' })
         .expect(403);
+    });
+
+    it('CP-011-02 salida 2 (borde/límite): tras alternar isActive rápidamente (true→false→true), el listado administrativo refleja siempre el último estado persistido, sin exponer un estado intermedio', async () => {
+      const content = await EducationalContentModel.create(buildContentPayload());
+
+      await request(app)
+        .patch(`/api/v1/educational-content/${content._id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ isActive: false })
+        .expect(200);
+      await request(app)
+        .patch(`/api/v1/educational-content/${content._id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ isActive: true })
+        .expect(200);
+      const finalUpdate = await request(app)
+        .patch(`/api/v1/educational-content/${content._id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ isActive: false })
+        .expect(200);
+      expect(finalUpdate.body.data.isActive).toBe(false);
+
+      const managedList = await request(app)
+        .get('/api/v1/educational-content/manage')
+        .query({ isActive: 'false' })
+        .set('Authorization', `Bearer ${adminToken}`)
+        .expect(200);
+      const ids = managedList.body.data.map((item: any) => item._id);
+      expect(ids).toContain(content._id.toString());
+
+      const patientView = await request(app)
+        .get('/api/v1/educational-content')
+        .set('Authorization', `Bearer ${patientToken}`)
+        .expect(200);
+      expect(patientView.body.data.map((item: any) => item._id)).not.toContain(content._id.toString());
     });
   });
 

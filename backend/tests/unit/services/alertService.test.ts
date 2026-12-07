@@ -117,6 +117,81 @@ describe('alertService', () => {
       );
       expect(result).toBe(fakeAlert);
     });
+
+    it('CP-009-01 salida 2 (borde/límite): severity en el extremo inferior (low) aún se despacha de inmediato con prioridad baja', async () => {
+      const fakeAlert = buildAlertDocument();
+      (AlertModel.create as jest.Mock).mockResolvedValue(fakeAlert);
+      (notificationService.dispatchAlert as jest.Mock).mockResolvedValue({ status: 'delivered' });
+
+      await alertService.createCriticalSymptomAlert({
+        userId: 'user-1',
+        symptomName: 'Tos leve',
+        severity: 'low',
+      });
+
+      expect(AlertModel.create).toHaveBeenCalledWith(
+        expect.objectContaining({ priority: 'low', status: 'pending' })
+      );
+      // createCriticalSymptomAlert siempre despacha de inmediato (autoDispatch=true
+      // en persistAlert), sin importar la severidad — incluso en el extremo
+      // inferior de la escala no se degrada a un envío programado/encolado.
+      expect(notificationService.dispatchAlert).toHaveBeenCalledWith(fakeAlert);
+    });
+
+    it('CP-009-01 salida 4 (error de infraestructura): la alerta queda persistida en BD aunque el canal de notificación falle', async () => {
+      const fakeAlert = buildAlertDocument();
+      (AlertModel.create as jest.Mock).mockResolvedValue(fakeAlert);
+      (notificationService.dispatchAlert as jest.Mock).mockRejectedValue(
+        new Error('Push/socket channel down')
+      );
+
+      // persistAlert() no envuelve la llamada a dispatchAlert en un try/catch,
+      // por lo que el fallo del canal de notificación se propaga como rechazo —
+      // pero ocurre DESPUÉS de que AlertModel.create() ya persistió la alerta.
+      await expect(
+        alertService.createCriticalSymptomAlert({
+          userId: 'user-1',
+          symptomName: 'Dificultad respiratoria',
+          severity: 'critical',
+        })
+      ).rejects.toThrow('Push/socket channel down');
+
+      expect(AlertModel.create).toHaveBeenCalledWith(
+        expect.objectContaining({ category: 'critical_symptom', priority: 'critical', status: 'pending' })
+      );
+      expect(invalidateCacheByPattern).toHaveBeenCalledWith(`${CACHE_NAMESPACES.ALERTS}:*`);
+    });
+  });
+
+  describe('createCriticalSymptomAlert — CP-009-02 (hallazgo: deduplicación no implementada)', () => {
+    it('dos llamadas con el mismo episodio crean dos documentos de alerta independientes (sin deduplicación)', async () => {
+      const firstAlert = buildAlertDocument({ id: 'alert-1' });
+      const secondAlert = buildAlertDocument({ id: 'alert-2' });
+      (AlertModel.create as jest.Mock)
+        .mockResolvedValueOnce(firstAlert)
+        .mockResolvedValueOnce(secondAlert);
+      (notificationService.dispatchAlert as jest.Mock).mockResolvedValue({ status: 'delivered' });
+
+      const payload = {
+        userId: 'user-1',
+        patientId: 'episode-1',
+        symptomName: 'Dificultad respiratoria',
+        severity: 'critical' as const,
+      };
+
+      const first = await alertService.createCriticalSymptomAlert(payload);
+      const second = await alertService.createCriticalSymptomAlert(payload);
+
+      // AlertService no consulta si ya existe una alerta activa para el mismo
+      // patientId/episodio antes de crear una nueva: cada llamada invoca
+      // AlertModel.create() de forma incondicional. No existe ningún método de
+      // deduplicación (ni ventana de tiempo) en alertService.ts, alertController.ts
+      // ni en el modelo Alert — se confirma que CP-009-02, tal como está descrito
+      // en el plan de pruebas, no corresponde a una funcionalidad implementada.
+      expect(AlertModel.create).toHaveBeenCalledTimes(2);
+      expect(first).toBe(firstAlert);
+      expect(second).toBe(secondAlert);
+    });
   });
 
   describe('scheduleMedicationReminder', () => {
@@ -227,6 +302,160 @@ describe('alertService', () => {
         `${CACHE_NAMESPACES.ALERT_SUMMARY}:*`
       );
       expect(result).toBe(fakeAlert);
+    });
+
+    it('CP-009-03 (hallazgo real, sin cobertura previa): lanza 404 cuando la alerta no existe', async () => {
+      (AlertModel.findById as jest.Mock).mockResolvedValue(null);
+
+      await expect(
+        alertService.acknowledgeAlert('alert-inexistente', 'user-1')
+      ).rejects.toThrow('La alerta no existe');
+    });
+
+    it('CP-009-03 (partición de permisos): lanza 403 cuando el usuario no es dueño ni tiene rol privilegiado', async () => {
+      const fakeAlert = buildAlertDocument({ userId: 'user-dueño' });
+      (AlertModel.findById as jest.Mock).mockResolvedValue(fakeAlert);
+
+      await expect(
+        alertService.acknowledgeAlert(fakeAlert.id, 'user-intruso', { actorRole: 'patient' })
+      ).rejects.toThrow('No tiene permisos para reconocer esta alerta');
+      expect(fakeAlert.markAsAcknowledged).not.toHaveBeenCalled();
+    });
+
+    it('CP-009-03 (partición de permisos): un doctor puede reconocer una alerta aunque no sea el dueño', async () => {
+      const fakeAlert = buildAlertDocument({ userId: 'user-dueño' });
+      (AlertModel.findById as jest.Mock).mockResolvedValue(fakeAlert);
+
+      await alertService.acknowledgeAlert(fakeAlert.id, 'doctor-9', { actorRole: 'doctor' });
+
+      expect(fakeAlert.markAsAcknowledged).toHaveBeenCalledWith('doctor-9', undefined);
+    });
+  });
+
+  describe('resolveAlert (sin cobertura previa — primera prueba de este método)', () => {
+    const buildResolvableAlert = (overrides: Partial<any> = {}) => ({
+      id: 'alert-456',
+      userId: 'user-1',
+      markAsResolved: jest.fn().mockResolvedValue(undefined),
+      ...overrides,
+    });
+
+    it('CP-009-04: el dueño de la alerta puede resolverla y se invalida la caché', async () => {
+      const fakeAlert = buildResolvableAlert();
+      (AlertModel.findById as jest.Mock).mockResolvedValue(fakeAlert);
+
+      const result = await alertService.resolveAlert(fakeAlert.id, fakeAlert.userId, {
+        notes: 'Síntomas resueltos tras seguimiento',
+      });
+
+      expect(fakeAlert.markAsResolved).toHaveBeenCalledWith(
+        fakeAlert.userId,
+        'Síntomas resueltos tras seguimiento'
+      );
+      expect(invalidateCacheByPattern).toHaveBeenCalledWith(
+        `${CACHE_NAMESPACES.ALERTS}:${fakeAlert.userId}*`
+      );
+      expect(result).toBe(fakeAlert);
+    });
+
+    it('CP-009-04: lanza 404 cuando la alerta no existe', async () => {
+      (AlertModel.findById as jest.Mock).mockResolvedValue(null);
+
+      await expect(
+        alertService.resolveAlert('alert-inexistente', 'user-1')
+      ).rejects.toThrow('La alerta no existe');
+    });
+
+    it('CP-009-04 (partición de permisos): lanza 403 cuando el usuario no es dueño ni admin/doctor', async () => {
+      const fakeAlert = buildResolvableAlert({ userId: 'user-dueño' });
+      (AlertModel.findById as jest.Mock).mockResolvedValue(fakeAlert);
+
+      await expect(
+        alertService.resolveAlert(fakeAlert.id, 'user-intruso', { actorRole: 'patient' })
+      ).rejects.toThrow('No tiene permisos para resolver esta alerta');
+      expect(fakeAlert.markAsResolved).not.toHaveBeenCalled();
+    });
+
+    it('CP-009-04 (partición de permisos): un admin puede resolver la alerta de otro usuario', async () => {
+      const fakeAlert = buildResolvableAlert({ userId: 'user-dueño' });
+      (AlertModel.findById as jest.Mock).mockResolvedValue(fakeAlert);
+
+      await alertService.resolveAlert(fakeAlert.id, 'admin-1', { actorRole: 'admin' });
+
+      expect(fakeAlert.markAsResolved).toHaveBeenCalledWith('admin-1', undefined);
+    });
+  });
+
+  describe('getAlertsForUser (sin cobertura previa — primera prueba de este método)', () => {
+    const buildQueryChain = (resolvedValue: any[]) => {
+      const exec = jest.fn().mockResolvedValue(resolvedValue);
+      const limit = jest.fn().mockReturnValue({ exec });
+      const sort = jest.fn().mockReturnValue({ limit });
+      return { sort, limit, exec };
+    };
+
+    it('CP-009-05: sin filtros, consulta solo por userId y aplica orden descendente + límite fijo de 200', async () => {
+      const chain = buildQueryChain([]);
+      (AlertModel.find as jest.Mock).mockReturnValue(chain);
+
+      await alertService.getAlertsForUser('user-1');
+
+      expect(AlertModel.find).toHaveBeenCalledWith({ userId: 'user-1' });
+      expect(chain.sort).toHaveBeenCalledWith({ createdAt: -1 });
+      expect(chain.limit).toHaveBeenCalledWith(200);
+    });
+
+    it('CP-009-05 (partición EP): un arreglo vacío en status/category/priority no agrega la cláusula $in (longitud 0 es falsy)', async () => {
+      const chain = buildQueryChain([]);
+      (AlertModel.find as jest.Mock).mockReturnValue(chain);
+
+      await alertService.getAlertsForUser('user-1', { status: [], category: [], priority: [] });
+
+      expect(AlertModel.find).toHaveBeenCalledWith({ userId: 'user-1' });
+    });
+
+    it('CP-009-05 (partición EP): status/category/priority no vacíos se traducen en cláusulas $in independientes', async () => {
+      const chain = buildQueryChain([]);
+      (AlertModel.find as jest.Mock).mockReturnValue(chain);
+
+      await alertService.getAlertsForUser('user-1', {
+        status: ['pending', 'acknowledged'],
+        category: ['critical_symptom'] as any,
+        priority: ['high', 'critical'],
+      });
+
+      expect(AlertModel.find).toHaveBeenCalledWith({
+        userId: 'user-1',
+        status: { $in: ['pending', 'acknowledged'] },
+        category: { $in: ['critical_symptom'] },
+        priority: { $in: ['high', 'critical'] },
+      });
+    });
+
+    it('CP-009-05 (valor límite): solo "from" sin "to" agrega únicamente $gte al rango de fechas', async () => {
+      const chain = buildQueryChain([]);
+      (AlertModel.find as jest.Mock).mockReturnValue(chain);
+      const from = new Date('2026-01-01');
+
+      await alertService.getAlertsForUser('user-1', { from });
+
+      expect(AlertModel.find).toHaveBeenCalledWith({
+        userId: 'user-1',
+        createdAt: { $gte: from },
+      });
+    });
+
+    it('CP-009-05 (valor límite): solo "to" sin "from" agrega únicamente $lte al rango de fechas', async () => {
+      const chain = buildQueryChain([]);
+      (AlertModel.find as jest.Mock).mockReturnValue(chain);
+      const to = new Date('2026-01-31');
+
+      await alertService.getAlertsForUser('user-1', { to });
+
+      expect(AlertModel.find).toHaveBeenCalledWith({
+        userId: 'user-1',
+        createdAt: { $lte: to },
+      });
     });
   });
 

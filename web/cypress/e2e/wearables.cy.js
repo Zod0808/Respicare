@@ -1,265 +1,121 @@
 /**
- * E2E Tests for Wearables Dashboard UI
- * Covers: data sync, metrics display, health trends, alerts
+ * CP-014-E2E — Monitoreo de Wearables (RF-014: Integración con wearables)
+ *
+ * Prueba el panel REAL implementado en /analytics, pestaña "Monitoreo
+ * Wearables" (web/src/components/PatientMonitoringReport.js), contra la API
+ * REAL:
+ *   GET /api/v1/wearables/metrics
+ *   GET /api/v1/wearables/data
+ *
+ * Nota histórica: una versión anterior de este spec visitaba rutas
+ * inexistentes (/wearables, /wearables/trends, /wearables/history) y
+ * autenticaba con claves de localStorage ('token'/'userRole') que
+ * AuthContext nunca lee (usa 'auth_token'/'auth_user'), por lo que fallaba
+ * el 100% de sus pruebas. No existe un dashboard de wearables propio del
+ * paciente en el cliente web — el único consumidor web real de estos datos
+ * es este panel de monitoreo (uso clínico/staff) dentro de Analytics.
  */
 
-describe('Wearables Dashboard E2E Tests', () => {
-  const mockToken = 'mock-jwt-token';
-  const mockPatientId = '507f1f77bcf86cd799439011';
-
-  const mockWearableData = {
-    _id: 'wear-001',
-    patientId: mockPatientId,
-    heartRate: 72,
-    oxygenSaturation: 97,
-    steps: 5000,
-    sleepHours: 7.5,
-    bloodPressure: { systolic: 120, diastolic: 80 },
-    timestamp: new Date().toISOString(),
-    source: 'apple_health',
+describe('Monitoreo de Wearables E2E Tests (RF-014)', () => {
+  const mockToken = 'mock-staff-token';
+  const mockStaff = {
+    _id: '507f1f77bcf86cd799439060',
+    name: 'Dr. Iván Quispe',
+    email: 'dr.quispe@respicare.com',
+    role: 'doctor',
   };
 
-  const mockMetrics = {
-    averageHeartRate: 75,
-    averageOxygenSaturation: 96.5,
-    totalSteps: 35000,
-    averageSleepHours: 7.2,
-    alertsCount: 2,
-    lastSync: new Date().toISOString(),
+  const metricsFixture = {
+    heartRate: { current: 72, average: 74, min: 60, max: 88 },
+    oxygenSaturation: { current: 97, average: 96.5, min: 93, max: 99 },
+    respiratoryRate: { current: 16, average: 15, min: 12, max: 19 },
+    activity: { steps: 5234, distance: 3800 },
   };
+
+  const historyFixture = Array.from({ length: 5 }, (_, i) => ({
+    timestamp: new Date(Date.now() - i * 3600 * 1000).toISOString(),
+    heartRate: 70 + i,
+    oxygenSaturation: 96 + (i % 2),
+    respiratoryRate: 15 + (i % 3),
+  }));
 
   beforeEach(() => {
     cy.window().then((win) => {
-      win.localStorage.setItem('token', mockToken);
-      win.localStorage.setItem('userRole', 'patient');
-      win.localStorage.setItem('userId', mockPatientId);
+      win.localStorage.setItem('auth_token', mockToken);
+      win.localStorage.setItem('auth_user', JSON.stringify(mockStaff));
     });
 
     cy.intercept('GET', '**/api/v1/auth/profile', {
       statusCode: 200,
-      body: {
-        success: true,
-        data: {
-          _id: mockPatientId,
-          name: 'Paciente Wearable',
-          email: 'patient@respicare.com',
-          role: 'patient',
-        },
-      },
+      body: { success: true, data: mockStaff },
     }).as('getProfile');
+
+    // Analytics abre por defecto en la pestaña "Dashboard", que llama de
+    // inmediato a /analytics/dashboard con el token simulado. Si esa llamada
+    // no se intercepta, llega al backend real, responde 401, y el
+    // interceptor global de axios (AuthContext) cierra la sesión y navega a
+    // /login — lo que hace "desaparecer" el botón de la pestaña a mitad del
+    // clic. Se stubea para que la pestaña por defecto cargue sin tocar el
+    // backend real.
+    cy.intercept('GET', '**/api/v1/analytics/dashboard*', {
+      statusCode: 200,
+      body: { success: true, data: {} },
+    }).as('getDashboard');
+
+    cy.visit('/analytics');
   });
 
-  // ─── Dashboard de Wearables ─────────────────────────────────────────────────
+  // PatientMonitoringReport dispara sus fetches apenas se monta (al hacer
+  // clic en la pestaña). Si ese clic ocurriera en el beforeEach, competiría
+  // contra los cy.intercept declarados dentro de cada it(), y la petición
+  // real podría salir antes de que el stub de ese test exista. Por eso el
+  // clic se hace en cada test, después de registrar sus propios intercepts.
+  const openWearablesTab = () => cy.contains('button', /monitoreo wearables/i).should('be.visible').click();
 
-  describe('Vista del Dashboard de Wearables', () => {
-    beforeEach(() => {
-      cy.intercept('GET', '**/api/v1/wearables*', {
-        statusCode: 200,
-        body: {
-          success: true,
-          data: [mockWearableData],
-          pagination: { total: 1 },
-        },
-      }).as('getWearableData');
+  it('CP-014-E2E-01: muestra los signos vitales en tiempo real desde /wearables/metrics y /wearables/data', () => {
+    cy.intercept('GET', '**/api/v1/wearables/metrics*', {
+      statusCode: 200,
+      body: { success: true, data: { metrics: metricsFixture } },
+    }).as('getMetrics');
+    cy.intercept('GET', '**/api/v1/wearables/data*', {
+      statusCode: 200,
+      body: { success: true, data: historyFixture },
+    }).as('getHistory');
 
-      cy.intercept('GET', '**/api/v1/wearables/metrics*', {
-        statusCode: 200,
-        body: { success: true, data: mockMetrics },
-      }).as('getMetrics');
+    openWearablesTab();
+    cy.wait(['@getMetrics', '@getHistory']);
 
-      cy.visit('http://localhost:3000/wearables');
-    });
-
-    it('should display wearable metrics dashboard', () => {
-      cy.wait('@getMetrics');
-      cy.contains(/wearables|dispositivos/i).should('be.visible');
-    });
-
-    it('should display heart rate metric', () => {
-      cy.wait('@getMetrics');
-      cy.contains(/frecuencia cardíaca|heart rate|75/i).should('be.visible');
-    });
-
-    it('should display oxygen saturation metric', () => {
-      cy.wait('@getMetrics');
-      cy.contains(/saturación|oxygen|96/i).should('be.visible');
-    });
-
-    it('should display step count', () => {
-      cy.wait('@getMetrics');
-      cy.contains(/pasos|steps|35000/i).should('be.visible');
-    });
-
-    it('should display sleep hours metric', () => {
-      cy.wait('@getMetrics');
-      cy.contains(/sueño|sleep|7/i).should('be.visible');
-    });
-
-    it('should show last sync time', () => {
-      cy.wait('@getMetrics');
-      cy.contains(/última sincronización|last sync/i).should('be.visible');
-    });
+    cy.contains(/monitor de salud del paciente/i).should('be.visible');
+    cy.contains('72').should('be.visible'); // ritmo cardíaco actual
+    cy.contains('97').should('be.visible'); // saturación de oxígeno actual
+    cy.contains(/5[.,]?234|5234/).should('be.visible'); // pasos del día
   });
 
-  // ─── Sincronización Manual de Datos ────────────────────────────────────────
+  it('CP-014-E2E-02 salida 4 (error de infraestructura): muestra un mensaje de error si el backend de wearables no responde', () => {
+    cy.intercept('GET', '**/api/v1/wearables/metrics*', { statusCode: 500 }).as('getMetricsFail');
+    cy.intercept('GET', '**/api/v1/wearables/data*', { statusCode: 500 }).as('getHistoryFail');
 
-  describe('Sincronización de Datos Wearable', () => {
-    it('should sync data from Apple Health', () => {
-      cy.intercept('POST', '**/api/v1/wearables/sync', {
-        statusCode: 200,
-        body: {
-          success: true,
-          data: mockWearableData,
-          message: 'Datos sincronizados correctamente',
-        },
-      }).as('syncData');
+    openWearablesTab();
+    cy.wait(['@getMetricsFail', '@getHistoryFail']);
 
-      cy.visit('http://localhost:3000/wearables');
-      cy.contains(/sincronizar|sync/i).click();
-
-      // Select source
-      cy.get('select[name="source"], [data-testid="source-select"]')
-        .select('apple_health');
-
-      cy.contains(/sincronizar ahora|confirmar/i).click();
-      cy.wait('@syncData');
-      cy.contains(/sincronizados correctamente/i).should('be.visible');
-    });
-
-    it('should handle sync failure gracefully', () => {
-      cy.intercept('POST', '**/api/v1/wearables/sync', {
-        statusCode: 503,
-        body: {
-          success: false,
-          message: 'Servicio no disponible temporalmente',
-        },
-      }).as('syncFailed');
-
-      cy.visit('http://localhost:3000/wearables');
-      cy.contains(/sincronizar|sync/i).click();
-      cy.contains(/sincronizar ahora|confirmar/i).click();
-      cy.wait('@syncFailed');
-      cy.contains(/error|no disponible/i).should('be.visible');
-    });
+    cy.contains(/error al cargar los datos de monitoreo/i).should('be.visible');
   });
 
-  // ─── Gráficas de Tendencias ─────────────────────────────────────────────────
+  it('CP-014-E2E-03: refresca los datos al pulsar "Actualizar"', () => {
+    cy.intercept('GET', '**/api/v1/wearables/metrics*', {
+      statusCode: 200,
+      body: { success: true, data: { metrics: metricsFixture } },
+    }).as('getMetrics');
+    cy.intercept('GET', '**/api/v1/wearables/data*', {
+      statusCode: 200,
+      body: { success: true, data: historyFixture },
+    }).as('getHistory');
 
-  describe('Visualización de Tendencias de Salud', () => {
-    it('should display health trend charts', () => {
-      cy.intercept('GET', '**/api/v1/wearables*', {
-        statusCode: 200,
-        body: {
-          success: true,
-          data: Array.from({ length: 7 }, (_, i) => ({
-            ...mockWearableData,
-            _id: `wear-${i}`,
-            heartRate: 70 + i,
-            timestamp: new Date(Date.now() - i * 86400000).toISOString(),
-          })),
-        },
-      }).as('getTrends');
+    openWearablesTab();
+    cy.wait(['@getMetrics', '@getHistory']);
+    cy.contains('button', /actualizar/i).click();
+    cy.wait(['@getMetrics', '@getHistory']);
 
-      cy.visit('http://localhost:3000/wearables/trends');
-      cy.wait('@getTrends');
-      cy.get('[data-testid="health-chart"], canvas, .recharts-wrapper').should('exist');
-    });
-
-    it('should filter trends by time period (7 days)', () => {
-      cy.intercept('GET', '**/api/v1/wearables*hours=168*', {
-        statusCode: 200,
-        body: { success: true, data: [mockWearableData] },
-      }).as('get7DayTrends');
-
-      cy.visit('http://localhost:3000/wearables/trends');
-      cy.contains(/7 días|last 7 days/i).click();
-      cy.wait('@get7DayTrends');
-    });
-
-    it('should filter trends by time period (30 days)', () => {
-      cy.intercept('GET', '**/api/v1/wearables*hours=720*', {
-        statusCode: 200,
-        body: { success: true, data: [mockWearableData] },
-      }).as('get30DayTrends');
-
-      cy.visit('http://localhost:3000/wearables/trends');
-      cy.contains(/30 días|last 30 days/i).click();
-      cy.wait('@get30DayTrends');
-    });
-  });
-
-  // ─── Alertas de Wearables ──────────────────────────────────────────────────
-
-  describe('Alertas de Salud de Wearable', () => {
-    it('should display alert when oxygen saturation is critical', () => {
-      cy.intercept('GET', '**/api/v1/wearables/metrics*', {
-        statusCode: 200,
-        body: {
-          success: true,
-          data: {
-            ...mockMetrics,
-            averageOxygenSaturation: 88,
-            alertsCount: 3,
-          },
-        },
-      }).as('getCriticalMetrics');
-
-      cy.visit('http://localhost:3000/wearables');
-      cy.wait('@getCriticalMetrics');
-      cy.contains(/alerta|atención|88%/i).should('be.visible');
-    });
-
-    it('should show warning when heart rate is abnormal', () => {
-      cy.intercept('GET', '**/api/v1/wearables/metrics*', {
-        statusCode: 200,
-        body: {
-          success: true,
-          data: { ...mockMetrics, averageHeartRate: 140 },
-        },
-      }).as('getHighHR');
-
-      cy.visit('http://localhost:3000/wearables');
-      cy.wait('@getHighHR');
-      cy.contains(/140|taquicardia|alerta/i).should('be.visible');
-    });
-  });
-
-  // ─── Historial de Datos Wearable ────────────────────────────────────────────
-
-  describe('Historial de Datos de Dispositivos', () => {
-    it('should display paginated wearable history', () => {
-      cy.intercept('GET', '**/api/v1/wearables*page=1*limit=20*', {
-        statusCode: 200,
-        body: {
-          success: true,
-          data: Array.from({ length: 10 }, (_, i) => ({
-            ...mockWearableData,
-            _id: `wear-hist-${i}`,
-          })),
-          pagination: { page: 1, limit: 20, total: 10, pages: 1 },
-        },
-      }).as('getHistory');
-
-      cy.visit('http://localhost:3000/wearables/history');
-      cy.wait('@getHistory');
-      cy.contains(/historial|history/i).should('be.visible');
-    });
-
-    it('should filter history by date', () => {
-      cy.intercept('GET', '**/api/v1/wearables*startDate*', {
-        statusCode: 200,
-        body: {
-          success: true,
-          data: [mockWearableData],
-          pagination: { total: 1 },
-        },
-      }).as('getFilteredHistory');
-
-      cy.visit('http://localhost:3000/wearables/history');
-      cy.get('input[type="date"]').first().type('2026-04-01');
-      cy.get('input[type="date"]').last().type('2026-04-13');
-      cy.contains(/filtrar|aplicar/i).click();
-      cy.wait('@getFilteredHistory');
-    });
+    cy.contains(/actualizado/i).should('be.visible');
   });
 });

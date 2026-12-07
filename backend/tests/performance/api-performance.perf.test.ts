@@ -45,6 +45,7 @@ import AIAnalysisModel from '../../src/models/AIAnalysis';
 import EducationalContentModel from '../../src/models/EducationalContent';
 import HealthCenterModel from '../../src/models/HealthCenter';
 import aiIntegrationService from '../../src/services/aiIntegration';
+import InstitutionalApiClient from '../../src/models/InstitutionalApiClient';
 
 const app = appInstance.app;
 
@@ -700,6 +701,38 @@ describe('Performance — Health Centers Nearby Endpoint', () => {
 
     const stats = computeStats(durations);
     assertSLA(stats, SLA.search, 'GET /health-centers/nearby');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// INSTITUTIONAL ENDPOINT (RF-013: interoperabilidad MINSA/DIRESA) — cierre de la
+// brecha de Rendimiento señalada en CP-013-01/02 (sección XV del Lab02)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+describe('Performance — Institutional Interoperability Endpoint', () => {
+  const ITERATIONS = 8;
+
+  it('GET /api/v1/institutional/epidemiological-export cumple SLA de analítica agregada (mean<400ms, p95<700ms)', async () => {
+    const { key, keyPrefix } = InstitutionalApiClient.generateKey();
+    const keyHash = await InstitutionalApiClient.hashKey(key);
+    await InstitutionalApiClient.create({
+      name: 'MINSA DIRESA Tacna (Perf)',
+      keyPrefix,
+      keyHash,
+      scopes: ['epidemiological:read'],
+      isActive: true,
+    });
+
+    const durations = await measureN(ITERATIONS, async () => {
+      const res = await request(app)
+        .get('/api/v1/institutional/epidemiological-export')
+        .set('X-API-Key', key)
+        .query({ days: 30 });
+      expect(res.status).toBe(200);
+    });
+
+    const stats = computeStats(durations);
+    assertSLA(stats, SLA.analytics, 'GET /institutional/epidemiological-export');
   });
 });
 

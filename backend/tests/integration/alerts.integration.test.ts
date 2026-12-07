@@ -87,6 +87,31 @@ describe('Alert Endpoints Integration', () => {
 
       expect(response.body.success).toBe(true);
     });
+
+    it('CP-009-02 (hallazgo: deduplicación no implementada): dos solicitudes idénticas para el mismo episodio crean dos alertas independientes', async () => {
+      const duplicatePayload = {
+        userId: new mongoose.Types.ObjectId().toHexString(),
+        symptomName: 'tos',
+        severity: 'high',
+      };
+
+      const first = await request(app)
+        .post('/api/v1/alerts/critical-symptom')
+        .set('Authorization', `Bearer ${authToken}`)
+        .send(duplicatePayload)
+        .expect(201);
+
+      const second = await request(app)
+        .post('/api/v1/alerts/critical-symptom')
+        .set('Authorization', `Bearer ${authToken}`)
+        .send(duplicatePayload)
+        .expect(201);
+
+      expect(first.body.data._id).not.toBe(second.body.data._id);
+
+      const activeAlerts = await AlertModel.find({ userId: duplicatePayload.userId });
+      expect(activeAlerts.length).toBe(2);
+    });
   });
 
   describe('POST /api/v1/alerts/medication-reminders', () => {

@@ -700,3 +700,15 @@ class TestEnhancedChatbotService:
         assert result['disease_name'] is not None
         assert result['confidence'] < 0.5 or result['disease_id'] is None
 
+    def test_classify_by_patterns_neumonia_emergency_urgency(self, chatbot_service):
+        """_classify_by_patterns() escalates to 'alta' urgency for emergency-pattern symptoms (CP-004-01), in isolation from the HTTP router"""
+        user_message = "Tengo fiebre, dificultad para respirar, tos persistente y dolor torácico en el pecho, con escalofrios"
+        tokens = chatbot_service.tokenize_spanish_text(user_message)
+        symptoms = chatbot_service.extract_symptom_keywords(user_message, tokens)
+
+        result = chatbot_service._classify_by_patterns(user_message, symptoms, tokens)
+
+        assert result['disease_name'] == 'Neumonía'
+        assert result['urgency'] == 'alta'
+        assert result['severity'] == 'alta'
+

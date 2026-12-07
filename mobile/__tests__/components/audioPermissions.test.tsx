@@ -500,4 +500,72 @@ describe('CP-EPIC03-006 — Permisos RECORD_AUDIO en Android 13+', () => {
       expect(result.current.isRecording).toBe(false);
     });
   });
+
+  /* ── 13. CP-003-02 salida 2 (borde/límite) ──────────────────────────────── */
+
+  describe('13. CP-003-02 salida 2 (borde/límite) — cambio de permiso en la misma sesión', () => {
+    afterEach(() => {
+      Object.defineProperty(navigator, 'permissions', {
+        value: undefined, writable: true, configurable: true,
+      });
+    });
+
+    it('permiso denegado y luego concedido sin recargar la pantalla → el segundo intento sí graba', async () => {
+      const { toast } = require('sonner');
+      const permissionQuery = jest.fn()
+        .mockResolvedValueOnce({ state: 'denied' } as any)
+        .mockResolvedValueOnce({ state: 'granted' } as any);
+      Object.defineProperty(navigator, 'permissions', {
+        value: { query: permissionQuery }, writable: true, configurable: true,
+      });
+
+      const stream   = makeMockStream();
+      const recorder = makeMockRecorder(stream);
+      mockGetUserMedia(() => Promise.resolve(stream));
+      (global as any).MediaRecorder = jest.fn(() => recorder);
+      (global as any).MediaRecorder.isTypeSupported = jest.fn(() => true);
+
+      const { result } = renderHook(() => useVoiceRecorder(defaultProps()));
+
+      // Primer intento, en la misma sesión: permiso denegado → no graba.
+      await act(async () => {
+        await result.current.startRecording('cough');
+      });
+      expect(result.current.isRecording).toBe(false);
+      expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('micrófono'));
+
+      // Segundo intento, misma sesión, sin recargar: permiso ahora concedido → graba.
+      await act(async () => {
+        await result.current.startRecording('cough');
+      });
+      expect(result.current.isRecording).toBe(true);
+    });
+  });
+
+  /* ── 14. CP-003-02 salida 4 (error de infraestructura) ──────────────────── */
+
+  describe('14. CP-003-02 salida 4 (error de infraestructura)', () => {
+    afterEach(() => {
+      Object.defineProperty(navigator, 'permissions', {
+        value: undefined, writable: true, configurable: true,
+      });
+    });
+
+    it('navigator.permissions.query falla (capa de plataforma) → error controlado, sin excepción sin capturar', async () => {
+      const { toast } = require('sonner');
+      const permissionQuery = jest.fn().mockRejectedValue(new Error('Permissions API unavailable'));
+      Object.defineProperty(navigator, 'permissions', {
+        value: { query: permissionQuery }, writable: true, configurable: true,
+      });
+
+      const { result } = renderHook(() => useVoiceRecorder(defaultProps()));
+
+      await expect(act(async () => {
+        await result.current.startRecording('cough');
+      })).resolves.not.toThrow();
+
+      expect(result.current.isRecording).toBe(false);
+      expect(toast.error).toHaveBeenCalled();
+    });
+  });
 });

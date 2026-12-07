@@ -36,6 +36,14 @@ const handleCastError = (err: any): AppError => {
   return new AppError(message, 404);
 };
 
+// Handler para el error de body-parser cuando el payload excede el límite
+// configurado (p. ej. express.json({ limit })). body-parser setea `err.status`
+// (no `err.statusCode`) y `err.type === 'entity.too.large'`, por lo que sin
+// este handler cae en el 500 genérico de sendErrorProd/sendErrorDev.
+const handlePayloadTooLargeError = (): AppError => {
+  return new AppError('El cuerpo de la petición excede el tamaño máximo permitido', 413);
+};
+
 // Handler para errores de JWT
 const handleJWTError = (): AppError => {
   return new AppError('Token inválido', 401);
@@ -152,6 +160,10 @@ export const errorHandler = (
 
   if (err.name === 'CastError') {
     error = handleCastError(err);
+  }
+
+  if (err.type === 'entity.too.large' || err.status === 413) {
+    error = handlePayloadTooLargeError();
   }
 
   if (err.name === 'JsonWebTokenError') {
