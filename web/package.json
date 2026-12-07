@@ -114,6 +114,7 @@
   },
   "proxy": "http://localhost:3001",
   "overrides": {
+    "glob": ">=14.0.6 <15.0.0",
     "braces": ">=3.0.3",
     "form-data": ">=2.5.4",
     "node-notifier": ">=8.0.1",
