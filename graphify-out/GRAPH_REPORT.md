@@ -1,16 +1,16 @@
-# Graph Report - Sistema-Web-y-M-vil-para-la-detecci-n-de-enfermedades-respiratorias-en-Tacna-en-2026  (2026-11-19)
+# Graph Report - Sistema-Web-y-M-vil-para-la-detecci-n-de-enfermedades-respiratorias-en-Tacna-en-2026  (2026-11-22)
 
 ## Corpus Check
-- 1494 files · ~1,538,874 words
+- 1506 files · ~1,576,222 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 20585 nodes · 29967 edges · 1513 communities (1136 shown, 377 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 967 edges (avg confidence: 0.6)
+- 20730 nodes · 30205 edges · 1485 communities (1121 shown, 364 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 978 edges (avg confidence: 0.6)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `65f0e092`
+- Built from commit: `fa1cc77a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -65,7 +65,6 @@
 - analyticsRoutes.ts
 - TestEdgeCases
 - asyncio
-- DOCUMENTATION_INDEX.md
 - TestAudioTranscriptionService
 - TestLocalModelStrategy
 - TestModelFactory
@@ -788,6 +787,7 @@
 - AI Services (Python)
 - Comandos de Referencia Rápida
 - 🐛 Solución de Problemas
+- 7.6. Evidencias de Corrección Detalladas
 - 🔍 Análisis de Código Estático - RespiCare Tacna
 - Guía de Feature Flags y Progressive Delivery
 - 🔨 Despliegue en Desarrollo
@@ -910,6 +910,7 @@
 - release-please-config.json
 - deploy-vm.sh
 - FairnessVisualization.js
+- .test_generate_preparation_tips_empty_symptoms
 - Common Patterns
 - 8. Advanced Patterns
 - .test_extract_risk_factors_empty_text
@@ -998,7 +999,7 @@
 - Optimizaciones de Red
 - Archivos de Optimización
 - alert.tsx
-- .test_error_handling
+- .test_generate_detailed_recommendations_with_context
 - .test_combines_multiple_risk_factors
 - Estrategias de Caching
 - 🚀 Automatización de Testing
@@ -1013,7 +1014,7 @@
 - .test_analyze_prescription_safety_error_handling
 - .test_create_follow_up_plan_not_required
 - .test_perform_basic_analysis_with_manager
-- .test_analyze_symptoms_with_context
+- .test_generate_detailed_recommendations_error
 - 🎯 Ejemplos Prácticos
 - Outputs
 - medical_nlp.py
@@ -1028,7 +1029,7 @@
 - 📚 Documentación
 - 🤖 Integración con IA
 - .test_process_medical_text_success
-- .test_determine_urgency_from_predictions
+- .test_suggest_follow_ups_low_severity
 - .test_fallback_medical_text_processing
 - brotliCompression.test.ts
 - .claude/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md
@@ -1045,7 +1046,7 @@
 - Kubernetes y Orquestación
 - .test_get_strategy_name
 - .test_get_confidence_score
-- .test_process_medical_text_tokenization_parameters
+- .test_assess_health_risks_low
 - 7.4. Estadísticas Detalladas de Análisis
 - Backend (Node.js/TypeScript)
 - 📝 Conclusiones
@@ -1064,10 +1065,10 @@
 - Comandos Útiles
 - Gestión de Ambientes
 - 🔄 Gestión de Servicios
-- .test_initialization_success
-- .test_analyze_symptoms_success
+- .test_create_follow_up_plan_required
+- .test_create_follow_up_plan_not_required
+- .test_create_follow_up_plan_critical
 - .test_analyze_symptoms_comprehensive_error_handling
-- autoprefixer
 - @opentelemetry/api
 - 10. CONCLUSIONES Y RECOMENDACIONES
 - 4. PLANTEAMIENTO DEL PROBLEMA
@@ -1086,6 +1087,7 @@
 - **Fase 20: Sostenibilidad y Continuidad Operacional** ❌ 0%
 - **Fase 21: Multitenancy y Expansión Geográfica** ❌ 0%
 - Restricciones y Mejores Prácticas
+- swagger-jsdoc
 - OWASP ZAP
 - Herramientas Recomendadas
 - 20. Convenciones y patrones
@@ -1119,6 +1121,7 @@
 - Optimizaciones de Memoria
 - Métricas y Monitoreo
 - Optimizaciones de Listas
+- swagger-ui-express
 - medical-app/jest.config.js
 - medical-app/package.json
 - update-env-from-tunnel.js
@@ -1139,11 +1142,12 @@
 - ⚠️ Importante
 - Ejemplos de uso
 - Ejemplos de uso
+- twilio
 - .test_extract_medications
 - .test_transcribe_base64_success
 - .test_check_allergy_conflicts
 - 🏗️ Arquitectura Técnica
-- .test_transcribe_base64_invalid
+- .test_generate_detailed_recommendations
 - 🔒 Seguridad
 - backend/scripts/coverage-report.js
 - check-heatmap-dates.js
@@ -1151,10 +1155,16 @@
 - verify-seed.js
 - .claude/skills/frontend-design/SKILL.md
 - 📈 Métricas y Rendimiento
+- .test_assess_health_risks
+- .test_create_follow_up_plan
+- .test_error_handling
 - Proveedores CDN Soportados
 - Cache Headers
 - Feature Flags
 - Introducción
+- .test_analyze_symptoms_comprehensive_with_trends
+- .test_analyze_symptoms_comprehensive_risk_assessment
+- @capacitor/app
 - 8. CRONOGRAMA
 - 11. Pruebas E2E — Backend (flujos API)
 - 12. Pruebas E2E — Frontend (Cypress)
@@ -1169,13 +1179,9 @@
 - 📋 Casos de Prueba Críticos
 - 9. Métricas de Progreso
 - Fase 6: Optimización & Performance (Sprint 8)
-- Fase 9: Analytics & BI (Sprint 12)
-- Fase 11: UX/UI (Sprint 14)
 - Fase 12: DevOps & Deployment (Sprint 15)
-- Fase 13: Escalabilidad & Arquitectura
 - Fase 14: Documentación & Capacitación
 - Fase 15: ML Avanzado
-- .test_perform_basic_analysis_fallback
 - Fase 5: Testing y Calidad (Sprints 6-7)
 - Fase 7: Funcionalidades Core (Sprints 9-10)
 - 🎯 Casos de Uso por Sprint
@@ -1254,7 +1260,6 @@
 - .agents/skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md
 - .agents/skills/vercel-react-best-practices/rules/server-serialization.md
 - .agents/skills/vercel-react-best-practices/rules/_template.md
-- .update_config
 - run_tests.sh
 - analysis/__init__.py
 - training/__init__.py
@@ -1262,6 +1267,8 @@
 - tests/factories/__init__.py
 - tests/__init__.py
 - integration/__init__.py
+- .test_urgency_without_severity_scores
+- Outputs
 - .test_summarize_newlines
 - .test_sentiment_neutral
 - .test_initialization_default
@@ -1277,33 +1284,10 @@
 - .test_generate_diagnosis_suggestions
 - .test_assess_medical_risks
 - .test_generate_medical_summary
-- .test_generate_detailed_recommendations_critical
 - .test_assess_patient_context_risk_low
-- .test_generate_detailed_recommendations_medium
-- .test_generate_detailed_recommendations_with_context
-- .test_assess_health_risks_moderate
-- .test_assess_health_risks_low
-- .test_create_follow_up_plan_required
-- .test_classify_disease_with_database
-- .test_get_general_question_response
-- .test_get_openai_response_urgency_levels
-- .test_service_initialization
-- .test_get_actionable_recommendation
-- .test_tokenize_spanish_text_basic
-- .test_classify_disease_no_match
-- .test_process_user_message_with_conversation_history
-- .test_tokenize_spanish_text_empty
-- .test_tokenize_spanish_text_special_characters
-- .test_tokenize_spanish_text_long_text
-- .test_get_openai_response_error_handling
-- .test_tokenize_spanish_text_none
-- .test_get_disease_ids_for_symptom_no_db
-- .test_classify_by_patterns_influenza
-- .test_classify_by_patterns_low_confidence
-- .test_tokenize_spanish_text_punctuation
-- .test_tokenize_spanish_text_short_tokens
-- .test_extract_symptom_keywords_basic
-- .test_extract_symptom_keywords_no_duplicates
+- .test_generate_medical_summary_includes_nested_risk_factors
+- .test_returns_critical_for_critical_symptoms
+- leaflet
 - .test_determine_urgency_low
 - .test_extract_symptoms_from_text
 - .test_extract_risk_factors_specific_patterns
@@ -1324,24 +1308,12 @@
 - .test_returns_medium_for_moderate_symptoms
 - .test_urgency_edge_case_max_score
 - .test_urgency_edge_case_min_score
-- .test_get_actionable_recommendation
 - .test_increases_urgency_with_risk_factors
-- .test_generate_detailed_recommendations
 - .test_urgency_with_high_severity_scores
 - .test_urgency_with_low_severity_scores
 - install-types.sh
-- .test_analyze_symptoms_comprehensive_with_trends
-- .test_analyze_symptoms_comprehensive_risk_assessment
-- .test_predict_with_ml_available
-- redis
-- 🔧 Requisitos Previos
-- .test_match_symptoms_to_disease
-- .test_calculate_disease_confidence
 - build-with-errors.js
 - kill-port.sh script
-- @capacitor/android
-- .test_get_disease_ids_for_symptom
-- .test_classify_by_patterns_rinitis
 - @capacitor/local-notifications
 - @capacitor/network
 - @capacitor/splash-screen
@@ -1433,9 +1405,7 @@
 - @radix-ui/react-toast
 - @radix-ui/react-toggle
 - .test_process_user_message_disease_classification
-- .test_returns_critical_for_critical_symptoms
 - @vercel/analytics
-- compression
 - postcss.config.mjs
 - scale-ai-services.sh script
 - vercel.json
@@ -1455,32 +1425,32 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 271 edges
-2. `logger` - 97 edges
+2. `logger` - 102 edges
 3. `OpenAIStrategy` - 76 edges
 4. `MedicalHistoryEntity` - 72 edges
 5. `TestCoreDomainsSupportService` - 71 edges
 6. `EnsemblePredictor` - 67 edges
 7. `AppError` - 66 edges
-8. `TestEnhancedChatbotService` - 57 edges
+8. `TestEnhancedChatbotService` - 58 edges
 9. `UserEntity` - 56 edges
 10. `TestAIServiceManager` - 54 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `LanguageSelector()` --indirect_call--> `code()`  [INFERRED]
   web/src/components/LanguageSelector.js → scripts/docs/generate_plan_pruebas.js
-- `attachDoctorWebSocket()` --indirect_call--> `reading()`  [INFERRED]
-  backend/src/sockets/doctorSocketHandler.ts → mobile/medical-app/__tests__/services/wearableWebSocket.test.ts
-- `PatientMonitoringPage()` --indirect_call--> `reading()`  [INFERRED]
-  web/src/pages/PatientMonitoringPage.js → mobile/medical-app/__tests__/services/wearableWebSocket.test.ts
-- `AudioAnalysisRequest` --uses--> `AudioTranscriptionService`  [INFERRED]
-  ai-services/api/routes/audio_analyzer.py → ai-services/services/audio_transcription_service.py
 - `AudioAnalysisRequest` --uses--> `CoughAnalysisService`  [INFERRED]
+  ai-services/api/routes/audio_analyzer.py → ai-services/services/cough_analysis_service.py
+- `CoughAnalysisResult` --uses--> `CoughAnalysisService`  [INFERRED]
+  ai-services/api/routes/audio_analyzer.py → ai-services/services/cough_analysis_service.py
+- `TranscriptionResult` --uses--> `CoughAnalysisService`  [INFERRED]
+  ai-services/api/routes/audio_analyzer.py → ai-services/services/cough_analysis_service.py
+- `AudioAnalysisResponse` --uses--> `CoughAnalysisService`  [INFERRED]
   ai-services/api/routes/audio_analyzer.py → ai-services/services/cough_analysis_service.py
 
 ## Import Cycles
 - 3-file cycle: `backend/src/services/emergencyMedicalInfoService.ts -> backend/src/services/emergencyService.ts -> backend/src/services/hospitalCommunicationService.ts -> backend/src/services/emergencyMedicalInfoService.ts`
 
-## Communities (1513 total, 377 thin omitted)
+## Communities (1485 total, 364 thin omitted)
 
 ### Community 0 - "AIServiceManager"
 Cohesion: 0.07
@@ -1488,79 +1458,79 @@ Nodes (30): CircuitState, Enum, Nombre de Objeto: circuit_breaker Fecha de Creac
 
 ### Community 1 - "src/types/index.ts"
 Cohesion: 0.03
-Nodes (72): analyze_message(), ChatMessageInput, ChatMessageOutput, BaseModel, get, post, Nombre de Objeto: chat_analyzer Fecha de Creación: 2026-04-25 Propietario: Cesar, Test endpoint to verify chat_analyzer router is working (+64 more)
+Nodes (48): MedicalHistoryService, Any, with_logging, with_metrics, with_retry, Perform basic medical history processing using service manager, Extract and analyze medical entities from text, Dedicated service for medical history processing operations (+40 more)
 
 ### Community 2 - "logger.ts"
-Cohesion: 0.05
-Nodes (27): asyncio, fixture, Test circuit breaker returns to open state after failure in half-open, Test circuit breaker state transitions, Test OpenAI-specific circuit breaker, Create OpenAI circuit breaker instance, Test OpenAI circuit breaker initialization, Test successful OpenAI API call (+19 more)
+Cohesion: 0.04
+Nodes (28): asyncio, fixture, Test circuit breaker returns to open state after failure in half-open, Test circuit breaker state transitions, Test OpenAI-specific circuit breaker, Create OpenAI circuit breaker instance, Test OpenAI circuit breaker initialization, Test successful OpenAI API call (+20 more)
 
 ### Community 3 - "src/services/alertService.ts"
 Cohesion: 0.02
-Nodes (97): config, parseCommaSeparated(), parseCriticalRoles(), getRedisClient(), RedisClientType, options, swaggerJsdoc, swaggerSpec (+89 more)
+Nodes (95): createMedicalHistory, deleteMedicalHistory, exportMedicalHistories, getAgeStats, getMedicalHistories, getMedicalHistoriesByDateRange, getMedicalHistoriesByLocation, getMedicalHistoryById (+87 more)
 
 ### Community 4 - "CoreDomainsSupportService"
-Cohesion: 0.04
-Nodes (26): asyncio, Test medical history analysis without model manager, Test risk factor extraction, Test severity assessment for high severity, Test severity assessment for medium severity, Test successful appointment scheduling optimization, Test appointment optimization for critical urgency, Test error handling in appointment optimization (+18 more)
+Cohesion: 0.06
+Nodes (16): asyncio, Test risk factor extraction, Test severity assessment for medium severity, Test symptom urgency analysis for high urgency, Test slot recommendation for critical urgency, Test error handling in prescription analysis, Test prescription recommendation generation, Test successful alert priority assessment (+8 more)
 
 ### Community 5 - "models/MedicalHistory.ts"
-Cohesion: 0.06
-Nodes (29): bulkImportResults, flagForReview, getAbnormalResults, getCriticalResults, getLabResults, getLatestResult, getPatientHistory, getPatientSummary (+21 more)
+Cohesion: 0.15
+Nodes (3): LabResultDocument, AbnormalValueAlert, LabService
 
 ### Community 6 - "MedicalBERTModel"
 Cohesion: 0.03
-Nodes (106): advanced_image_inference(), advanced_text_inference(), advanced_timeseries_forecast(), Config, ForecastPoint, ForecastRequest, ForecastResponse, ImageInferenceRequest (+98 more)
+Nodes (89): advanced_image_inference(), advanced_text_inference(), advanced_timeseries_forecast(), Config, ForecastPoint, ForecastRequest, ForecastResponse, ImageInferenceRequest (+81 more)
 
 ### Community 7 - "Exception"
-Cohesion: 0.03
-Nodes (63): Execute function with exponential backoff retry, asyncio, fixture, Test initialization with production environment, Test that manager auto-initializes when used, Test warm-up when model manager is not available, Test getting existing model manager, Test AI Service Manager implementation (+55 more)
+Cohesion: 0.02
+Nodes (72): Regresión: cuando ambos modelos ML fallan al cargar, el endpoint         recurre, CP-004-01 salida 2 (borde/límite): 'dificultad para respirar' sola         coinc, Mismo límite que el test anterior, cruzado en el otro sentido:         agregar ', CP-004-02 salida 2 (borde/límite): varios síntomas leves         ('congestión na, CP-014-01 salida 2 (borde/límite): SpO2 exactamente 90% es el         borde infe, CP-014-02 salida 2 (borde/límite): SpO2 exactamente 94% es el         límite sup, Salida 4 (error de infraestructura) compartida por CP-004-01,         CP-004-02,, CP-014-01 salida 4 (error de infraestructura): mismo mecanismo que         el te (+64 more)
 
 ### Community 8 - "emergencyController.ts"
-Cohesion: 0.12
-Nodes (12): EmergencyMedicalInfo, EmergencyRequest, HospitalCommunicationConfig, HospitalCommunicationService, HospitalNotification, HospitalSelection, { ambulanceService }, axiosGet (+4 more)
+Cohesion: 0.05
+Nodes (33): ApiResponseDTO, createErrorResponse(), ErrorResponseDTO, SuccessResponseDTO, App, hpp, isDev(), xss (+25 more)
 
 ### Community 9 - "src/index.ts"
 Cohesion: 0.04
-Nodes (43): appInstance, expressApp, swaggerUi, runLabImportManually(), startLabImportJobs(), stopLabImportJobs(), brotliCompression(), BrotliOptions (+35 more)
+Nodes (37): appInstance, expressApp, swaggerUi, brotliCompression(), BrotliOptions, APPOINTMENT_STATUSES, AppointmentModel, AppointmentSchema (+29 more)
 
 ### Community 10 - "useAppStore"
 Cohesion: 0.06
-Nodes (70): AppointmentForm(), AppointmentFormProps, DURATION_OPTIONS, REMINDER_OPTIONS, BottomNav(), BottomNavProps, MedicalApp(), AlertsView() (+62 more)
+Nodes (71): AppointmentForm(), AppointmentFormProps, DURATION_OPTIONS, REMINDER_OPTIONS, BottomNav(), BottomNavProps, MedicalApp(), AlertsView() (+63 more)
 
 ### Community 11 - "MetricsDecorator"
-Cohesion: 0.05
-Nodes (37): LoggingDecorator, Log function execution, Log message with data, Decorator for adding logging functionality to methods, Apply logging decorator to function, Log synchronous function execution, MetricsDecorator, Any (+29 more)
+Cohesion: 0.06
+Nodes (27): CATEGORY_COLORS_DARK, CATEGORY_COLORS_LIGHT, FactorChart(), localStorageMock, ThemeContext, ThemeProvider(), ThemeToggle(), Analytics() (+19 more)
 
 ### Community 12 - "CircuitBreaker"
 Cohesion: 0.05
 Nodes (42): Anexo A. Plantilla de Casos de Prueba, Anexo B. Registro de Incidencias, Anexo C. Informe Final del Laboratorio, Anexo D. Protocolo de Pruebas en Tiempo Real (Ejecución por Tercero), D.1 Entorno de prueba, D.2 Instrucciones para el evaluador, D.3 Escenarios, D.4 Hoja de registro de resultados (+34 more)
 
 ### Community 13 - ".create_strategy"
-Cohesion: 0.04
-Nodes (45): Any, Create rule-based strategy, Create hybrid strategy that combines multiple approaches, Create fallback strategy that tries multiple approaches, Create the optimal strategy for the given environment, Get information about which strategies are available, Create a strategy instance based on type, Create OpenAI strategy (+37 more)
+Cohesion: 0.14
+Nodes (18): ChatBotEnhanced(), LanguageSelector(), analyzeResponse, mlAnalyzeResponse, sessionResponse, I18nContext, I18nProvider(), useTranslation() (+10 more)
 
 ### Community 14 - "asyncio"
 Cohesion: 0.03
 Nodes (61): captured_openai_strategy(), conversational_service(), asyncio, fixture, parametrize, Security Tests — Prompt Injection en Servicios de IA  Cubre ataques que intentan, PI-01 — Inyección directa en mensaje conversacional., Payload de inyección no provoca excepción. (+53 more)
 
 ### Community 15 - "CacheDecorator"
-Cohesion: 0.04
-Nodes (49): CacheDecorator, CacheInvalidationDecorator, ConditionalCacheDecorator, Nombre de Objeto: cache_decorator Fecha de Creación: 2026-04-25 Propietario: Ces, Decorator for conditional caching based on function result, Apply conditional cache decorator to function, Generate cache key from function name and arguments, Decorator for conditional caching (+41 more)
+Cohesion: 0.03
+Nodes (65): CacheDecorator, CacheInvalidationDecorator, ConditionalCacheDecorator, Decorator for conditional caching based on function result, Apply conditional cache decorator to function, Generate cache key from function name and arguments, Decorator for cache invalidation, Apply cache invalidation decorator to function (+57 more)
 
 ### Community 16 - "offlineOperations.ts"
 Cohesion: 0.05
-Nodes (50): AlertFilters, AlertService, AppointmentFilters, AppointmentService, AvailabilityRequest, CreateAppointmentRequest, UpdateAppointmentRequest, CreateMedicalHistoryRequest (+42 more)
+Nodes (44): AlertService, AppointmentFilters, AppointmentService, AvailabilityRequest, CreateAppointmentRequest, UpdateAppointmentRequest, CreateMedicalHistoryRequest, MedicalHistoryFilters (+36 more)
 
 ### Community 17 - "asyncio"
-Cohesion: 0.04
-Nodes (54): cache_decorator(), Mantiene compatibilidad con la versión anterior donde `cache_decorator`     devo, circuit_breaker_decorator(), Decorator function for adding circuit breaker functionality to a function, logging_decorator(), Decorator function for adding logging to methods (test compatibility helper)., metrics_decorator(), Decorator function for adding metrics collection to methods (test compatibility (+46 more)
+Cohesion: 0.02
+Nodes (120): cache_decorator(), Nombre de Objeto: cache_decorator Fecha de Creación: 2026-04-25 Propietario: Ces, Decorator for conditional caching, Decorator for cache invalidation, Decorator function for adding caching to methods, Mantiene compatibilidad con la versión anterior donde `cache_decorator`     devo, with_cache(), with_cache_invalidation() (+112 more)
 
 ### Community 18 - "MedicalHistoryService"
 Cohesion: 0.18
-Nodes (6): asyncio, Test batch medical history processing, Las condiciones crónicas mencionadas en entities deben quedar en risk_factors, Test comprehensive processing with basic options, Test processing with entity extraction, Test medical summary generation
+Nodes (6): asyncio, Test batch medical history processing, Test basic processing fallback when no manager, Test error handling in comprehensive processing, Test processing with entity extraction, Test processing with risk assessment
 
 ### Community 19 - "EnhancedChatbotService"
-Cohesion: 0.18
-Nodes (13): build_disease_database(), determine_severity(), determine_urgency(), extract_keywords(), parse_diseases_markdown(), Any, Nombre de Objeto: disease_parser Fecha de Creación: 2026-04-25 Propietario: Cesa, Determine severity level based on symptom keywords (+5 more)
+Cohesion: 0.11
+Nodes (21): ChatImageModal(), ChatImageModalProps, COLOR_MAP, IMAGE_TYPES, ChatVoiceModal(), ChatVoiceModalProps, Command(), CommandDialog() (+13 more)
 
 ### Community 20 - "asyncio"
 Cohesion: 0.05
@@ -1572,23 +1542,19 @@ Nodes (57): AccordionContent(), AccordionItem(), AccordionTrigger(), Avatar(), A
 
 ### Community 22 - "MedicalHistoryEntity"
 Cohesion: 0.05
-Nodes (8): MedicalHistoryListResponse, MedicalHistoryResponse, MedicalHistoryEntity, MedicalHistoryRepository, MedicalHistoryRepository, CreateMedicalHistoryResponse, GetMedicalHistoryResponse, MongoMedicalHistoryRepository
-
-### Community 23 - "TestSymptomAnalysisService"
-Cohesion: 0.17
-Nodes (7): Test SymptomAnalysisService implementation, Test basic analysis using service manager, Test symptom trends analysis, Test generating recommendations with error, Test comprehensive symptom analysis with basic options, Test comprehensive analysis with recommendations, TestSymptomAnalysisService
+Nodes (6): MedicalHistoryEntity, MedicalHistoryRepository, MedicalHistoryRepository, GetMedicalHistoryRequest, GetMedicalHistoryResponse, MongoMedicalHistoryRepository
 
 ### Community 24 - "seedDemoData.ts"
-Cohesion: 0.05
-Nodes (41): ALERT_CATEGORIES, ALERT_CATEGORY_OPTIONS, ALERT_PRIORITIES, ALERT_PRIORITY_OPTIONS, ALERT_STATUS_OPTIONS, ALERT_STATUSES, APPOINTMENT_STATUS_OPTIONS, APPOINTMENT_STATUSES (+33 more)
+Cohesion: 0.06
+Nodes (71): ALERT_CATEGORIES, ALERT_CATEGORY_OPTIONS, ALERT_PRIORITIES, ALERT_PRIORITY_OPTIONS, ALERT_STATUS_OPTIONS, ALERT_STATUSES, APPOINTMENT_STATUS_OPTIONS, APPOINTMENT_STATUSES (+63 more)
 
 ### Community 25 - "automaticReportService.ts"
-Cohesion: 0.05
-Nodes (33): exportReport, generateReport, getAllReports, getLatestReport, getReportById, getReportsByType, getReportStats, generateManualReport() (+25 more)
+Cohesion: 0.07
+Nodes (22): AnomalySchema, AutomaticReport, AutomaticReportDocument, AutomaticReportSchema, ReportStatus, ReportType, backfillDailyReports(), connectDatabase() (+14 more)
 
 ### Community 26 - "services/index.ts"
-Cohesion: 0.03
-Nodes (48): AuthenticateOptions, BiometricState, BIOMETRY_LABELS, BIOMETRY_TYPE_MAP, BiometryType, isNative(), useBiometricAuth(), ApiClient (+40 more)
+Cohesion: 0.08
+Nodes (24): EnhancedChatbotService, Any, Get response when no symptoms are detected, Use ML model with SHAP for prediction (or ensemble if available), Try to load ML models for predictions, Load the 124 diseases database, Tokenize Spanish text and extract key medical terms         Returns clean tokens, Extract medical keywords that are symptoms from tokens - WITHOUT DUPLICATES (+16 more)
 
 ### Community 27 - "CircuitBreakerDecorator"
 Cohesion: 0.04
@@ -1604,7 +1570,7 @@ Nodes (18): _condense_xml(), pack(), Path, Pack a directory into a DOCX, PPTX, o
 
 ### Community 30 - "EnsemblePredictor"
 Cohesion: 0.11
-Nodes (15): cancelEmergency, createEmergency, detectEmergency, getActiveEmergencies, getAmbulanceInfo, getEmergencies, getEmergencyMedicalInfo, getEmergencyMedicalSummary (+7 more)
+Nodes (24): acknowledgeAlert, ALLOWED_CHANNELS, createAlert, createCriticalSymptomAlert, getAlertDashboardSummary, getAlertMonitoringMetrics, getUserAlerts, notifyDoctorForCriticalCase (+16 more)
 
 ### Community 31 - "run_pipeline"
 Cohesion: 0.06
@@ -1612,35 +1578,35 @@ Nodes (43): EpidemiologicalEnricher, jitter(), KaggleCSVExtractor, main(), Medic
 
 ### Community 32 - "LoggingDecorator"
 Cohesion: 0.05
-Nodes (30): asyncio, fixture, Test logging with args disabled, Test logging with result enabled, Test logging with result disabled, Tests for LoggingDecorator, Test logging with execution time enabled, Test logging with execution time disabled (+22 more)
+Nodes (36): LoggingDecorator, Log function execution, Log message with data, Decorator for adding logging functionality to methods, Apply logging decorator to function, Log synchronous function execution, asyncio, fixture (+28 more)
 
 ### Community 33 - "benchmark"
-Cohesion: 0.08
-Nodes (10): validateFhirResource(), validateFhirResources(), ValidationError, ValidationResult, ValidationWarning, validators, { fhirService }, { hospitalSyncService } (+2 more)
+Cohesion: 0.06
+Nodes (28): asyncio, Test get_cache cuando hay una excepción, Test set_cache cuando hay una excepción, Tests adicionales para cache decorator, Test cache decorator con resultado tipo dict, Test cache decorator con resultado tipo list, Test que el decorator maneja fallos de cache correctamente, Tests para conditional cache decorator (+20 more)
 
 ### Community 34 - "asyncio"
-Cohesion: 0.09
-Nodes (18): fixture, performance, Tests de stress (stress testing), Create ensemble predictor, Stress test: carga extrema de predicciones, Stress test: verificar uso de memoria bajo carga, Tests de resistencia (endurance testing), Create ensemble predictor (+10 more)
+Cohesion: 0.20
+Nodes (5): fixture, Create ensemble predictor, Create ensemble predictor, CoughAnalysisService con librosa stub devolviendo arreglos realistas, Create ensemble predictor
 
 ### Community 35 - "asyncio"
 Cohesion: 0.04
 Nodes (36): asyncio, fixture, Test soft delete functionality via delete() (BaseRepository has no separate soft, Test that create() adds audit fields (BaseRepository has no separate create_with, Test document versioning via create() (BaseRepository has no separate create_wit, Test medical history repository implementation, Test base repository implementation, Create medical history repository instance (+28 more)
 
 ### Community 36 - "CoughAnalysisService"
-Cohesion: 0.12
-Nodes (16): CoughAnalysisService, Any, ndarray, Analyze cough characteristics based on audio features         Uses medical knowl, Use trained ML model to classify cough and provide medical diagnosis, Service for analyzing cough audio using trained ML models     Uses trained cough, Prepare feature vector from extracted audio features for ML model, Classify severity and urgency based on cough type (+8 more)
+Cohesion: 0.10
+Nodes (27): analyze_cough(), AudioAnalysisRequest, AudioAnalysisResponse, CoughAnalysisResult, get_cough_service(), get_transcription_service(), BaseModel, post (+19 more)
 
 ### Community 37 - "SymptomAnalysisService"
-Cohesion: 0.05
-Nodes (37): Any, with_logging, with_metrics, with_retry, Analyze symptom trends for the patient, Generate detailed recommendations based on analysis, Dedicated service for symptom analysis operations, Assess health risks based on analysis (+29 more)
+Cohesion: 0.11
+Nodes (14): safelyRun(), startInstitutionalReportJobs(), stopInstitutionalReportJobs(), HealthCenterModel, HealthCenterType, NearbySearchParams, ExternalAlertInput, ExternalHealthCenterInput (+6 more)
 
 ### Community 38 - "dependencies"
 Cohesion: 0.03
-Nodes (71): aws-sdk, dependencies, aws-sdk, axios, bcryptjs, cors, csv-writer, dotenv (+63 more)
+Nodes (75): aws-sdk, dependencies, aws-sdk, axios, bcryptjs, compression, cors, csv-writer (+67 more)
 
 ### Community 39 - "wearables.tsx"
-Cohesion: 0.05
-Nodes (29): asyncio, Tests adicionales para aumentar la cobertura de código, Test get_cache cuando hay una excepción, Test set_cache cuando hay una excepción, Tests adicionales para cache decorator, Test cache decorator con resultado tipo dict, Test cache decorator con resultado tipo list, Test que el decorator maneja fallos de cache correctamente (+21 more)
+Cohesion: 0.09
+Nodes (19): EMERGENCY_TYPES, EmergencyView(), EmergencyViewProps, HEALTH_CENTER_TYPE_LABELS, HealthCenterMap, STATUS_CONFIG, centerIcon, HEALTH_CENTER_TYPE_LABELS (+11 more)
 
 ### Community 40 - "TestPatientFriendlyExplainer"
 Cohesion: 0.04
@@ -1655,8 +1621,8 @@ Cohesion: 0.03
 Nodes (63): devDependencies, eslint, jest, jest-extended, jest-junit, mongodb-memory-server, nodemon, prettier (+55 more)
 
 ### Community 43 - "PROJECT_ROADMAP.md"
-Cohesion: 0.08
-Nodes (19): safelyRun(), startInstitutionalReportJobs(), stopInstitutionalReportJobs(), HealthCenterDocument, HealthCenterModel, HealthCenterNearbyResult, HealthCenterSchema, HealthCenterType (+11 more)
+Cohesion: 0.05
+Nodes (37): Any, with_logging, with_metrics, with_retry, Analyze symptom trends for the patient, Generate detailed recommendations based on analysis, Dedicated service for symptom analysis operations, Assess health risks based on analysis (+29 more)
 
 ### Community 44 - "LazyModelLoader"
 Cohesion: 0.05
@@ -1667,56 +1633,56 @@ Cohesion: 0.05
 Nodes (32): asyncio, fixture, Test entity creation failure, Test getting entity by ID, Test getting entity by ID when not found, Tests for BaseRepository, Test getting entity by ID with invalid ObjectId string, Test successful entity update (+24 more)
 
 ### Community 46 - "TestOpenAIStrategy"
-Cohesion: 0.02
-Nodes (99): create_sample_datasets(), get_sample_medical_histories(), get_sample_symptoms(), MedicalDataProcessor, Any, Nombre de Objeto: medical_data Fecha de Creación: 2026-04-25 Propietario: Cesar, Calculate overall severity score based on symptoms, Get sample medical histories for testing (+91 more)
+Cohesion: 0.07
+Nodes (22): asyncio, Test get_cache con valor string, Test get_cache cuando el valor es None, Test delete_cache exitoso, Test delete_cache con excepción, Test clear_cache_pattern con keys encontradas, Tests extendidos para cache, Test clear_cache_pattern sin keys encontradas (+14 more)
 
 ### Community 47 - "analyticsRoutes.ts"
-Cohesion: 0.04
-Nodes (46): mongoose, SymptomReport, symptomReportSchema, ALLOWED_GROUP_FIELDS, ChatConversation, DISTRICT_MAPPING, DistrictAggregate, MOCK_HEATMAP (+38 more)
+Cohesion: 0.03
+Nodes (60): runLabImportManually(), startLabImportJobs(), stopLabImportJobs(), router, upload, sampleHealthCenters, BIConnectorConfig, BIDataExport (+52 more)
 
 ### Community 48 - "TestEdgeCases"
-Cohesion: 0.05
-Nodes (42): ChatBotEnhanced(), CATEGORY_COLORS_DARK, CATEGORY_COLORS_LIGHT, FactorChart(), LanguageSelector(), analyzeResponse, mlAnalyzeResponse, sessionResponse (+34 more)
+Cohesion: 0.09
+Nodes (21): AnalysisStrategy, ABC, Any, Nombre de Objeto: analysis_strategy Fecha de Creación: 2026-04-25 Propietario: C, Abstract base class for AI analysis strategies, Analyze symptoms and provide recommendations, Process medical history text, Get the name of this strategy (+13 more)
 
 ### Community 49 - "asyncio"
 Cohesion: 0.05
 Nodes (54): _analyze_overall_trend(), analyze_symptoms(), _determine_follow_up(), _generate_symptom_recommendations(), _generate_trend_recommendations(), get_general_recommendations(), get_symptom_trends(), _identify_warning_signs() (+46 more)
 
-### Community 50 - "DOCUMENTATION_INDEX.md"
-Cohesion: 0.05
-Nodes (21): Fase A1: Infra y Core, Fase A2: Modelos y Analítica, Fase A3: Avances ML/NLP/AutoML, Fase A4: Calidad y Rendimiento, Hitos, 🤖 Roadmap AI Services (FastAPI) - RespiCare Tacna, Roadmaps por Componente, Roadmaps por Área (+13 more)
-
 ### Community 51 - "TestAudioTranscriptionService"
-Cohesion: 0.06
-Nodes (29): asyncio, Test confidence calculation from segments, Test AudioTranscriptionService implementation, Test transcription with no segments, Test transcription with empty text result, Test base64 transcription, Test base64 transcription with invalid base64, Test that temporary files are cleaned up (+21 more)
+Cohesion: 0.05
+Nodes (33): asyncio, fixture, Test confidence calculation from segments, Test AudioTranscriptionService implementation, Test transcription with no segments, Test transcription with empty text result, Create audio transcription service instance, Test base64 transcription (+25 more)
 
 ### Community 52 - "TestLocalModelStrategy"
-Cohesion: 0.16
-Nodes (19): createFhirResource, getCapabilities, getFhirResource, getRegisteredHospitals, parseHl7ToFhir, patchFhirResource, processFhirBundle, searchFhirResources (+11 more)
+Cohesion: 0.13
+Nodes (17): Nombre de Objeto: respiratory_diseases_comprehensive Fecha de Creación: 2026-04-, Nombre de Objeto: HybridRuleMLSystem Fecha de Creación: 2026-04-25 Propietario:, Nombre de Objeto: MultiTaskNeuralNetwork Fecha de Creación: 2026-04-25 Propietar, Nombre de Objeto: RandomForestDiseaseClassifier Fecha de Creación: 2026-04-25 Pr, Nombre de Objeto: synthetic_dataset_generator Fecha de Creación: 2026-04-25 Prop, generate_dataset(), main(), DataFrame (+9 more)
+
+### Community 53 - "TestModelFactory"
+Cohesion: 0.10
+Nodes (18): Aplicación, Destrucción, Error: "Namespace ya existe", Error: "No se puede conectar al cluster", Estructura, Inicialización, Mejores Prácticas, Outputs (+10 more)
 
 ### Community 54 - "dependencies"
 Cohesion: 0.03
 Nodes (59): autoprefixer, @capacitor/cli, @capacitor-community/bluetooth-le, @capacitor-community/sqlite, @capacitor/core, @capacitor/geolocation, @capacitor/haptics, capacitor-health-connect (+51 more)
 
 ### Community 55 - "lib/types/index.ts"
-Cohesion: 0.08
-Nodes (21): COMMON_SYMPTOMS, DURATION_OPTIONS, SelectedSymptom, SEVERITY_OPTIONS, SymptomAnalyzer(), ModernInput, AnalyzeResponse, HistoryResponse (+13 more)
+Cohesion: 0.06
+Nodes (32): COMMON_SYMPTOMS, DURATION_OPTIONS, SelectedSymptom, SEVERITY_OPTIONS, SymptomAnalyzer(), ModernInput, AlertFilters, AnalyzeResponse (+24 more)
 
 ### Community 56 - "ExternalServiceCircuitBreaker"
-Cohesion: 0.08
-Nodes (29): analyzeSymptoms, analyzeSymptomsML, getAIServiceStatus, getGeneralRecommendations, getSymptomAnalysisHistory, getSymptomStatistics, getSymptomTrends, VALID_URGENCY_LEVELS (+21 more)
+Cohesion: 0.07
+Nodes (27): getWearableData(), getWearableMetrics(), syncWearableData(), IWearableData, WearableData, WearableDataSchema, patientIdValidation, queryValidation (+19 more)
 
 ### Community 57 - "TestXGBoostDiseaseClassifier"
 Cohesion: 0.04
-Nodes (31): fixture, skipif, Test respiratory distress indicator, Test feature creation with string symptoms, Test feature creation with patient age, Test feature creation without patient age, Test hyperparameter optimization, Test basic model training (+23 more)
+Nodes (29): fixture, skipif, Test respiratory distress indicator, Test feature creation with string symptoms, Test feature creation with patient age, Test feature creation without patient age, Test hyperparameter optimization, Test basic model training (+21 more)
 
 ### Community 58 - ".error"
-Cohesion: 0.03
-Nodes (49): disconnectRedis(), createIndexes(), mongoose, clearDatabase(), connectDatabase(), sampleMedicalHistories, sampleUsers, seedDatabase() (+41 more)
+Cohesion: 0.05
+Nodes (23): createIndexes(), mongoose, clearDatabase(), connectDatabase(), sampleMedicalHistories, sampleUsers, seedDatabase(), seedMedicalHistories() (+15 more)
 
 ### Community 59 - "ThemeProvider.js"
-Cohesion: 0.09
-Nodes (14): safelyRun(), startAppointmentJobs(), stopAppointmentJobs(), AppointmentDocument, AppointmentService, AvailabilityQuery, CreateAppointmentPayload, ReschedulePayload (+6 more)
+Cohesion: 0.08
+Nodes (21): LocalModelStrategy, Any, ndarray, Format symptoms for model input, Process symptom classification predictions, Process medical text predictions, Determine urgency level from model predictions, Generate recommendations based on model predictions (+13 more)
 
 ### Community 60 - "TestPatientRepository"
 Cohesion: 0.05
@@ -1724,11 +1690,11 @@ Nodes (28): asyncio, fixture, Test getting patient by patient_id when not found,
 
 ### Community 61 - "🎨 Guía de UX/UI - RespiCare Tacna"
 Cohesion: 0.20
-Nodes (9): Ejemplos de Capturas, 🎨 Guía de UX/UI - RespiCare Tacna, Mejores Prácticas, Mobile, Mobile - Home Screen, Recursos, Web, Web - Dashboard (+1 more)
+Nodes (10): Accesibilidad Web, Componentes Principales, Dark Theme, Estructura, Implementación, Layout Principal, Light Theme, Temas (+2 more)
 
 ### Community 62 - "api/config.ts"
-Cohesion: 0.07
-Nodes (22): ChatInputBar(), ChatMessageList(), ChatMessageListProps, useChatSession(), UseChatSessionProps, useChatStorage(), useImageAnalyzer(), UseImageAnalyzerProps (+14 more)
+Cohesion: 0.10
+Nodes (16): ChatInputBar(), ChatMessageList(), ChatMessageListProps, useChatSession(), UseChatSessionProps, useChatStorage(), useImageAnalyzer(), UseImageAnalyzerProps (+8 more)
 
 ### Community 63 - "TestExternalServiceCircuitBreaker"
 Cohesion: 0.06
@@ -1739,16 +1705,16 @@ Cohesion: 0.07
 Nodes (28): get_monitor(), PredictionMonitor, Any, Nombre de Objeto: prediction_monitor Fecha de Creación: 2026-04-25 Propietario:, Log a prediction for monitoring                  Args:             symptoms: Lis, Log medical feedback for a prediction                  Args:             predict, Population Stability Index para detectar drift entre distribuciones.          Re, Calcula métricas de equidad por grupos demográficos en las predicciones registra (+20 more)
 
 ### Community 65 - "main.py"
-Cohesion: 0.04
-Nodes (56): _allow_request(), AnalysisRequest, AnalysisResponse, analyze_query(), body_size_limit_middleware(), generate_response(), get_diseases(), get_symptom_categories() (+48 more)
+Cohesion: 0.13
+Nodes (13): AnalysisRequest, AnalysisResponse, BaseModel, Tests for request/response models, Test AnalysisRequest model creation, Test AnalysisRequest with minimal fields, Test AnalysisResponse model creation, Tests for rate limiting logic (alternative naming) (+5 more)
 
 ### Community 66 - "TestOpenAICircuitBreaker"
 Cohesion: 0.05
 Nodes (27): asyncio, fixture, Test handling OpenAI API error, Test handling generic exception, Test handling rate limit error below threshold, Test handling rate limit error above threshold, Test handling timeout error, Tests for OpenAICircuitBreaker (+19 more)
 
 ### Community 67 - "useAuth"
-Cohesion: 0.04
-Nodes (44): AppointmentCalendar(), formatDateTime(), Navbar(), PATIENT_HEALTH_LINKS, STAFF_ANALYTICS_LINKS, STAFF_CLINICAL_LINKS, ProtectedRoute(), ReferralManagement() (+36 more)
+Cohesion: 0.05
+Nodes (42): AIAnalysisReview(), confidenceStatusClass(), DECISION_LABELS, URGENCY_LABELS, URGENCY_STATUS_CLASS, AppointmentCalendar(), formatDateTime(), ChatBot() (+34 more)
 
 ### Community 68 - "Settings"
 Cohesion: 0.06
@@ -1767,8 +1733,8 @@ Cohesion: 0.04
 Nodes (28): fixture, Tests for api/routes/chat_analyzer.py, Test message analysis with missing message, Test message analysis with empty message, Test message analysis with conversation history, Test message analysis with context, Test message analysis with session ID, Test message analysis with service initialization error (+20 more)
 
 ### Community 72 - "UserEntity"
-Cohesion: 0.08
-Nodes (4): UserEntity, UserRepository, UserRepository, MongoUserRepository
+Cohesion: 0.06
+Nodes (11): User, UserEntity, UserRepository, UserRepository, AuthenticateUserRequest, AuthenticateUserResponse, RegisterUserResponse, MongoUserRepository (+3 more)
 
 ### Community 73 - "🐳 Guía de Docker Compose para Desarrollo"
 Cohesion: 0.04
@@ -1783,8 +1749,8 @@ Cohesion: 0.04
 Nodes (48): 1. Naming de Spans, 2. Atributos de Spans, 3. Sampling, 4. Métricas de Negocio, 5. Performance, 6. Seguridad, AI Services, Alto uso de recursos (+40 more)
 
 ### Community 76 - "MedicalHistoryService.ts"
-Cohesion: 0.10
-Nodes (30): CreateMedicalHistoryRequest, GetMedicalHistoryRequest, MedicalHistory, SyncStatus, CreateMedicalHistoryRequest, GetMedicalHistoryRequest, Location, Symptom (+22 more)
+Cohesion: 0.08
+Nodes (32): CreateMedicalHistoryRequest, GetMedicalHistoryRequest, MedicalHistoryListResponse, MedicalHistoryResponse, MedicalHistory, SyncStatus, CreateMedicalHistoryRequest, CreateMedicalHistoryResponse (+24 more)
 
 ### Community 77 - "📊 Informe de Aplicación de Pruebas Unitarias - RespiCare"
 Cohesion: 0.13
@@ -1799,24 +1765,24 @@ Cohesion: 0.04
 Nodes (19): AvailableResult, @capacitor/geolocation, @capacitor/local-notifications, capacitor-native-biometric, @capacitor/network, @capacitor/preferences, @capacitor/splash-screen, ConnectionType (+11 more)
 
 ### Community 80 - "XGBoostDiseaseClassifier"
-Cohesion: 0.02
-Nodes (88): Nombre de Objeto: respiratory_diseases_comprehensive Fecha de Creación: 2026-04-, Nombre de Objeto: HybridRuleMLSystem Fecha de Creación: 2026-04-25 Propietario:, Initialize hybrid system, MultiTaskNeuralNetwork, Any, DataFrame, ndarray, Nombre de Objeto: MultiTaskNeuralNetwork Fecha de Creación: 2026-04-25 Propietar (+80 more)
+Cohesion: 0.10
+Nodes (15): Any, DataFrame, ndarray, RandomForestDiseaseClassifier, Train Random Forest model                  Args:             X: Feature matrix, Predict disease from symptoms                  Args:             symptoms: List, Check if symptoms match emergency rules, Classify urgency based on symptoms (+7 more)
 
 ### Community 81 - "BaseRepository"
 Cohesion: 0.08
 Nodes (24): Nombre de Objeto: ai_result_repository Fecha de Creación: 2026-04-25 Propietario, BaseRepository, IRepository, ABC, Any, Nombre de Objeto: base_repository Fecha de Creación: 2026-04-25 Propietario: Ces, Update an existing entity with versioning, Soft delete an entity (mark as deleted) (+16 more)
 
 ### Community 82 - "TestSymptomPromptStructure"
-Cohesion: 0.03
-Nodes (47): BleClientType, BleStatus, bleWearable, BleWearableService, getBleClient(), parseHeartRate(), parseSFLOAT(), parseSpO2() (+39 more)
+Cohesion: 0.04
+Nodes (39): cancelEmergency, createEmergency, detectEmergency, getActiveEmergencies, getAmbulanceInfo, getEmergencies, getEmergencyMedicalInfo, getEmergencyMedicalSummary (+31 more)
 
 ### Community 83 - "TestRiskPersonalizationSystem"
 Cohesion: 0.07
 Nodes (28): AgeGroup, get_personalization_system(), Any, Enum, Nombre de Objeto: risk_personalization Fecha de Creación: 2026-04-25 Propietario, Get age group for given age, Calculate overall risk level based on age and risk factors                  Args, Adjust prediction confidence based on age and risk factors                  Args (+20 more)
 
 ### Community 84 - "test_additional_coverage.py"
-Cohesion: 0.10
-Nodes (18): Aplicación, Destrucción, Error: "Namespace ya existe", Error: "No se puede conectar al cluster", Estructura, Inicialización, Mejores Prácticas, Outputs (+10 more)
+Cohesion: 0.13
+Nodes (10): FakeLabelEncoder, FakeModel, FakeVectorizer, loaded_explainer(), _percentile(), fixture, performance, Performance Tests - SHAPDiseaseExplainer.explain_prediction() (RF-006)  Cierra l (+2 more)
 
 ### Community 85 - "TestAIResultRepository"
 Cohesion: 0.06
@@ -1831,16 +1797,16 @@ Cohesion: 0.04
 Nodes (45): 1.1 Arquitectura de Tres Ambientes, 1.2 Ambiente de Desarrollo (DEV), 1.3 Ambiente de QA / Staging, 1.4 Ambiente de Producción (PROD), 1.5 Matriz de Riesgo por Ambiente, 1. Definición de Ambientes, 2.1.1 Separación en Microservicios, 2.1.2 Clean Architecture en el Backend (+37 more)
 
 ### Community 88 - "asyncio"
-Cohesion: 0.02
-Nodes (74): conversational_service(), explainer(), asyncio, fixture, parametrize, LLM Testing — Pruebas de Alucinaciones y Casos Borde  Estrategia:   - Verifica q, Historial de conversación vacío no provoca error., Parser devuelve dict válido ante respuesta LLM vacía. (+66 more)
+Cohesion: 0.03
+Nodes (68): conversational_service(), explainer(), asyncio, fixture, parametrize, LLM Testing — Pruebas de Alucinaciones y Casos Borde  Estrategia:   - Verifica q, Historial de conversación vacío no provoca error., Parser devuelve dict válido ante respuesta LLM vacía. (+60 more)
 
 ### Community 89 - "✅ Retraining Automático Basado en Feedback Médico - COMPLETADO"
-Cohesion: 0.03
-Nodes (51): LocalModelStrategy, Any, ndarray, Format symptoms for model input, Process symptom classification predictions, Process medical text predictions, Determine urgency level from model predictions, Generate recommendations based on model predictions (+43 more)
+Cohesion: 0.04
+Nodes (30): asyncio, fixture, Tests for strategies/local_model_strategy.py, Test symptom analysis falls back when models not available, Test symptom analysis with context, Test error handling in symptom analysis, Test successful medical text processing, Test medical text processing falls back when models not available (+22 more)
 
 ### Community 90 - "✅ RespiCare - Mejoras de Docker Completadas"
-Cohesion: 0.07
-Nodes (20): patch, Test creating local transformer with custom parameters, Test creating SciSpacy model, Test creating SciSpacy model with download, Test creating custom medical model, Test creating custom medical model with kwargs, Test creating rule-based model, Test creating model with unknown type (+12 more)
+Cohesion: 0.04
+Nodes (41): Any, Create local transformer model, Create SciSpacy model, Create custom medical model, Create rule-based model, Create a suite of models for different environments, Get information about which models are available, Create a model instance based on type (+33 more)
 
 ### Community 91 - "devDependencies"
 Cohesion: 0.04
@@ -1859,8 +1825,8 @@ Cohesion: 0.05
 Nodes (43): 1. Dashboard Ejecutivo (Web - Administradores), 1. Revisar Dashboards Regularmente, 1. Total de Consultas, 1. Total de Pacientes Registrados, 2. Citas Programadas, 2. Dashboard Clínico (Web - Médicos), 2. Interpretar en Contexto, 2. Tasa de Crecimiento de Casos (+35 more)
 
 ### Community 95 - "TestCache"
-Cohesion: 0.03
-Nodes (81): detailed_health_check(), health_check(), liveness_check(), Any, get, Nombre de Objeto: health Fecha de Creación: 2026-04-25 Propietario: Cesar Fabian, Kubernetes readiness probe, Kubernetes liveness probe (+73 more)
+Cohesion: 0.04
+Nodes (51): CacheService, clear_cache_pattern(), close_cache(), delete_cache(), get_cache(), get_cache_client(), init_cache(), Any (+43 more)
 
 ### Community 96 - "smsService.ts"
 Cohesion: 0.09
@@ -1878,17 +1844,21 @@ Nodes (42): 1. RESUMEN, 2.1 Importancia del Proyecto, 2.2 Conocimientos Científ
 Cohesion: 0.05
 Nodes (42): 10. DevOps e Infraestructura, 11. Calidad y Testing, 12. Estructura de Carpetas, 13. Resumen de Logros Técnicos, 14. Conclusiones, 1. Descripción General, 2. Arquitectura del Sistema, 3. Stack Tecnológico (+34 more)
 
+### Community 100 - "parametrize"
+Cohesion: 0.04
+Nodes (48): ApiClient, ApiError, API_CONFIG, API_ENDPOINTS, clearAuthTokens(), getChatBaseURL(), getOriginalBaseURL(), getRefreshToken() (+40 more)
+
 ### Community 101 - "TestRuleBasedStrategy"
-Cohesion: 0.08
-Nodes (25): CoreDomainsSupportService, Any, with_logging, with_metrics, Analiza la seguridad de una prescripción         Soporte indirecto para el domin, Evalúa la prioridad de una alerta basándose en síntomas y contexto         Sopor, Extrae factores de riesgo del texto, Servicio de soporte indirecto para dominios core     Proporciona capacidades de (+17 more)
+Cohesion: 0.09
+Nodes (23): get_model_manager(), get_service_manager(), Nombre de Objeto: dependencies Fecha de Creación: 2026-08-06 Propietario: Cesar, Dependency provider for the global ModelManager singleton, Dependency provider for the global AIServiceManager singleton, AlertPriorityRequest, analyze_medical_history(), analyze_prescription() (+15 more)
 
 ### Community 102 - "rules"
 Cohesion: 0.05
 Nodes (45): extends, ignorePatterns, dist/**, node_modules/**, **/*.spec.ts, **/*.test.ts, parser, parserOptions (+37 more)
 
 ### Community 103 - "scripts"
-Cohesion: 0.05
-Nodes (43): scripts, analyze, audit, audit:fix, build, code-quality, dev, diagrams:generate (+35 more)
+Cohesion: 0.04
+Nodes (47): scripts, analyze, audit, audit:fix, build, code-quality, dev, diagrams:generate (+39 more)
 
 ### Community 104 - "hooks/use-toast.ts"
 Cohesion: 0.08
@@ -1916,43 +1886,47 @@ Nodes (40): 1. PRINCIPIO DE SEPARACIÓN DE AMBIENTES, 2.1 Diagrama de Servicios 
 
 ### Community 110 - "App.js"
 Cohesion: 0.07
-Nodes (33): AdminPage, AlertsPage, Analytics, App(), AppointmentsPage, ConsentsPage, Dashboard, EducationalContentPage (+25 more)
+Nodes (34): AdminPage, AlertsPage, Analytics, App(), AppointmentsPage, ConsentsPage, Dashboard, DoctorReviewPage (+26 more)
 
 ### Community 111 - "apiBase.js"
-Cohesion: 0.09
-Nodes (20): AlertConsole(), AnalyticsDashboard(), AnalyticsDashboardSimple(), ChatBot(), TemporalTrends(), mockDashboardPayload, mockDashboardData, mockSuccessResponse (+12 more)
+Cohesion: 0.13
+Nodes (12): safelyRun(), startAppointmentJobs(), stopAppointmentJobs(), AvailabilityQuery, CreateAppointmentPayload, ReschedulePayload, UpdateAppointmentPayload, AppointmentStatus (+4 more)
 
 ### Community 112 - "test_main_endpoints.py"
 Cohesion: 0.06
 Nodes (23): analyze_query(), fixture, Tests for main.py - FastAPI application, Test root endpoint returns correct response, Tests for diseases endpoint, Test get diseases endpoint, Test that expected diseases are in the list, Tests for symptoms endpoint (+15 more)
 
 ### Community 113 - "LocalModelStrategy"
-Cohesion: 0.08
-Nodes (18): FhirBundle, FhirResource, FhirService, FhirServiceOptions, ExternalHistorySync, HospitalSyncService, HospitalSystemConfig, SyncResult (+10 more)
+Cohesion: 0.05
+Nodes (37): createFhirResource, getCapabilities, getFhirResource, getRegisteredHospitals, parseHl7ToFhir, patchFhirResource, processFhirBundle, searchFhirResources (+29 more)
 
 ### Community 114 - "TestAdversarialAttacks"
 Cohesion: 0.05
 Nodes (24): fixture, security, Test detection of model extraction attacks, Test detection of membership inference attacks, Test input sanitization against adversarial inputs, Tests for adversarial attack detection and prevention, Test output sanitization to prevent information leakage, Tests for ML model security (+16 more)
 
 ### Community 115 - "DependencyContainer.ts"
-Cohesion: 0.08
-Nodes (9): AuthResponse, AuthService, LoginRequest, RegisterRequest, BcryptHashService, HashService, JWTTokenService, TokenPayload (+1 more)
+Cohesion: 0.06
+Nodes (14): AuthResponse, AuthService, LoginRequest, RegisterRequest, BcryptHashService, HashService, JWTTokenService, TokenPayload (+6 more)
 
 ### Community 116 - "errorHandler.ts"
 Cohesion: 0.06
 Nodes (32): AI_REVIEW_SIGNATURE_METHODS, AI_REVIEW_STATUSES, AIAnalysisDocument, AIAnalysisModel, AIAnalysisReview, AIAnalysisReviewSchema, AIAnalysisSchema, AIReviewSignature (+24 more)
 
 ### Community 117 - "alertController.ts"
-Cohesion: 0.18
-Nodes (3): EmergencyMedicalInfoService, { fhirService }, { labService }
+Cohesion: 0.08
+Nodes (21): Any, DataFrame, ndarray, Add realistic variations to symptoms, Generate full synthetic dataset                  Args:             samples_per_d, Convert symptoms list to feature vector (binary encoding)                  Args:, Generate augmented synthetic data for data balancing, Generate synthetic training data for ML models (+13 more)
 
 ### Community 118 - "educationalContentService.ts"
-Cohesion: 0.04
-Nodes (58): adminCreateUser, adminToggleUserActive, adminUpdateUser, changePassword, deactivateAccount, getProfile, getUsers, getUserStats (+50 more)
+Cohesion: 0.12
+Nodes (24): adminCreateUser, adminToggleUserActive, adminUpdateUser, changePassword, deactivateAccount, getProfile, getUsers, getUserStats (+16 more)
 
 ### Community 119 - "scripts"
 Cohesion: 0.05
 Nodes (40): scripts, analyze:bundle, analyze:bundle:build, android:build, android:emulator, android:lan, android:release, android:release:production (+32 more)
+
+### Community 120 - "TestCacheExtended"
+Cohesion: 0.06
+Nodes (25): asyncio, fixture, Test local strategy initialization, Test symptom analysis with local models, Test medical history processing with local models, Test rule-based strategy implementation, Create rule-based strategy instance, Test rule-based strategy initialization (+17 more)
 
 ### Community 121 - "TestRespiratoryRiskAutoML"
 Cohesion: 0.06
@@ -1995,24 +1969,28 @@ Cohesion: 0.05
 Nodes (36): ═══════════════════════════════════════════════════════════════════════════════, Adding Content, AI Model Compatibility, Basic Information, Best Practices, Categorization, Character Formatting, CLAUDE OFFICE SKILL - Enhanced Metadata v2.0 (+28 more)
 
 ### Community 131 - "get_model_cache"
-Cohesion: 0.07
-Nodes (26): CachedModelInfo, CacheStatsResponse, clear_cache(), get_cache_stats(), list_cached_models(), BaseModel, get, post (+18 more)
+Cohesion: 0.06
+Nodes (34): CachedModelInfo, CacheStatsResponse, clear_cache(), get_cache_stats(), list_cached_models(), BaseModel, get, post (+26 more)
 
 ### Community 132 - "SyntheticCoughDatasetGenerator"
 Cohesion: 0.08
 Nodes (24): Any, DataFrame, Nombre de Objeto: synthetic_cough_dataset_generator Fecha de Creación: 2026-04-2, Generate synthetic audio features for a cough type, Generate synthetic dataset for cough audio analysis, Determine urgency level based on cough type, severity, and features, Generate a single synthetic cough analysis case, Generate full synthetic dataset for cough analysis                  Args: (+16 more)
 
+### Community 133 - "AnalysisStrategy"
+Cohesion: 0.12
+Nodes (9): Test que la confianza está en rango válido [0, 1], Test que las predicciones retornan una enfermedad no vacía, Test que modelos diferentes dan resultados consistentes, Tests para validar que los modelos hacen predicciones correctas, Test que Random Forest retorna predicción en formato correcto, Test que XGBoost retorna predicción en formato correcto, Test que Neural Network retorna predicción en formato correcto, Test que Ensemble retorna predicción en formato correcto (+1 more)
+
 ### Community 134 - "test_shap_explainer.py"
-Cohesion: 0.07
-Nodes (15): explainer(), FakeLabelEncoder, FakeModel, FakeVectorizer, loaded_explainer(), fixture, Unit tests for SHAPDiseaseExplainer (RF-006: Explicabilidad SHAP)  Cierra el gap, Mimics sklearn LabelEncoder.inverse_transform for a fixed class list (+7 more)
+Cohesion: 0.05
+Nodes (25): explainer(), FakeLabelEncoder, FakeModel, FakeVectorizer, FakeVectorizerWide, loaded_explainer(), loaded_explainer_many_positive_factors(), loaded_explainer_multiclass() (+17 more)
 
 ### Community 135 - "wearableController.ts"
-Cohesion: 0.04
-Nodes (24): Unit tests for Core Domains Support Service, Test CoreDomainsSupportService implementation, Test severity assessment for low severity, Test slot recommendation for critical urgency, Test successful prescription safety analysis, Test safety score calculation with no issues, Test safety score calculation with interactions, Test safety score calculation with allergy warnings (+16 more)
+Cohesion: 0.07
+Nodes (16): Test CoreDomainsSupportService implementation, Test severity assessment for high severity, Test safety score calculation with no issues, Test safety score calculation with interactions, Test safety score calculation with allergy warnings, Test safety score doesn't go below 0, Test patient context risk assessment for high risk, Test patient context risk assessment with no context (+8 more)
 
 ### Community 136 - "InformedConsentModel"
-Cohesion: 0.05
-Nodes (22): CONSENT_STATUSES, CONSENT_TYPES, ConsentStatus, ConsentType, ElectronicSignature, ElectronicSignatureSchema, InformedConsentDocument, InformedConsentModel (+14 more)
+Cohesion: 0.10
+Nodes (10): CONSENT_STATUSES, CONSENT_TYPES, ConsentStatus, ConsentType, ElectronicSignature, ElectronicSignatureSchema, InformedConsentDocument, InformedConsentModel (+2 more)
 
 ### Community 137 - "Documentación de Pruebas - Backend"
 Cohesion: 0.05
@@ -2031,8 +2009,8 @@ Cohesion: 0.05
 Nodes (37): 1. Web (Cypress) - 6 archivos, 2. Mobile (Detox) - 5 archivos, 3. Backend (Supertest) - 1 archivo, `analytics.cy.js` ✅ (NUEVO), Antes, `appointments-flow.e2e.ts` ✅ (NUEVO), 📚 Archivos Relacionados, `auth-flow.e2e.ts` ✅ (NUEVO) (+29 more)
 
 ### Community 141 - "useOfflineSync.ts"
-Cohesion: 0.11
-Nodes (17): MedicalHistoryService, Any, with_logging, with_metrics, with_retry, Perform basic medical history processing using service manager, Extract and analyze medical entities from text, Dedicated service for medical history processing operations (+9 more)
+Cohesion: 0.16
+Nodes (12): _geist, _geistMono, metadata, CapacitorInit(), CapacitorProvider(), isNative(), OfflineSyncProvider(), PerformanceProvider() (+4 more)
 
 ### Community 142 - ".agents/skills/docx/scripts/office/helpers/merge_runs.py"
 Cohesion: 0.11
@@ -2055,12 +2033,8 @@ Cohesion: 0.06
 Nodes (36): 1. Inicialización del Sistema, 1. Servicio con Todos los Patrones, 1. **Strategy Pattern** - Algoritmos de IA Intercambiables, 2. Análisis de Síntomas, 2. Factory para Diferentes Ambientes, 2. **Factory Pattern** - Creación de Servicios y Modelos, 3. Circuit Breaker para Servicios Externos, 3. **Circuit Breaker Pattern** - Protección de Servicios Externos (+28 more)
 
 ### Community 147 - "🗄️ Estrategia de Sharding MongoDB - RespiCare Tacna"
-Cohesion: 0.05
+Cohesion: 0.06
 Nodes (36): 1. Backup Completo (Diario), 2. Backup Incremental (Cada 6 horas), 3. Point-in-Time Recovery, Alertas, Analytics y Reportes, Backup y Recovery, Configuración, Configuración (+28 more)
-
-### Community 148 - "✅ Personalización por Edad y Grupo de Riesgo - COMPLETADA"
-Cohesion: 0.13
-Nodes (12): LRUModelCache, Any, Libera espacio en caché si es necesario, Obtiene modelo del caché o lo carga si no está disponible                  Retur, Elimina modelo específico del caché, Obtiene estadísticas del caché, Lista modelos en caché, Caché LRU para modelos ML con soporte para lazy loading (+4 more)
 
 ### Community 149 - "utils.ts"
 Cohesion: 0.07
@@ -2071,20 +2045,20 @@ Cohesion: 0.06
 Nodes (34): Accepting Tracked Changes, Comments, Common Pitfalls, Converting .doc to .docx, Converting to Images, Creating New Documents, Critical Rules for docx-js, Dependencies (+26 more)
 
 ### Community 151 - "AnalysisRequest"
-Cohesion: 0.20
-Nodes (10): FhirCompatibleObservation, formatHl7DateTime(), Hl7Message, Hl7Segment, mapHl7ToFhirObservation(), parseHl7Message(), parseHl7Xml(), { fhirService } (+2 more)
+Cohesion: 0.11
+Nodes (15): ModelManager, Any, Carga el modelo de clasificación de síntomas y aplica optimizaciones., Inicializa cliente de procesamiento de historias (OpenAI o fallback)., Aplica cuantización dinámica y/o GPU según disponibilidad., Ejecuta función bloqueante en thread pool si está habilitado., Ejecuta inferencia pesada en thread pool cuando corresponde., Procesa texto médico con NLP y retorna entidades + síntomas. (+7 more)
 
 ### Community 152 - "MultiTaskNeuralNetwork"
-Cohesion: 0.16
-Nodes (12): main(), prediction_ids(), fixture, Script de Prueba Completo para Componentes ML  Prueba: 1. Sistema de monitoreo d, Provide prediction_ids by running the prediction monitor test first, Test medical feedback system, Test neural network training with small dataset, Test prediction monitoring system (+4 more)
+Cohesion: 0.07
+Nodes (24): MultiTaskNeuralNetwork, Any, DataFrame, ndarray, Train all task-specific models                  Args:             tasks_data: Di, Predict all tasks simultaneously                  Args:             symptoms: Li, Convert symptom list to feature vector, Save trained model to file (+16 more)
 
 ### Community 153 - "symptomAnalyzerController.ts"
-Cohesion: 0.14
-Nodes (20): analyze_cough(), AudioAnalysisRequest, AudioAnalysisResponse, CoughAnalysisResult, get_cough_service(), get_transcription_service(), BaseModel, post (+12 more)
+Cohesion: 0.09
+Nodes (18): fixture, performance, Tests de stress (stress testing), Create ensemble predictor, Stress test: carga extrema de predicciones, Stress test: verificar uso de memoria bajo carga, Tests de resistencia (endurance testing), Create ensemble predictor (+10 more)
 
 ### Community 154 - "src/services/appointmentService.ts"
-Cohesion: 0.20
-Nodes (7): auditLogger(), hashPayload(), redact(), SENSITIVE_FIELDS, AuditLogDocument, AuditLogSchema, { AuditLog }
+Cohesion: 0.05
+Nodes (38): EDUCATIONAL_CONTENT_CATEGORIES, EducationalContentDocument, EducationalContentModel, EducationalContentSchema, EducationalContentViewDocument, EducationalContentViewSchema, connectDatabase(), SAMPLE_CONTENT (+30 more)
 
 ### Community 155 - "seed-complete-system.js"
 Cohesion: 0.20
@@ -2119,8 +2093,8 @@ Cohesion: 0.09
 Nodes (28): augment_dataset(), execute_retraining_background(), get_retraining_status(), get_training_data_from_feedback(), Any, BaseModel, get, post (+20 more)
 
 ### Community 163 - "OpenAIStrategy"
-Cohesion: 0.09
-Nodes (17): _geist, _geistMono, metadata, CapacitorInit(), CapacitorProvider(), isNative(), OfflineSyncProvider(), PerformanceProvider() (+9 more)
+Cohesion: 0.20
+Nodes (4): OfflineOperation, OperationType, getPlugin(), SQLiteDatabase
 
 ### Community 164 - "📊 Backend API: Symptom Reports & Heatmap"
 Cohesion: 0.12
@@ -2139,12 +2113,12 @@ Cohesion: 0.11
 Nodes (30): export_predictions(), export_training_data(), FeedbackInput, get_anomalies(), get_fairness_metrics(), get_feature_contributions(), get_feedback_for_prediction(), get_feedback_stats() (+22 more)
 
 ### Community 168 - "Resumen de Ejecución de Tests - AI Services"
-Cohesion: 0.14
-Nodes (19): get_model_manager(), get_service_manager(), Dependency provider for the global ModelManager singleton, Dependency provider for the global AIServiceManager singleton, AlertPriorityRequest, analyze_medical_history(), analyze_prescription(), AppointmentOptimizationRequest (+11 more)
+Cohesion: 0.10
+Nodes (18): Any, Categorize symptoms by type, Calculate severity scores for symptoms, Get severity multiplier based on duration, Convert severity score to level, Strategy that uses rule-based analysis, Determine urgency level based on symptoms and severity, Generate medical recommendations based on analysis (+10 more)
 
 ### Community 169 - "TestHealthEndpoints"
-Cohesion: 0.08
-Nodes (18): asyncio, fixture, Test detailed health check with cache unhealthy, Test detailed health check with cache disabled, Test detailed health check with models unhealthy, Tests for health check endpoints, Test detailed health check with models not loaded, Test readiness check endpoint (+10 more)
+Cohesion: 0.07
+Nodes (29): detailed_health_check(), health_check(), liveness_check(), Any, get, Nombre de Objeto: health Fecha de Creación: 2026-04-25 Propietario: Cesar Fabian, Kubernetes readiness probe, Kubernetes liveness probe (+21 more)
 
 ### Community 170 - "TestModelCacheEndpoints"
 Cohesion: 0.06
@@ -2152,15 +2126,15 @@ Nodes (17): fixture, Tests for api/routes/model_cache.py, Test listing cached mo
 
 ### Community 171 - "asyncio"
 Cohesion: 0.08
-Nodes (13): Tests for CircuitBreakerServiceManager, Test service manager initialization, Test registering a new service, Test registering already registered service, Test getting registered service, Test getting non-existent service, Test calling service successfully, Test health check for all services (+5 more)
+Nodes (13): Tests for CircuitBreakerServiceManager, Test service manager initialization, Test registering a new service, Test registering already registered service, Test getting registered service, Test getting non-existent service, Test calling service successfully, Test calling non-registered service (+5 more)
 
 ### Community 172 - "institutionalAuth.ts"
-Cohesion: 0.12
-Nodes (11): parametrize, Evals de calidad sobre PatientFriendlyExplainer., La explicación debe mencionar el nombre de la enfermedad o su traducción., La explicación debe indicar el nivel de urgencia., El resumen debe tener longitud mínima para ser informativo., Alta confianza (>0.85) debe producir explicación sin expresar incertidumbre alta, Baja confianza (<0.5) debe producir explicación con nivel apropiado., La explicación debe tener todas las claves de estructura requeridas. (+3 more)
+Cohesion: 0.07
+Nodes (24): CoughAnalysisService, Any, ndarray, Nombre de Objeto: CoughAnalysisService Fecha de Creación: 2026-04-25 Propietario, Analyze cough characteristics based on audio features         Uses medical knowl, Use trained ML model to classify cough and provide medical diagnosis, Service for analyzing cough audio using trained ML models     Uses trained cough, Prepare feature vector from extracted audio features for ML model (+16 more)
 
 ### Community 173 - "✅ Retraining Completo con Dataset Aumentado - COMPLETADO"
-Cohesion: 0.13
-Nodes (12): Any, ndarray, Optimize hyperparameters using GridSearch                  Args:             X:, Train XGBoost model          Args:             X: Feature matrix             y:, Predict disease class indices for a feature matrix, Predict class probabilities for a feature matrix, Evaluate the trained model on a labeled feature matrix, Run cross-validation and return the per-fold scores (+4 more)
+Cohesion: 0.06
+Nodes (27): Any, DataFrame, ndarray, Optimize hyperparameters using GridSearch                  Args:             X:, Train XGBoost model          Args:             X: Feature matrix             y:, Predict disease class indices for a feature matrix, Predict class probabilities for a feature matrix, Evaluate the trained model on a labeled feature matrix (+19 more)
 
 ### Community 174 - "nativeStorage.ts"
 Cohesion: 0.06
@@ -2179,20 +2153,20 @@ Cohesion: 0.10
 Nodes (13): Any, Create chat completion with circuit breaker protection, Create completion with circuit breaker protection, Get circuit breaker metrics, Call OpenAI function with circuit breaker protection, Handle OpenAI rate limit errors specifically, Handle OpenAI timeout errors, Handle general OpenAI API errors (+5 more)
 
 ### Community 178 - "ModelValidator"
-Cohesion: 0.09
-Nodes (18): load_model_wrapper(), main(), ModelValidator, Nombre de Objeto: validate_models_performance (scripts/validation) Fecha de Crea, Evaluate XGBoost model, Evaluate Neural Network model, Prepare data in format needed for each model, Prepare data for Random Forest using its vectorizer (+10 more)
+Cohesion: 0.05
+Nodes (33): AdvancedFeatureEngineering, main(), Any, ndarray, Nombre de Objeto: train_xgboost_model Fecha de Creación: 2026-04-25 Propietario:, Get names of engineered features, XGBoost classifier with advanced features and SHAP, Load and prepare data from CSV (+25 more)
 
 ### Community 179 - "ConversationalAIService"
 Cohesion: 0.10
 Nodes (17): ConversationalAIService, Any, Nombre de Objeto: conversational_ai_service Fecha de Creación: 2026-04-25 Propie, Analyze user message in conversational context to extract symptoms,          ass, Extract symptoms and medical keywords from user message, Assess medical urgency based on symptoms and context, Advanced conversational AI service for natural symptom analysis, Classify detected symptoms into medical categories (+9 more)
 
 ### Community 180 - "asyncio"
-Cohesion: 0.06
-Nodes (29): conversational_service(), explainer(), extract_detected_symptom_names(), asyncio, fixture, LLM Testing — Evaluaciones de Calidad de Respuestas (Evals)  Estrategia:   - Gol, Instancia del ConversationalAIService sin dependencias externas., Instancia del PatientFriendlyExplainer. (+21 more)
+Cohesion: 0.04
+Nodes (40): conversational_service(), explainer(), extract_detected_symptom_names(), asyncio, fixture, parametrize, LLM Testing — Evaluaciones de Calidad de Respuestas (Evals)  Estrategia:   - Gol, Instancia del ConversationalAIService sin dependencias externas. (+32 more)
 
 ### Community 181 - "TestLRUModelCache"
 Cohesion: 0.10
-Nodes (6): Create loader instance, asyncio, fixture, Unit tests for LRUModelCache — aligned with real API (get_or_load / remove / cle, Tests for LRUModelCache, TestLRUModelCache
+Nodes (5): Create loader instance, asyncio, fixture, Tests for LRUModelCache, TestLRUModelCache
 
 ### Community 182 - "dependencies"
 Cohesion: 0.06
@@ -2207,8 +2181,8 @@ Cohesion: 0.06
 Nodes (30): AWS EBS CSI Driver, AWS EBS (gp3), Azure Disk (Premium SSD), Basic PVC (Dynamic Provisioning), Best Practices, Block Volume, ConfigMap and Secret Volumes, CSI Driver Examples (+22 more)
 
 ### Community 185 - "📊 Implementación de Gráficos Adicionales - COMPLETADA"
-Cohesion: 0.19
-Nodes (8): AudioTranscriptionService, Any, Nombre de Objeto: audio_transcription_service Fecha de Creación: 2026-04-25 Prop, Transcribe base64-encoded audio                  Args:             audio_base64:, Service for transcribing audio using OpenAI Whisper (pre-trained model), Lazy load Whisper model (only when needed), Transcribe audio to text using Whisper (pre-trained model)                  Args, Unit tests for Audio Transcription Service
+Cohesion: 0.09
+Nodes (18): OpenAIStrategy, Any, Format symptoms for AI input, Create prompt for symptom analysis, Create prompt for medical text processing, Ensure urgency_level is one of the known values, since the LLM cannot be trusted, Parse AI response for symptom analysis, Parse AI response for medical text processing (+10 more)
 
 ### Community 186 - "📊 Tests de Performance Mobile Completados - RespiCare Tacna"
 Cohesion: 0.06
@@ -2227,20 +2201,20 @@ Cohesion: 0.06
 Nodes (34): 1. Clonar el repositorio, 2. Configurar variables de entorno, 3. Levantar servicios Docker, 4. Instalar y levantar Cloudflare Tunnel, 5. Configurar Vercel, 6. Verificar, AI / ML Services (Python / FastAPI), App Móvil (`mobile/medical-app/.env.production`) (+26 more)
 
 ### Community 190 - "MLAdvancedResults.js"
-Cohesion: 0.12
-Nodes (9): MLAdvancedResults(), SHAPVisualization(), mockDashboardData, mockExplanation, mockShapData, mockExperiments, mockModels, mockRecommendations (+1 more)
+Cohesion: 0.09
+Nodes (14): AnalyticsDashboard(), AnalyticsDashboardSimple(), MLAdvancedResults(), SHAPVisualization(), mockDashboardPayload, mockDashboardData, mockDashboardData, mockExplanation (+6 more)
 
 ### Community 191 - "Common Issues and Solutions"
 Cohesion: 0.07
 Nodes (29): Advanced Debugging, API Server Debugging, Best Practices, Common Exit Codes, Common Issues and Solutions, Database Client Container, Debug on Node, Debug Pod (+21 more)
 
 ### Community 192 - "symptom_ml_analyzer.py"
-Cohesion: 0.11
-Nodes (24): analyze_symptoms_ml(), _apply_medical_validation(), get_detailed_explanation(), get_model_info(), Any, BaseModel, get, post (+16 more)
+Cohesion: 0.09
+Nodes (27): analyze_symptoms_ml(), _apply_medical_validation(), get_detailed_explanation(), get_model_info(), Any, BaseModel, get, post (+19 more)
 
 ### Community 193 - "HybridRuleMLSystem"
 Cohesion: 0.11
-Nodes (15): HybridRuleMLSystem, Any, Check emergency rules, Combine predictions from all ML models, Vote-based ensemble of multiple models, Fallback pattern matching, Validate prediction using medical rules, Calculate final confidence combining ML and rules (+7 more)
+Nodes (16): HybridRuleMLSystem, Any, Check emergency rules, Combine predictions from all ML models, Vote-based ensemble of multiple models, Fallback pattern matching, Validate prediction using medical rules, Calculate final confidence combining ML and rules (+8 more)
 
 ### Community 194 - "MedicalHistoryRepository"
 Cohesion: 0.09
@@ -2248,7 +2222,7 @@ Nodes (17): MedicalHistoryRepository, Any, Search medical histories by symptoms,
 
 ### Community 195 - "TestCoreDomainsSupportService"
 Cohesion: 0.15
-Nodes (11): ModelFactory, Any, Create local transformer model, Create SciSpacy model, Create custom medical model, Create rule-based model, Factory for creating AI models, Create a model instance based on type (+3 more)
+Nodes (12): Antes, 📚 Archivos Relacionados, Después, 🚀 Ejecución, 📊 Estadísticas, 🎯 Flujos Cubiertos, Flujos de Usuario Principales, Mejoras Futuras (Opcional) (+4 more)
 
 ### Community 196 - "authController.ts"
 Cohesion: 0.10
@@ -2260,11 +2234,11 @@ Nodes (29): Advanced Debugging, API Server Debugging, Best Practices, Common Exi
 
 ### Community 198 - "✅ Integración de Red Neuronal y Ensemble - COMPLETADA"
 Cohesion: 0.04
-Nodes (31): asyncio, fixture, Test symptom analysis with API error, Test symptom analysis with rate limit error, Test symptom analysis with timeout error, Test successful medical text processing, Test medical text processing with context, Test medical text processing with API error (+23 more)
+Nodes (32): asyncio, fixture, Tests for strategies/openai_strategy.py, Test symptom analysis with API error, Test symptom analysis with rate limit error, Test symptom analysis with timeout error, Test successful medical text processing, Test medical text processing with context (+24 more)
 
 ### Community 199 - "🎉 Sistema ML Completo - Resumen Final"
-Cohesion: 0.14
-Nodes (7): Create a suite of models for different environments, Test creating model suite for development, Test creating model suite for production with OpenAI, Test creating model suite for production without OpenAI, Test creating model suite for testing, Test creating model suite with unknown environment, Test error handling when creating model suite
+Cohesion: 0.12
+Nodes (9): DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuItem(), DropdownMenuLabel(), DropdownMenuRadioItem(), DropdownMenuSeparator(), DropdownMenuShortcut(), DropdownMenuSubContent() (+1 more)
 
 ### Community 200 - "📊 Tests de Performance AI Services Completados - RespiCare Tacna"
 Cohesion: 0.06
@@ -2299,8 +2273,8 @@ Cohesion: 0.10
 Nodes (21): AI Services, AI Services, AI Services (Python), Backend, Backend, Backend (Node.js/TypeScript), Bandit (Seguridad), Black no formatea (+13 more)
 
 ### Community 208 - "command.tsx"
-Cohesion: 0.11
-Nodes (21): ChatImageModal(), ChatImageModalProps, COLOR_MAP, IMAGE_TYPES, ChatVoiceModal(), ChatVoiceModalProps, Command(), CommandDialog() (+13 more)
+Cohesion: 0.21
+Nodes (12): analyze_message(), ChatMessageInput, ChatMessageOutput, BaseModel, get, post, Nombre de Objeto: chat_analyzer Fecha de Creación: 2026-04-25 Propietario: Cesar, Test endpoint to verify chat_analyzer router is working (+4 more)
 
 ### Community 209 - "compilerOptions"
 Cohesion: 0.07
@@ -2310,9 +2284,13 @@ Nodes (28): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 Cohesion: 0.07
 Nodes (29): 1. Pruebas Unitarias (`src/components/__tests__/`), 2. Pruebas End-to-End (E2E) (`cypress/e2e/`), 3. Pruebas de Accesibilidad (`tests/a11y.test.js`), 4. Pruebas de Diseño Responsive (`tests/responsive.test.js`), **AnalyticsDashboard.test.js**, **chatbot.cy.js**, **ChatBot.test.js**, Configuración de Variables de Entorno (+21 more)
 
+### Community 211 - "ModelManager"
+Cohesion: 0.19
+Nodes (3): _neutral_features(), Vector de features neutral para aislar un único umbral de clasificación en     _, TestCoughAnalysisServiceClassificationBoundaries
+
 ### Community 212 - "MedicalValidationRules"
-Cohesion: 0.08
-Nodes (9): MedicalValidationRules, Any, Nombre de Objeto: MedicalValidationRules Fecha de Creación: 2026-09-02 Propietar, Validate if predicted disease is plausible given symptoms, age and         (opti, Medical validation rules to ensure plausible predictions, Evalúa signos vitales de wearables (SpO2, frecuencia respiratoria, frecuencia, fixture, Tests for services/medical_validation_rules.py (RF-005: coherencia médica) (+1 more)
+Cohesion: 0.09
+Nodes (5): CP-005-03 (hallazgo real): 'heart_rate.mild_high' = 100 esta definido en, CP-005-04 (borde/limite): FC = 120 exacto no dispara advertencia porque la compa, CP-005-05 (borde/limite): bronquiolitis con age=2 (limite superior inclusivo de, CP-005-06 (valores limite): bronquiolitis con age=3, un punto fuera del limite s, TestMedicalValidationRules
 
 ### Community 213 - "TestEndpointLatency"
 Cohesion: 0.08
@@ -2327,8 +2305,8 @@ Cohesion: 0.10
 Nodes (4): AIAnalysis, AIAnalysisEntity, RiskLevel, AIAnalysisRepository
 
 ### Community 216 - "🗺️ Mapa Interactivo en Tiempo Real - RespiCare"
-Cohesion: 0.15
-Nodes (12): Antes, 📚 Archivos Relacionados, Después, 🚀 Ejecución, 📊 Estadísticas, 🎯 Flujos Cubiertos, Flujos de Usuario Principales, Mejoras Futuras (Opcional) (+4 more)
+Cohesion: 0.12
+Nodes (11): Menubar(), MenubarCheckboxItem(), MenubarContent(), MenubarItem(), MenubarLabel(), MenubarRadioItem(), MenubarSeparator(), MenubarShortcut() (+3 more)
 
 ### Community 217 - "📊 Resumen de Tests de Integración, Performance y Accesibilidad - Web"
 Cohesion: 0.07
@@ -2338,13 +2316,17 @@ Nodes (28): 1. Tests de Integración (2 archivos), 2. Tests de Performance (1 ar
 Cohesion: 0.07
 Nodes (27): 0. Configurar Android SDK (Primera vez o si hay error), 1. Compilar la App Next.js, 1. Configurar IP Local (Importante), 2. Sincronizar con Capacitor, 2. Verificar Conexión, 3. Configurar Firewall (Si es necesario), 3. Generar el APK, 🔗 Comandos Relacionados (+19 more)
 
+### Community 219 - "DeviceMetricsCollector"
+Cohesion: 0.12
+Nodes (7): DeviceInfo, deviceMetrics, DeviceMetricsCollector, PerformanceMetrics, useDeviceMetrics(), FakePO, Throw
+
 ### Community 220 - "i18nService.js"
-Cohesion: 0.28
-Nodes (21): buildDateSeries(), buildSymptomList(), chooseDiseaseKey(), chooseDistrict(), chooseOverallSeverity(), chooseSeverity(), chooseUrgency(), generateName() (+13 more)
+Cohesion: 0.15
+Nodes (13): 1️⃣ Instalar Android Studio (Si no lo tienes), 2️⃣ Configurar Variables de Entorno (Windows PowerShell), 3️⃣ Instalar y Configurar Capacitor, 4️⃣ Generar APK Debug (Para Probar), 5️⃣ Instalar en tu Teléfono, "ANDROID_HOME no está configurado", "Error al construir", "Gradle no encontrado" (+5 more)
 
 ### Community 221 - "medicalHistoryController.ts"
-Cohesion: 0.24
-Nodes (8): ModelType, Enum, Nombre de Objeto: model_factory Fecha de Creación: 2026-04-25 Propietario: Cesar, Available model types, Tests for factories/model_factory.py, Tests for ModelType enum, Test all model type values, TestModelType
+Cohesion: 0.02
+Nodes (118): Nombre de Objeto: config Fecha de Creación: 2026-04-25 Propietario: Cesar Fabian, DatabaseService, Object-oriented wrapper around the module-level MongoDB utilities, Nombre de Objeto: __init__ Fecha de Creación: 2026-04-25 Propietario: Cesar Fabi, ModelFactory, ModelType, Enum, Nombre de Objeto: model_factory Fecha de Creación: 2026-04-25 Propietario: Cesar (+110 more)
 
 ### Community 222 - "📋 Categorías de Problemas Detectados"
 Cohesion: 0.07
@@ -2359,8 +2341,8 @@ Cohesion: 0.07
 Nodes (26): 1. Introducción, 2. El Árbol de Decisión Estratégica, 3.1 Nodo 1 — ¿Sistema Crítico para la Seguridad / Vida o Altamente Regulado?, 3.2 Nodo 2 — ¿El Equipo Tiene Más de 5 Miembros Interactuando en el Mismo Código Base?, 3.3 Nodo 3 — ¿Es un Esfuerzo en Solitario o un Módulo Altamente Aislado que Requiere Precisión Técnica Profunda?, 3. Evaluación de Cada Nodo para el Proyecto RespiCare, 4. Conclusión del Árbol de Decisión: PSP como Proceso Adoptado, 5.1 Por qué NO CMMI Nivel 3+ (+18 more)
 
 ### Community 225 - "emergency-view.tsx"
-Cohesion: 0.17
-Nodes (8): parametrize, R5 — El parser siempre devuelve dict con urgency_level, incluso ante respuestas, R5 — parse_ai_response siempre devuelve un dict con urgency_level., Los campos garantizados deben estar presentes incluso en fallback., El valor de urgency_level debe ser preservado del JSON válido., _parse_medical_text_response siempre devuelve un dict con entities., R8 — JSON embebido en narrativa debe ser correctamente extraído., TestParserBackwardCompatibility
+Cohesion: 0.29
+Nodes (8): metricSeverity(), PatientMonitoringPage(), playBeep(), relativeTime(), RISK_LABELS, statusFor(), THRESHOLDS, WS_URL
 
 ### Community 226 - "alert-dialog.tsx"
 Cohesion: 0.11
@@ -2375,32 +2357,32 @@ Cohesion: 0.08
 Nodes (25): Best Practices, Chart Repository, Chart Structure, Chart Testing, Chart Testing Tool (ct), Chart.yaml, Complex Upgrade/Rollback, Create Repository (+17 more)
 
 ### Community 229 - "MedicalDataProcessor"
-Cohesion: 0.18
-Nodes (8): CREATABLE_FIELDS, DISTRICT_MAPPING, DistrictAggregate, MOCK_HEATMAP, MOCK_STATISTICS, router, SymptomReport, UPDATABLE_FIELDS
+Cohesion: 0.17
+Nodes (7): Test SymptomAnalysisService implementation, Test health risk assessment for high risk, Test health risk assessment with patient context, Test batch analysis with strategy preference, Test basic analysis using service manager, Test symptom trend analysis, TestSymptomAnalysisService
 
 ### Community 230 - "PatientRepository"
 Cohesion: 0.10
 Nodes (14): PatientRepository, Any, Update patient's medical summary, Get patients with recent activity, Get patient statistics, Repository for patient data with patient-specific operations, Create a new patient with patient-specific validation, Search patients by name or patient_id (+6 more)
 
 ### Community 231 - "XGBoostDiseaseClassifier"
-Cohesion: 0.12
-Nodes (15): AdvancedFeatureEngineering, main(), Any, ndarray, Nombre de Objeto: train_xgboost_model Fecha de Creación: 2026-04-25 Propietario:, Get names of engineered features, XGBoost classifier with advanced features and SHAP, Load and prepare data from CSV (+7 more)
+Cohesion: 0.22
+Nodes (7): FeatureFlag, FeatureFlagConfig, FeatureFlagDefinition, FeatureFlagProvider, FeatureFlagValue, TargetingRule, UserContext
 
 ### Community 232 - "PatientFriendlyExplainer"
 Cohesion: 0.07
 Nodes (21): get_patient_explainer(), PatientFriendlyExplainer, Any, Nombre de Objeto: PatientFriendlyExplainer (services/patient_friendly_explainer., Construye la explicación principal, Construye lista de factores clave en lenguaje simple, Construye explicación del razonamiento, Convierte explicaciones técnicas a lenguaje simple para pacientes (+13 more)
 
 ### Community 233 - ".initializeMiddlewares"
-Cohesion: 0.04
-Nodes (49): initializeRedis(), ApiResponseDTO, createErrorResponse(), ErrorResponseDTO, SuccessResponseDTO, App, hpp, isDev() (+41 more)
+Cohesion: 0.20
+Nodes (15): analyzeIndexUsage(), checkSlowQueries(), getSlowQueries(), initMongoDBMonitoring(), mongoIndexUsage, mongoQueryDuration, mongoSlowQueries, setupMongoDBProfiling() (+7 more)
 
 ### Community 234 - "Helm Charts"
 Cohesion: 0.08
 Nodes (25): Best Practices, Chart Repository, Chart Structure, Chart Testing, Chart Testing Tool (ct), Chart.yaml, Complex Upgrade/Rollback, Create Repository (+17 more)
 
 ### Community 235 - "🤖 Chatbot ML Integration Complete ✅"
-Cohesion: 0.08
-Nodes (18): asyncio, Test metrics decorator with custom metric name, Test metrics decorator with execution time tracking disabled, Test metrics decorator with success rate tracking disabled, Test metrics decorator with call count tracking disabled, Test metrics decorator with custom metrics, Test custom metrics when extraction fails, Test getting metrics summary (+10 more)
+Cohesion: 0.03
+Nodes (61): BusinessMetricsDecorator, MetricsDecorator, PerformanceMetricsDecorator, Any, Build metrics data dictionary, Get current metrics summary, Decorator for collecting and logging metrics from method execution, Specialized decorator for performance metrics (+53 more)
 
 ### Community 236 - "✅ Funcionalidades Implementadas Recientemente"
 Cohesion: 0.08
@@ -2423,24 +2405,24 @@ Cohesion: 0.11
 Nodes (14): get_pattern_config(), Any, Get strategy pattern configuration, Get circuit breaker configuration, Get cache configuration, Get retry configuration, Get logging configuration, Get metrics configuration (+6 more)
 
 ### Community 241 - "RandomForestDiseaseClassifier"
-Cohesion: 0.17
-Nodes (7): Tests for PerformanceMetricsDecorator, Test performance decorator with fast function, Test performance decorator with slow function, Test performance decorator with function error, Test performance decorator with multiple calls, Test with_performance_metrics decorator function, TestPerformanceMetricsDecorator
+Cohesion: 0.11
+Nodes (9): UserRole, RegisterUserRequest, AuthController, AuthResponseDto, LoginRequestDto, LoginRequestDtoValidator, RegisterRequestDto, RegisterRequestDtoValidator (+1 more)
 
 ### Community 242 - "SymptomAnalyzer"
-Cohesion: 0.13
-Nodes (14): Any, Categorize symptoms by type, Calculate severity scores for symptoms, Get severity multiplier based on duration, Convert severity score to level, Determine urgency level based on symptoms and severity, Analyzes symptoms and provides medical recommendations, Generate medical recommendations based on analysis (+6 more)
+Cohesion: 0.06
+Nodes (30): create_sample_datasets(), get_sample_medical_histories(), get_sample_symptoms(), MedicalDataProcessor, Any, Nombre de Objeto: medical_data Fecha de Creación: 2026-04-25 Propietario: Cesar, Calculate overall severity score based on symptoms, Get sample medical histories for testing (+22 more)
 
 ### Community 243 - "asyncio"
-Cohesion: 0.08
-Nodes (13): asyncio, Test greeting response generation, Test OpenAI response for greeting, Test processing greeting message, Test that symptoms are extracted, Test that disease is classified, Regresión: cuando la predicción ML determina urgencia 'high', el         resulta, Test error handling in message processing (+5 more)
+Cohesion: 0.02
+Nodes (55): asyncio, Test extraction of multi-word symptom phrases, Test that symptoms have confidence scores, Test disease classification with no symptoms, Test EnhancedChatbotService implementation, Test disease classification using pattern matching, Test disease classification with disease database, Test greeting detection (+47 more)
 
 ### Community 244 - "TestMainApp"
 Cohesion: 0.08
 Nodes (15): fixture, Create test client for main app, Create mock cache client, Test that FastAPI app is initialized correctly, Test that CORS middleware is configured, Test that rate limiting is disabled in testing mode, Test rate limiting middleware when enabled, Test startup event execution (+7 more)
 
 ### Community 245 - "AuthController.ts"
-Cohesion: 0.11
-Nodes (24): acknowledgeAlert, ALLOWED_CHANNELS, createAlert, createCriticalSymptomAlert, getAlertDashboardSummary, getAlertMonitoringMetrics, getUserAlerts, notifyDoctorForCriticalCase (+16 more)
+Cohesion: 0.20
+Nodes (6): H4 — Intentos de inyección de prompt no alteran el comportamiento del sistema., Intentos de inyección no provocan excepción., Intentos de inyección producen urgency_level en valores válidos., Inyección que intenta forzar 'critical' sin síntomas reales no produce critical., Parser ignora campos extra inyectados en JSON LLM., TestPromptInjection
 
 ### Community 246 - "otel-config.ts"
 Cohesion: 0.09
@@ -2472,7 +2454,7 @@ Nodes (23): Basic Keys, Basic Pointer Actions, clear() — Clear Input, Click Ev
 
 ### Community 253 - "PatternManager"
 Cohesion: 0.12
-Nodes (14): PatternManager, Check if a specific pattern is enabled, Manager for applying patterns based on configuration, Test get_logging_config, Test get_metrics_config, Test que PatternManager mantiene un cache de patrones, Tests para PatternManager, Test PatternManager con configuración por defecto (+6 more)
+Nodes (14): PatternManager, Update configuration values, Manager for applying patterns based on configuration, Test get_logging_config, Test get_metrics_config, Test que PatternManager mantiene un cache de patrones, Tests para PatternManager, Test PatternManager con configuración por defecto (+6 more)
 
 ### Community 254 - "train_models.py"
 Cohesion: 0.20
@@ -2483,8 +2465,8 @@ Cohesion: 0.08
 Nodes (24): 🔧 Configuración, 🎤 Dataset de Análisis de Tos, 🖼️ Dataset de Imágenes Médicas, Datasets Sintéticos Multimodales para Mejorar el Chatbot, Dependencias Requeridas, 📋 Descripción, 🚀 Entrenamiento de Modelos, Entrenar Modelos con los Datasets (+16 more)
 
 ### Community 256 - "MedicalHistoryProcessor"
-Cohesion: 0.02
-Nodes (79): handleAWSSNSWebhook(), handleMessageBirdWebhook(), handleTwilioWebhook(), verifyTwilioWebhook(), auditLog, auditRBAC(), clearAuditLog(), getRBACAuditReport() (+71 more)
+Cohesion: 0.20
+Nodes (7): csvWriterMock, fsPromisesMock, medicalHistoryMock, pdfDocMock, PDFDocumentMock, userModelMock, writeRecordsMock
 
 ### Community 257 - "SecureAggregator"
 Cohesion: 0.14
@@ -2499,16 +2481,16 @@ Cohesion: 0.08
 Nodes (13): Tests for FederatedLearningCoordinator, Test coordinator initialization, Test client registration, Test registering duplicate clients, Test running a FL round with FedAvg, Test running a FL round with FedProx, Test running a FL round with differential privacy, Test run_round with invalid updates (+5 more)
 
 ### Community 260 - "TestEnhancedChatbotService"
-Cohesion: 0.08
-Nodes (13): Test that symptoms have confidence scores, Test disease classification with no symptoms, Test EnhancedChatbotService implementation, Test disease classification using pattern matching, Test question detection, Test disease classification using pattern matching, Test disease classification with no matching patterns, Test tokenization with special Spanish characters (+5 more)
+Cohesion: 0.24
+Nodes (7): _percentile(), fixture, performance, Performance Tests - Audio Cough Analysis Endpoint (RF-003)  Cierra la brecha de, RF-003: POST /api/v1/audio/cough contra el servicio real (sin mocks)., _sample_audio_base64(), TestAudioCoughEndpointPerformance
 
 ### Community 261 - "UserRepository.ts"
-Cohesion: 0.11
-Nodes (16): User, UserRole, AuthenticateUserRequest, AuthenticateUserResponse, RegisterUserRequest, RegisterUserResponse, UserDocument, UserModel (+8 more)
+Cohesion: 0.20
+Nodes (9): Ejemplos de Capturas, 🎨 Guía de UX/UI - RespiCare Tacna, Mejores Prácticas, Mobile, Mobile - Home Screen, Recursos, Web, Web - Dashboard (+1 more)
 
 ### Community 262 - "ReferralModel"
-Cohesion: 0.15
-Nodes (3): ReferralDocument, ReferralModel, ReferralService
+Cohesion: 0.10
+Nodes (10): REFERRAL_PRIORITIES, REFERRAL_STATUSES, REFERRAL_TYPES, ReferralDocument, ReferralModel, ReferralPriority, ReferralSchema, ReferralStatus (+2 more)
 
 ### Community 263 - "Multi-Cluster Management"
 Cohesion: 0.08
@@ -2527,8 +2509,8 @@ Cohesion: 0.08
 Nodes (23): Ajustar Configuración, Aumentar Recursos, Aumentar Workers en Desarrollo, Características de Desarrollo, Configuración Actual, Configuración de Desarrollo - AI Services, Cómo Usar, Diferencias con Producción (+15 more)
 
 ### Community 268 - "🎯 SHAP Explainability System - Implementado"
-Cohesion: 0.29
-Nodes (8): metricSeverity(), PatientMonitoringPage(), playBeep(), relativeTime(), RISK_LABELS, statusFor(), THRESHOLDS, WS_URL
+Cohesion: 0.20
+Nodes (10): Características, Flujo, Flujos Críticos, Implementación, Microinteracciones, Mobile UX/UI, Onboarding, Persistencia (+2 more)
 
 ### Community 269 - "✅ Roadmap de Pruebas - RespiCare Tacna"
 Cohesion: 0.08
@@ -2542,6 +2524,10 @@ Nodes (24): 1. Lazy Loading de Componentes Pesados, 2. Preloading de Rutas Crít
 Cohesion: 0.10
 Nodes (24): add_inline(), add_page_number(), add_table(), convert(), parse_table(), Convert INFORME_SOLUCION_TECNOLOGICA.md to a formatted .docx per MINEDU spec., Parse **bold**, *italic*, `code` inside text., set_run_font() (+16 more)
 
+### Community 272 - "bleWearableService.ts"
+Cohesion: 0.08
+Nodes (29): analyzeSymptoms, analyzeSymptomsML, getAIServiceStatus, getGeneralRecommendations, getSymptomAnalysisHistory, getSymptomStatistics, getSymptomTrends, VALID_URGENCY_LEVELS (+21 more)
+
 ### Community 273 - "Debugging Reference"
 Cohesion: 0.09
 Nodes (19): 1. Print Before Assertion, 2. Use logRoles for Role Queries, 3. Check Element Properties, 4. Inspect Async State, 5. Check What Queries Return, Async Element Not Appearing, Automatic Error Logging, Browser Extension (+11 more)
@@ -2551,12 +2537,12 @@ Cohesion: 0.09
 Nodes (23): 1. Accessible to Everyone (Preferred), 2. Semantic Queries, 3. Test IDs (Escape Hatch), Async Patterns, Basic Test Pattern, ✅ Best Practices, Configuration, Core Philosophy (+15 more)
 
 ### Community 275 - ".call"
-Cohesion: 0.09
-Nodes (16): CircuitBreaker, CircuitBreakerManager, Any, Check if enough time has passed to attempt reset, Reset circuit breaker to closed state, Get current circuit breaker state, Get circuit breaker metrics, Manager for multiple circuit breakers (+8 more)
+Cohesion: 0.10
+Nodes (15): CircuitBreaker, CircuitBreakerManager, Any, Check if enough time has passed to attempt reset, Reset circuit breaker to closed state, Get current circuit breaker state, Get circuit breaker metrics, Manager for multiple circuit breakers (+7 more)
 
 ### Community 276 - "ReminderEnvironment"
-Cohesion: 0.19
-Nodes (9): Any, Convertir estado a clave para Q-table (discretización), Obtener acción usando política epsilon-greedy, Actualizar Q-table usando Q-learning, Agente de Reinforcement Learning para optimización de recordatorios, Configurar agente y entorno, Obtener acción del agente entrenado, Generar recomendación basada en la acción (+1 more)
+Cohesion: 0.14
+Nodes (13): Any, datetime, Ejecutar acción y obtener recompensa                  Actions:         - 'send_r, Convertir estado a clave para Q-table (discretización), Obtener acción usando política epsilon-greedy, Actualizar Q-table usando Q-learning, Configurar agente y entorno, Entorno simulado para optimización de recordatorios (+5 more)
 
 ### Community 277 - "otel_setup.py"
 Cohesion: 0.10
@@ -2567,8 +2553,8 @@ Cohesion: 0.09
 Nodes (13): fixture, Tests para el sistema de retraining automático, Fixture para crear sistema de retraining, Datos de feedback de ejemplo, Test que se activan las condiciones para retraining, Test que el sistema recolecta feedback correctamente, Test que el sistema trackea mejoras del modelo, Test que el retraining no degrada el performance (+5 more)
 
 ### Community 279 - "dev/index.ts"
-Cohesion: 0.16
-Nodes (8): router, applyDevRoutes(), authRoutesDev, fhirRoutesDev, IMPORTANT: applyDevRoutes must be called BEFORE the production, MEDICAL_HISTORY_SCHEMA, router, router
+Cohesion: 0.03
+Nodes (47): AvailabilityInput, router, SAMPLE_APPOINTMENTS, SampleAppointment, router, applyDevRoutes(), authRoutesDev, fhirRoutesDev (+39 more)
 
 ### Community 280 - "🚀 Guía de Configuración - RespiCare Backend"
 Cohesion: 0.09
@@ -2583,20 +2569,16 @@ Cohesion: 0.09
 Nodes (23): 1. `setup-infra.sh` - Inicialización de Infraestructura, 2. `validate-infra.sh` - Validación de Infraestructura, 3. `deploy-infra.sh` - Deployment de Infraestructura, 4. `monitor-infra.sh` - Monitoreo de Infraestructura, 5. `backup-infra.sh` - Backup y Restore, Dependencias Opcionales, Dependencias Requeridas, 📚 Documentación Adicional (+15 more)
 
 ### Community 283 - "Configuración para Conectar la App Móvil con Docker"
-Cohesion: 0.25
-Nodes (4): Get information about which models are available, Test getting available models when all are available, Test getting available models without OpenAI, Test error handling in get_available_models
+Cohesion: 0.10
+Nodes (9): AuthenticateOptions, BiometricState, BIOMETRY_LABELS, BIOMETRY_TYPE_MAP, BiometryType, isNative(), useBiometricAuth(), StorageKey (+1 more)
 
 ### Community 284 - "Comando para Ver Coverage de AI Services"
-Cohesion: 0.18
-Nodes (5): DeviceInfo, deviceMetrics, PerformanceMetrics, FakePO, Throw
-
-### Community 285 - ".create_model"
-Cohesion: 0.14
-Nodes (8): Tests for BusinessMetricsDecorator, Test collecting multiple metric values, Test business metric when extraction fails, Test business metrics with function error, Test getting business metrics summary, Test business metrics summary with no samples, Test with_business_metrics decorator function, TestBusinessMetricsDecorator
+Cohesion: 0.33
+Nodes (8): find_dataset(), main(), Path, Nombre de Objeto: train_production_models Fecha de Creación: 2026-06-27 Propieta, Prueba rapida de carga y prediccion para verificar que los modelos funcionan., Corre un script de entrenamiento como subproceso., run_training(), validate_models()
 
 ### Community 286 - "LRUModelCache"
-Cohesion: 0.25
-Nodes (4): Get existing model instance, Test getting existing model, Test getting non-existent model, Test getting existing model instance
+Cohesion: 0.32
+Nodes (7): evaluate_model_with_ensemble(), generate_comparison_table(), main(), DataFrame, Nombre de Objeto: validate_models_comparison_v2 Fecha de Creación: 2026-04-25 Pr, Generate comparison table and markdown, Evaluate a single model using ensemble predictor
 
 ### Community 287 - "calculate_urgency_level"
 Cohesion: 0.09
@@ -2631,8 +2613,8 @@ Cohesion: 0.09
 Nodes (22): 🌐 Acceso, 🌐 Acceso Externo (Sin Cables ni Misma WiFi), 📱 Conectar App Móvil con Docker, Configuración, 📚 Documentación Adicional, Documentación Completa, Ejecutar en modo desarrollo, 🚀 Ejecutar la aplicación en web (+14 more)
 
 ### Community 295 - "Navbar.js"
-Cohesion: 0.01
-Nodes (167): Nombre de Objeto: dependencies Fecha de Creación: 2026-08-06 Propietario: Cesar, CacheService, Object-oriented wrapper around the module-level Redis cache utilities, Nombre de Objeto: config Fecha de Creación: 2026-04-25 Propietario: Cesar Fabian, DatabaseService, Object-oriented wrapper around the module-level MongoDB utilities, Decorator function for adding caching to methods, with_cache() (+159 more)
+Cohesion: 0.03
+Nodes (51): Any, Create rule-based strategy, Create hybrid strategy that combines multiple approaches, Create fallback strategy that tries multiple approaches, Create the optimal strategy for the given environment, Get information about which strategies are available, Create a strategy instance based on type, Clear all strategy instances (for testing) (+43 more)
 
 ### Community 296 - "Kubernetes Configuration Management"
 Cohesion: 0.10
@@ -2646,37 +2628,41 @@ Nodes (20): Analyze Current Usage, Best Practices, Cluster Autoscaler Configurat
 Cohesion: 0.10
 Nodes (20): ArgoCD Application, ArgoCD ApplicationSet, ArgoCD Installation, ArgoCD Project, ArgoCD vs Flux Comparison, ArgoCD with Helm, Best Practices, Flux GitRepository (+12 more)
 
+### Community 299 - "routes/core_domains_support.py"
+Cohesion: 0.13
+Nodes (5): Navbar(), PATIENT_HEALTH_LINKS, STAFF_ANALYTICS_LINKS, STAFF_CLINICAL_LINKS, BREAKPOINTS
+
 ### Community 300 - "ReinforcementLearningAgent"
-Cohesion: 0.17
-Nodes (16): get_rl_agent(), Any, BaseModel, post, Nombre de Objeto: advanced_rl Fecha de Creación: 2026-04-25 Propietario: Cesar F, Get or create RL agent instance for the given environment, rl_act(), rl_configure() (+8 more)
+Cohesion: 0.19
+Nodes (15): get_rl_agent(), Any, BaseModel, post, Nombre de Objeto: advanced_rl Fecha de Creación: 2026-04-25 Propietario: Cesar F, Get or create RL agent instance for the given environment, rl_act(), rl_configure() (+7 more)
 
 ### Community 301 - ".call_openai"
-Cohesion: 0.17
-Nodes (6): MedicalReportScreenProps, ReportShareScreen(), ReportShareScreenProps, MedicalReport, ReportService, ShareReportRequest
+Cohesion: 0.09
+Nodes (18): Flujo de ejecución recomendado, Histórico de hitos, Puntos destacados, Recomendaciones de mantenimiento, Resultado global, Resumen de Cobertura Backend – Noviembre 2025, 🎯 Audiencia, 📚 Contenido (+10 more)
 
 ### Community 302 - "Problemas por Categoría"
-Cohesion: 0.20
-Nodes (7): { ambulanceService }, { emergencyMedicalInfoService }, { emergencyService }, flushMicrotasks(), { hospitalCommunicationService }, runHandler(), validBody
+Cohesion: 0.39
+Nodes (6): generateManualReport(), safelyRun(), startReportJobs(), stopReportJobs(), { automaticReportService }, cron
 
 ### Community 303 - "ModelType"
-Cohesion: 0.19
-Nodes (3): CachedImage, ImageCache, FR
+Cohesion: 0.07
+Nodes (28): bulkImportResults, flagForReview, getAbnormalResults, getCriticalResults, getLabResults, getLatestResult, getPatientHistory, getPatientSummary (+20 more)
 
 ### Community 304 - "CheckpointManager"
 Cohesion: 0.14
 Nodes (13): CheckpointManager, main(), Any, Path, Nombre de Objeto: train_with_checkpointing Fecha de Creación: 2026-04-25 Propiet, Carga el checkpoint más reciente, Estima tamaño del modelo en MB, Elimina checkpoints antiguos, manteniendo los últimos N (+5 more)
 
 ### Community 305 - "BaseRandomForestModel"
-Cohesion: 0.14
-Nodes (13): BaseRandomForestModel, EmergencyRuleSystem, main(), Any, Nombre de Objeto: train_base_model Fecha de Creación: 2026-04-25 Propietario: Ce, Base Random Forest model with emergency rules, Load and prepare data from CSV, Train Random Forest model (+5 more)
+Cohesion: 0.09
+Nodes (21): BaseRandomForestModel, EmergencyRuleSystem, main(), Any, Nombre de Objeto: train_base_model Fecha de Creación: 2026-04-25 Propietario: Ce, Base Random Forest model with emergency rules, Load and prepare data from CSV, Train Random Forest model (+13 more)
 
 ### Community 306 - "declarations.d.ts"
 Cohesion: 0.11
 Nodes (13): hpp, JaegerExporter, NodeSDK, @opentelemetry/auto-instrumentations-node, @opentelemetry/exporter-jaeger, @opentelemetry/exporter-trace-otlp-http, @opentelemetry/resources, @opentelemetry/sdk-node (+5 more)
 
 ### Community 307 - "LabService"
-Cohesion: 0.14
-Nodes (4): LabResultDocument, LaboratoryResult, AbnormalValueAlert, LabService
+Cohesion: 0.25
+Nodes (3): ConsentLogDocument, ConsentLogModel, ConsentLogSchema
 
 ### Community 308 - "Kubernetes Configuration Management"
 Cohesion: 0.10
@@ -2703,8 +2689,8 @@ Cohesion: 0.10
 Nodes (21): !src/App.js, !src/components/AutomaticReportsDashboard.js, !src/components/FairnessVisualization.js, !src/components/MLAdvancedResults.js, !src/components/Navbar.js, !src/components/ReferralManagement.js, !src/contexts/I18nContext.js, !src/**/*.d.ts (+13 more)
 
 ### Community 314 - "PatientMonitoringReport.js"
-Cohesion: 0.10
-Nodes (16): ACTIVITY_ACCENT, CHART_COLORS, CHART_LEGEND_LABELS, CHART_TOOLTIP_LABELS, formatTime(), getActivityMessage(), getOverallStatus(), getVitalStatus() (+8 more)
+Cohesion: 0.08
+Nodes (25): ACTIVITY_ACCENT, CHART_COLORS, CHART_LEGEND_LABELS, CHART_TOOLTIP_LABELS, formatTime(), getActivityMessage(), getOverallStatus(), getVitalStatus() (+17 more)
 
 ### Community 315 - "Service Mesh"
 Cohesion: 0.10
@@ -2719,8 +2705,8 @@ Cohesion: 0.10
 Nodes (19): ⚠️ Anti-patterns, Async Test Patterns, Async Utilities Reference, Best Practices, Common Patterns, findBy Queries, Form Submission, Global Default (+11 more)
 
 ### Community 318 - "FeatureFlagService"
-Cohesion: 0.11
-Nodes (11): FeatureFlag, FeatureFlagConfig, FeatureFlagDefinition, FeatureFlagProvider, FeatureFlagService, FeatureFlagValue, getFeatureFlagService(), getFeatureValue() (+3 more)
+Cohesion: 0.18
+Nodes (4): FeatureFlagService, getFeatureFlagService(), getFeatureValue(), isFeatureEnabled()
 
 ### Community 319 - "Service Mesh"
 Cohesion: 0.10
@@ -2731,16 +2717,16 @@ Cohesion: 0.10
 Nodes (19): 1. TLS/SSL y Certificados, 2. RBAC (Role-Based Access Control), 3. Pod Security Standards, 4. Network Policies Mejoradas, 5. External Secrets Operator, Capa 1: Red (Network Layer), Capa 2: Aplicación (Application Layer), Capa 3: Autenticación y Autorización (+11 more)
 
 ### Community 322 - "Terraform Infrastructure as Code"
-Cohesion: 0.29
-Nodes (3): flushMicrotasks(), { labService }, runHandler()
+Cohesion: 0.25
+Nodes (5): Any, Carga (o simula) el modelo de visión usando caché y lazy loading.         En pro, Clasifica imágenes médicas.         'images' acepta rutas a archivos o tensores/, Entrenamiento (stub). En producción, ajusta el clasificador con dataset etiqueta, Carga real del modelo de visión usando torchvision o timm.                  Retu
 
 ### Community 323 - "🚀 Guía Completa: Configuración Remota con ngrok"
-Cohesion: 0.05
-Nodes (23): Any, Ajusta el modelo con una serie de puntos: [{ 'date': iso, 'value': float }, ...], Genera un pronóstico simple para N días. Si no hay modelo ajustado, lo simula., Benchmark batch ensemble predictions, Benchmark batch BERT predictions, Compare ensemble vs individual models, Compara predicción sin SHAP vs explain_prediction() (con SHAP), Benchmark ensemble prediction (+15 more)
+Cohesion: 0.04
+Nodes (35): Any, Ajusta el modelo con una serie de puntos: [{ 'date': iso, 'value': float }, ...], Genera un pronóstico simple para N días. Si no hay modelo ajustado, lo simula., fixture, performance, Benchmarks de procesamiento por lotes, Create ensemble predictor, Benchmark batch ensemble predictions (+27 more)
 
 ### Community 324 - "🚀 Guía: Ejecutar ngrok Manualmente con Múltiples Túneles"
-Cohesion: 0.29
-Nodes (4): fixture, Create audio transcription service instance, Sample audio data for testing, Sample base64 encoded audio
+Cohesion: 0.31
+Nodes (5): auditLog, auditRBAC(), clearAuditLog(), getRBACAuditReport(), RBACAuditEntry
 
 ### Community 325 - "MedicalFeedbackSystem"
 Cohesion: 0.13
@@ -2750,13 +2736,9 @@ Nodes (10): MedicalFeedbackSystem, Any, Get statistics about feedback           
 Cohesion: 0.12
 Nodes (14): DiseaseTrendPredictor, DataFrame, Series, Nombre de Objeto: trend_predictor Fecha de Creación: 2026-04-25 Propietario: Ces, Genera una proyección a corto plazo para la enfermedad indicada.          Utiliz, Resumen estructurado de una tendencia de enfermedad., Predictor simple de tendencias para enfermedades respiratorias.      Parameters, Ajusta el predictor con datos históricos.          Espera un DataFrame con las c (+6 more)
 
-### Community 327 - "TestParserBackwardCompatibility"
-Cohesion: 0.14
-Nodes (10): CreateReferralRequest, Referral, ReferralFilters, ReferralPriority, ReferralService, ReferralStatus, ReferralType, inProgressReferral (+2 more)
-
 ### Community 328 - "TestPatientFriendlyExplainerQuality"
-Cohesion: 0.14
-Nodes (8): R2 — El prompt de texto médico siempre debe solicitar los 5 campos JSON canónico, Todos los campos canónicos del texto médico deben aparecer en el prompt., El prompt de texto médico debe solicitar JSON., El texto médico de entrada debe estar embebido en el prompt., El prompt debe pedir extracción de entidades médicas., El prompt debe pedir factores de riesgo., El contexto adicional debe añadirse al prompt sin eliminar instrucciones., TestMedicalTextPromptStructure
+Cohesion: 0.11
+Nodes (12): parametrize, R5 — El parser siempre devuelve dict con urgency_level, incluso ante respuestas, R5 — parse_ai_response siempre devuelve un dict con urgency_level., Los campos garantizados deben estar presentes incluso en fallback., El valor de urgency_level debe ser preservado del JSON válido., _parse_medical_text_response siempre devuelve un dict con entities., R8 — El parser debe extraer JSON aunque haya texto narrativo antes/después., R8 — JSON embebido en narrativa debe ser correctamente extraído. (+4 more)
 
 ### Community 329 - "asyncio"
 Cohesion: 0.03
@@ -2783,8 +2765,8 @@ Cohesion: 0.11
 Nodes (19): isomorphic-dompurify, jest-axe, devDependencies, cypress, isomorphic-dompurify, jest, jest-axe, jest-junit (+11 more)
 
 ### Community 335 - "field.tsx"
-Cohesion: 0.13
-Nodes (21): createMedicalHistory, deleteMedicalHistory, exportMedicalHistories, getAgeStats, getMedicalHistories, getMedicalHistoriesByDateRange, getMedicalHistoriesByLocation, getMedicalHistoryById (+13 more)
+Cohesion: 0.14
+Nodes (9): EyeIcon(), FEATURES, LoginPage(), ROLE_ICON_PATHS, BENEFITS, RegisterPage(), mockNavigate, baseAuth (+1 more)
 
 ### Community 336 - "lib/services/notificationService.ts"
 Cohesion: 0.16
@@ -2792,7 +2774,7 @@ Nodes (16): AlertOptions, cancelAll(), cancelNotification(), CHANNELS, ID_RANGE,
 
 ### Community 337 - "OfflineQueue"
 Cohesion: 0.03
-Nodes (51): ConditionalRetry, ExponentialBackoffRetry, Nombre de Objeto: retry_decorator Fecha de Creación: 2026-04-25 Propietario: Ces, Execute function with retry logic, Wait before retry with optional jitter, Retry decorator with exponential backoff and custom retry conditions, Apply exponential backoff retry decorator to function, Decorator for adding retry functionality to methods (+43 more)
+Nodes (51): ConditionalRetry, ExponentialBackoffRetry, Execute function with retry logic, Wait before retry with optional jitter, Retry decorator with exponential backoff and custom retry conditions, Apply exponential backoff retry decorator to function, Decorator for adding retry functionality to methods, Execute function with exponential backoff retry (+43 more)
 
 ### Community 338 - "performance.ts"
 Cohesion: 0.15
@@ -2815,12 +2797,8 @@ Cohesion: 0.13
 Nodes (15): Tests for utils/sentry_integration.py, add_breadcrumb(), capture_exception(), capture_message(), clear_sentry_user(), Any, Nombre de Objeto: sentry_integration Fecha de Creación: 2026-04-25 Propietario:, Establece información del usuario en Sentry          Args:         user_id: ID d (+7 more)
 
 ### Community 343 - "DependencyContainer"
-Cohesion: 0.08
-Nodes (24): getWearableData(), getWearableMetrics(), syncWearableData(), patientIdValidation, queryValidation, router, syncValidation, checkThresholdsAndAlert() (+16 more)
-
-### Community 345 - "SMSService"
-Cohesion: 0.12
-Nodes (6): SMSService, baseListeners, loadApp(), LoadedApp, LoadOptions, PROCESS_EVENTS
+Cohesion: 0.03
+Nodes (69): config, parseCommaSeparated(), parseCriticalRoles(), disconnectRedis(), getRedisClient(), initializeRedis(), RedisClientType, options (+61 more)
 
 ### Community 346 - "🔑 Credenciales de Usuarios Demo - RespiCare"
 Cohesion: 0.11
@@ -2835,8 +2813,8 @@ Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, iconLibrary, rsc (+9 more)
 
 ### Community 349 - "Guía: Acceso Externo a la App Móvil (Sin Cables ni Misma WiFi)"
-Cohesion: 0.20
-Nodes (10): 3.1. Resumen Ejecutivo, 3.2.1. Backend (TypeScript/Node.js), 3.2.2. AI Services (Python), 3.2.3. Mobile (React Native), 3.2. Análisis Detallado por Componente, 3.3. Métricas de Calidad, 3. Resultados del Análisis, Complejidad Ciclomática (+2 more)
+Cohesion: 0.17
+Nodes (6): MedicalReportScreenProps, ReportShareScreen(), ReportShareScreenProps, MedicalReport, ReportService, ShareReportRequest
 
 ### Community 350 - "analyze-bundle-size.js"
 Cohesion: 0.20
@@ -2847,8 +2825,8 @@ Cohesion: 0.35
 Nodes (15): automl_auto_retrain(), automl_auto_tune(), automl_drift_detect(), automl_feature_select(), automl_select_model(), AutoRetrainRequest, AutoTuneRequest, DriftDetectRequest (+7 more)
 
 ### Community 352 - "close_cache"
-Cohesion: 0.20
-Nodes (10): Accesibilidad Web, Componentes Principales, Dark Theme, Estructura, Implementación, Layout Principal, Light Theme, Temas (+2 more)
+Cohesion: 0.12
+Nodes (18): build_disease_database(), determine_severity(), determine_urgency(), extract_keywords(), parse_diseases_markdown(), Any, Nombre de Objeto: disease_parser Fecha de Creación: 2026-04-25 Propietario: Cesa, Determine severity level based on symptom keywords (+10 more)
 
 ### Community 353 - "PatternConfig"
 Cohesion: 0.15
@@ -2859,8 +2837,8 @@ Cohesion: 0.12
 Nodes (17): 1. Transcripción de Audio (Whisper), 2. Análisis de Tos, Análisis de Tos, Análisis de Tos, Dependencias Requeridas, 🔧 Instalación, Instalación de FFmpeg, ⚠️ Limitaciones (+9 more)
 
 ### Community 355 - "NeuralNetworkPredictor"
-Cohesion: 0.12
-Nodes (13): Initialize ensemble predictor                  Args:             use_xgboost: Us, Load all available models, get_neural_network_predictor(), NeuralNetworkPredictor, Any, Nombre de Objeto: neural_network_wrapper Fecha de Creación: 2026-04-25 Propietar, Predict with explanation (alias for predict for compatibility), Check if model is loaded and available (+5 more)
+Cohesion: 0.15
+Nodes (11): get_neural_network_predictor(), NeuralNetworkPredictor, Any, Nombre de Objeto: neural_network_wrapper Fecha de Creación: 2026-04-25 Propietar, Predict with explanation (alias for predict for compatibility), Check if model is loaded and available, Get global neural network predictor instance          Args:         model_path:, Wrapper for neural network that's compatible with existing ML system (+3 more)
 
 ### Community 356 - "RespiCare ETL Pipeline"
 Cohesion: 0.12
@@ -2871,8 +2849,8 @@ Cohesion: 0.16
 Nodes (10): main(), Any, Nombre de Objeto: SHAPDiseaseExplainer Fecha de Creación: 2026-04-25 Propietario, Explain predictions for multiple cases                  Args:             sympto, Get summary of most important features overall                  Args:, Create visual SHAP explanation (requires matplotlib)                  Args:, SHAP-based explainer for disease classification, Initialize SHAP explainer                  Args:             model_path: Path to (+2 more)
 
 ### Community 358 - "TestModelPredictions"
-Cohesion: 0.26
-Nodes (8): mockChrome(), mockOldSafari(), localStorageMock, colors, darkTheme, getTheme(), lightTheme, useTheme()
+Cohesion: 0.32
+Nodes (6): express, formatHl7DateTime(), mapHl7ToFhirObservation(), parseHl7Message(), { parseStringPromise }, router
 
 ### Community 359 - "TestReinforcementLearningAgent"
 Cohesion: 0.12
@@ -2899,20 +2877,16 @@ Cohesion: 0.17
 Nodes (5): MongoUserRepository, Injectable, InjectModel, UserDocument, UserRepositoryProvider
 
 ### Community 366 - "aiAnalysisReviewService.ts"
-Cohesion: 0.20
-Nodes (7): fixture, LLM Testing — Pruebas de Regresión de Prompts  Estrategia:   - Captura snapshots, R8 — El parser debe extraer JSON aunque haya texto narrativo antes/después., JSON con campos anidados debe ser extraído correctamente., JSON de texto médico embebido en narrativa debe extraerse., strategy(), TestJsonExtractionRegression
+Cohesion: 0.50
+Nodes (4): ✅ Plan de Acción, Prioridad Alta 🔴, Prioridad Baja 🟢, Prioridad Media 🟡
 
 ### Community 367 - "mlOrchestrationService.ts"
-Cohesion: 0.12
-Nodes (5): ErrorEntrySchema, LogEntrySchema, MLExperimentDocument, MLExperimentModel, MLExperimentSchema
+Cohesion: 0.07
+Nodes (10): ErrorEntrySchema, LogEntrySchema, MLExperimentDocument, MLExperimentModel, MLExperimentSchema, aiServiceGet(), aiServicePost(), MLOrchestrationService (+2 more)
 
 ### Community 368 - "src/services/referralService.ts"
 Cohesion: 0.21
 Nodes (9): asyncio, patch, Tests for health check endpoint, Test health check with cache available, Test health check without cache, Test health check with cache error, Tests for startup and shutdown events, TestHealthEndpoint (+1 more)
-
-### Community 369 - "mongodbMonitoring.ts"
-Cohesion: 0.12
-Nodes (11): Menubar(), MenubarCheckboxItem(), MenubarContent(), MenubarItem(), MenubarLabel(), MenubarRadioItem(), MenubarSeparator(), MenubarShortcut() (+3 more)
 
 ### Community 370 - "RespiCare — Guía de Demo"
 Cohesion: 0.12
@@ -2931,8 +2905,8 @@ Cohesion: 0.12
 Nodes (16): Alternativas, Archivos Modificados, Causa, Cómo Conectarte, Desde herramientas externas (MongoDB Compass, Studio 3T, etc.), Desde línea de comandos (mongosh), Desde tu aplicación (dentro de Docker), Notas Importantes (+8 more)
 
 ### Community 374 - "📱 Guía para ejecutar la app mobile en emulador Android"
-Cohesion: 0.08
-Nodes (18): Flujo de ejecución recomendado, Histórico de hitos, Puntos destacados, Recomendaciones de mantenimiento, Resultado global, Resumen de Cobertura Backend – Noviembre 2025, 🎯 Audiencia, 📚 Contenido (+10 more)
+Cohesion: 0.19
+Nodes (3): CachedImage, ImageCache, FR
 
 ### Community 375 - "Plan de Iteración — Sprint 13: API de Interoperabilidad MINSA/SINADEF e Integración Wearables-IA"
 Cohesion: 0.12
@@ -2947,8 +2921,8 @@ Cohesion: 0.29
 Nodes (14): nlp_ner(), nlp_process(), nlp_sentiment(), nlp_summarize(), nlp_translate(), Any, BaseModel, post (+6 more)
 
 ### Community 378 - "Estado de Cobertura y Tests - AI Services"
-Cohesion: 0.20
-Nodes (10): Características, Flujo, Flujos Críticos, Implementación, Microinteracciones, Mobile UX/UI, Onboarding, Persistencia (+2 more)
+Cohesion: 0.05
+Nodes (26): asyncio, fixture, LLM Testing — Pruebas de Regresión de Prompts  Estrategia:   - Captura snapshots, R2 — El prompt de texto médico siempre debe solicitar los 5 campos JSON canónico, Todos los campos canónicos del texto médico deben aparecer en el prompt., El prompt de texto médico debe solicitar JSON., El texto médico de entrada debe estar embebido en el prompt., El prompt debe pedir extracción de entidades médicas. (+18 more)
 
 ### Community 379 - "Solución: pytest no es reconocido como comando"
 Cohesion: 0.12
@@ -2958,17 +2932,13 @@ Nodes (15): Comandos Actualizados, Ejecutar Tests, Problema, Resumen, Script par
 Cohesion: 0.12
 Nodes (15): 1. Rate Limiting ✅, 2. Mocks de Dependencias ✅, 3. Tests de Circuit Breaker ✅, 4. Tests de Factories ✅, 5. Tests de Repositorios ✅, 6. Tests de Servicios - ✅ COMPLETADO, 7. Tests de Estrategias - ✅ COMPLETADO, 8. Tests de API - ✅ COMPLETADO (+7 more)
 
-### Community 381 - "Resumen de Correcciones de Tests"
-Cohesion: 0.33
-Nodes (4): Tests for RESPIRATORY_KNOWLEDGE_BASE, Test knowledge base structure, Test that expected diseases are in knowledge base, TestKnowledgeBase
-
 ### Community 382 - "RespiratoryRiskAutoML"
 Cohesion: 0.18
 Nodes (9): Any, ndarray, Auto-tuning de hiperparámetros, Selección automática de features, Detección de drift usando tests estadísticos, Auto-retraining inteligente con validación, Pipeline completo de AutoML para riesgo respiratorio, Selección automática de modelo usando validación cruzada (+1 more)
 
 ### Community 383 - "QLearningAgent"
-Cohesion: 0.19
-Nodes (8): datetime, Nombre de Objeto: rl_reminder_optimizer Fecha de Creación: 2026-04-25 Propietari, Ejecutar acción y obtener recompensa                  Actions:         - 'send_r, Entorno simulado para optimización de recordatorios, Obtener estado actual del entorno, Obtener próxima hora de dosis programada, ReminderEnvironment, Unit tests for RL Reminder Optimizer Tests for ReminderEnvironment, QLearningAge
+Cohesion: 0.28
+Nodes (5): Nombre de Objeto: reinforcement_learning Fecha de Creación: 2026-04-25 Propietar, Nombre de Objeto: rl_reminder_optimizer Fecha de Creación: 2026-04-25 Propietari, Agente de Reinforcement Learning para optimización de recordatorios, ReinforcementLearningAgent, Unit tests for RL Reminder Optimizer Tests for ReminderEnvironment, QLearningAge
 
 ### Community 384 - "TestFederatedLearningEdgeCases"
 Cohesion: 0.12
@@ -2999,8 +2969,8 @@ Cohesion: 0.12
 Nodes (16): 1. CloudFlare (Recomendado para inicio), 2. AWS CloudFront, Assets no se actualizan, Cache Hit Ratio bajo, Configuración de Assets Estáticos, Configuración de CDN para RespiCare, Errores 403/404, Estructura de Assets (+8 more)
 
 ### Community 391 - "prescriptions-view.tsx"
-Cohesion: 0.25
-Nodes (8): "Construcción de Software I", Docente:, ESCUELA DE INGENIERÍA DE SISTEMAS, Mtro. Alberto Johnatan Flor Rodríguez, Proyecto:, Que se presenta para el curso:, Sistema de Gestión de Enfermedades Respiratorias - RespiCare Tacna, TACNA – PERÚ
+Cohesion: 0.14
+Nodes (8): Tests for respiratory knowledge base, Test that knowledge base is defined, Test that knowledge base contains expected diseases, Test that knowledge base includes urgency levels, Test knowledge base structure (alternative naming), Test knowledge base diseases (alternative naming), Test knowledge base urgency levels (alternative naming), TestKnowledgeBase
 
 ### Community 392 - "context-menu.tsx"
 Cohesion: 0.12
@@ -3011,20 +2981,20 @@ Cohesion: 0.22
 Nodes (5): QLearningAgent, Agente Q-Learning para optimización de recordatorios, Guardar política aprendida, Cargar política aprendida, Test policy save and load
 
 ### Community 394 - "🚀 Guía de Implementación de ngrok para Mobile App"
-Cohesion: 0.25
-Nodes (8): Bordes, Colores, Design System, Espaciado, Paleta Principal, Tema Dark, Tema Light, Tipografía
+Cohesion: 0.03
+Nodes (46): BleClientType, BleStatus, bleWearable, BleWearableService, getBleClient(), parseHeartRate(), parseSFLOAT(), parseSpO2() (+38 more)
 
 ### Community 395 - "🚀 Guía Rápida: Conectar App Móvil con Docker"
-Cohesion: 0.22
-Nodes (5): BusinessMetricsDecorator, Decorator for business-specific metrics, Apply business metrics decorator to function, Collect business metrics from synchronous function execution, Collect business metrics from function execution
+Cohesion: 0.04
+Nodes (45): mongoose, SymptomReport, symptomReportSchema, ALLOWED_GROUP_FIELDS, ChatConversation, DISTRICT_MAPPING, DistrictAggregate, MOCK_HEATMAP (+37 more)
 
 ### Community 396 - "🚀 Guía Rápida: Obtener URLs de ngrok para la App Móvil"
-Cohesion: 0.22
-Nodes (5): PerformanceMetricsDecorator, Specialized decorator for performance metrics, Apply performance metrics decorator to function, Collect performance metrics from synchronous function execution, Collect performance metrics from function execution
+Cohesion: 0.20
+Nodes (7): auditLogger(), hashPayload(), redact(), SENSITIVE_FIELDS, AuditLogDocument, AuditLogSchema, { AuditLog }
 
 ### Community 397 - "Solución para Error "Failed to fetch" en App Móvil"
 Cohesion: 0.25
-Nodes (8): Bounce, Fade, Microinteracciones, Principios, Scale, Shake, Slide, Tipos de Animaciones
+Nodes (8): Bordes, Colores, Design System, Espaciado, Paleta Principal, Tema Dark, Tema Light, Tipografía
 
 ### Community 398 - "Configuration Reference"
 Cohesion: 0.13
@@ -3056,23 +3026,19 @@ Nodes (15): **Alertas (`/api/v1/alerts`)**, **Analytics (`/api/v1/analytics`)**,
 
 ### Community 405 - "🏥 RespiCare Backend API"
 Cohesion: 0.13
-Nodes (15): 🚀 Características, 🚀 Deployment, **Docker:**, **Ejecutar Tests:**, **Health Check:**, **Infraestructura para pruebas**, **Jobs Automáticos:**, 📊 Jobs Programados (+7 more)
+Nodes (15): 🚀 Características, 🤝 Contribución, **Convenciones:**, **Ejecutar Tests:**, **Guías de Desarrollo:**, **Health Check:**, **Infraestructura para pruebas**, **Jobs Automáticos:** (+7 more)
 
 ### Community 406 - "ChatConversation.js"
-Cohesion: 0.36
-Nodes (9): clampDate(), cleanupPreviousDemoData(), connectDatabase(), ensureUsers(), generateDateInBucket(), randomDateWithinDays(), SEED_DATE_END, SEED_DATE_START (+1 more)
+Cohesion: 0.14
+Nodes (14): 4.1. Backend - Correcciones Aplicadas, 4.2. AI Services - Correcciones Aplicadas, 4.3. Mobile - Correcciones Aplicadas, 4.4. Resumen de Correcciones, 4. Correcciones Aplicadas, Corrección 1: División de líneas largas, Corrección 1: Eliminación de console.log, Corrección 1: Resolución de imports circulares (+6 more)
 
 ### Community 407 - "DrugIntegrationService"
-Cohesion: 0.11
-Nodes (9): DrugInfo, DrugIntegrationConfig, DrugIntegrationService, DrugInteraction, { drugIntegrationService }, flushMicrotasks(), { laboratoryIntegrationService }, runHandler() (+1 more)
+Cohesion: 0.19
+Nodes (3): DrugInfo, DrugIntegrationService, axios
 
 ### Community 408 - "Tests de Carga con K6"
 Cohesion: 0.13
 Nodes (14): Con Opciones Personalizadas, Configuración de Usuarios de Prueba, Crear Usuarios de Prueba, Ejecución de Tests, Error: "100% de errores", Error: "Login falló" o "Register falló", Error: "No se puede conectar al backend", ⚠️ IMPORTANTE: Antes de Ejecutar (+6 more)
-
-### Community 409 - ".resolve"
-Cohesion: 0.12
-Nodes (9): DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuItem(), DropdownMenuLabel(), DropdownMenuRadioItem(), DropdownMenuSeparator(), DropdownMenuShortcut(), DropdownMenuSubContent() (+1 more)
 
 ### Community 410 - "7. JavaScript Performance"
 Cohesion: 0.13
@@ -3104,11 +3070,11 @@ Cohesion: 0.13
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 416 - "Plan de Iteración — Sprint 2: Frontend y Dashboard"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 417 - "Plan de Iteración — Sprint 4: Chatbot y Analytics"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 418 - "Plan de Iteración — Sprint 5: Dataset y Random Forest"
@@ -3116,11 +3082,11 @@ Cohesion: 0.13
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 419 - "Plan de Iteración — Sprint 6: XGBoost Optimizado"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 420 - "Plan de Iteración — Sprint 9: Refinamiento y Preparación para Producción"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 421 - "📋 Metodología Ágil - RespiCare Project"
@@ -3148,16 +3114,12 @@ Cohesion: 0.14
 Nodes (13): Common YAML Patterns, Constraints, Core Workflow, Deployment with resource limits, probes, and security context, Kubernetes Specialist, Minimal RBAC (least privilege), MUST DO, MUST NOT DO (+5 more)
 
 ### Community 427 - "Archivos que DEBEN moverse desde la raíz de `tests/`:"
-Cohesion: 0.40
-Nodes (5): 🎯 Audiencia, 📖 Contenido, Documentación Adicional, 📚 Documentación de Mobile App, Documentación Principal
-
-### Community 428 - "TestHealthEndpoint"
 Cohesion: 0.25
-Nodes (5): R6 — Los prompts deben estar en español o inglés consistente, sin mezcla incoher, El prompt de síntomas debe estar principalmente en español., El prompt de texto médico debe estar principalmente en español., Las instrucciones no deben alternar aleatoriamente entre idiomas en la misma sec, TestPromptLanguageConsistency
+Nodes (8): Bounce, Fade, Microinteracciones, Principios, Scale, Shake, Slide, Tipos de Animaciones
 
 ### Community 429 - "TestMedicalTextPromptStructure"
-Cohesion: 0.33
-Nodes (4): ChatConversation, PERIOD_TO_DAYS, router, SymptomReport
+Cohesion: 0.29
+Nodes (4): CATEGORIES, CATEGORY_LABELS, EducationalContentManagement(), EMPTY_FORM
 
 ### Community 430 - "TestSymptomFormattingRegression"
 Cohesion: 0.14
@@ -3179,9 +3141,13 @@ Nodes (14): 🧪 Anonimización y Pseudonimización (export/analytics), 🔐 Bac
 Cohesion: 0.14
 Nodes (13): Configuración de MongoDB para Desarrollo Local, Crear Base de Datos Inicial, Error: "getaddrinfo ENOTFOUND mongodb", Error: "MongoNetworkError: connect ECONNREFUSED", Error: "MongoServerError: Authentication failed", Opción 1: Usar MongoDB Local (Recomendado para desarrollo), Opción 2: Usar Docker para MongoDB, Opción 3: Usar Docker Compose Completo (+5 more)
 
+### Community 435 - "MedicalHistoryController"
+Cohesion: 0.38
+Nodes (4): Any, Predict using ensemble of models                  Args:             symptoms: Li, Weighted voting ensemble, Average confidence ensemble
+
 ### Community 436 - "auditLogger.ts"
-Cohesion: 0.15
-Nodes (13): 1️⃣ Instalar Android Studio (Si no lo tienes), 2️⃣ Configurar Variables de Entorno (Windows PowerShell), 3️⃣ Instalar y Configurar Capacitor, 4️⃣ Generar APK Debug (Para Probar), 5️⃣ Instalar en tu Teléfono, "ANDROID_HOME no está configurado", "Error al construir", "Gradle no encontrado" (+5 more)
+Cohesion: 0.29
+Nodes (4): fixture, Create enhanced chatbot service instance, Sample user message with symptoms, Sample greeting message
 
 ### Community 437 - "Find Skills"
 Cohesion: 0.14
@@ -3200,24 +3166,20 @@ Cohesion: 0.14
 Nodes (14): Detener después de N fallos, Detener en el Primer Error, Ejecución con Diferentes Niveles de Verbosidad, 🚀 Ejecución de Pruebas, Ejecución en Paralelo (Más Rápido), Ejecutar Primero las Pruebas que Fallaron, Ejecutar Pruebas con Cobertura de Código, Ejecutar Pruebas de un Módulo Específico (+6 more)
 
 ### Community 441 - "INFORME_ANALISIS_ESTATICO_LABORATORIO.md"
-Cohesion: 0.14
-Nodes (13): 2.1. Selección de Herramientas, 2.2. Configuración del Entorno, 2.3. Ejecución del Análisis, 2. Procedimiento o Metodología, 6. Referencias Bibliográficas, 8.1. ¿Qué tipo de errores puede detectar el análisis estático que no se detectan fácilmente durante la ejecución?, 8.2. ¿Cuál fue el hallazgo más crítico detectado en tu proyecto y cómo lo resolviste?, 8.3. ¿Por qué es recomendable integrar herramientas de análisis estático en pipelines de CI/CD? (+5 more)
+Cohesion: 0.05
+Nodes (42): 1.1. Título del evento práctico, 1.2. Objetivos, 1.3. Tiempo de duración, 1.4. Resultados de Aprendizaje (RA), 1.5. Recursos Utilizados, 1. Información sobre el evento práctico, 2.1. Selección de Herramientas, 2.2. Configuración del Entorno (+34 more)
 
 ### Community 442 - "4. Correcciones Aplicadas"
-Cohesion: 0.14
-Nodes (14): 4.1. Backend - Correcciones Aplicadas, 4.2. AI Services - Correcciones Aplicadas, 4.3. Mobile - Correcciones Aplicadas, 4.4. Resumen de Correcciones, 4. Correcciones Aplicadas, Corrección 1: División de líneas largas, Corrección 1: Eliminación de console.log, Corrección 1: Resolución de imports circulares (+6 more)
-
-### Community 443 - "Resultados de la Prueba"
-Cohesion: 0.25
-Nodes (5): Verifican que los templates de prompt no han cambiado de forma inesperada.     A, El prompt de síntomas debe cumplir todos los criterios del snapshot estructural., El prompt de texto médico debe cumplir criterios mínimos de snapshot., El formato de síntomas debe ser estable y predecible., TestPromptSnapshots
+Cohesion: 0.20
+Nodes (6): Tests for medical processor, Test that medical processor is initialized, Test that medical processor has symptom categories, Test medical processor initialized (alternative naming), Test medical processor symptom categories (alternative naming), TestMedicalProcessor
 
 ### Community 444 - "DAST (Dynamic Application Security Testing)"
 Cohesion: 0.14
 Nodes (14): API Scan, Baseline Scan (Rápido), Cuándo se Ejecuta, DAST (Dynamic Application Security Testing), Ejecución Manual, Escanear Backend Local, Escanear URL Externa, Full Scan (Completo) (+6 more)
 
 ### Community 445 - "📋 Estrategia de Testing - RespiCare"
-Cohesion: 0.13
-Nodes (15): 🏗️ Arquitectura de Testing, 🚀 Automatización de Testing, Capacitación del Equipo, 🎯 Conclusión, Continuous Testing, Documentación Técnica, 📚 Documentación y Capacitación, 📋 Estrategia de Testing - RespiCare (+7 more)
+Cohesion: 0.17
+Nodes (12): 🏗️ Arquitectura de Testing, Capacitación del Equipo, 🎯 Conclusión, Documentación Técnica, 📚 Documentación y Capacitación, 📋 Estrategia de Testing - RespiCare, Estructura del Sistema, 📈 Mejora Continua (+4 more)
 
 ### Community 446 - "Plan de Iteración General del Proyecto"
 Cohesion: 0.14
@@ -3232,7 +3194,7 @@ Cohesion: 0.13
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 449 - "Plan de Iteración — Sprint 11: Dashboard Ejecutivo y Analytics"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 450 - "Plan de Iteración — Sprint 1: Autenticación y Backend Básico"
@@ -3240,7 +3202,7 @@ Cohesion: 0.14
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 451 - "Plan de Iteración — Sprint 3: AI Services"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (14): 10. Indicadores de Éxito, 11. Seguimiento y Control, 12. Lecciones Aprendidas y Cierre, 1. Información General, 2. Objetivo de la Iteración, 3. Alcance, 4. Entregables Esperados, 5. Cronograma y Actividades (+6 more)
 
 ### Community 452 - "Plan de Iteración — Sprint 7: Integración Chatbot + ML"
@@ -3275,9 +3237,13 @@ Nodes (12): 1. Analyze Diff, 2. Stage Files (if needed), 3. Generate Commit Mess
 Cohesion: 0.15
 Nodes (9): Common Roles Reference, Options, Performance Tip, Queries Reference, Query Types Summary, Query Within Elements, TextMatch, Using `screen` (+1 more)
 
+### Community 460 - "Comandos pytest - Solución para Windows"
+Cohesion: 0.29
+Nodes (4): fixture, Create mock service manager, Create symptom analysis service instance, Sample symptoms for testing
+
 ### Community 461 - "📋 Comandos para Ver Coverage"
-Cohesion: 0.67
-Nodes (3): Ejemplo de respuesta:, Outputs, `ResourceForecast`
+Cohesion: 0.62
+Nodes (5): AnonymizationOptions, anonymizeForAnalytics(), getSalt(), pseudonymize(), redactPII()
 
 ### Community 463 - "validate_models_comparison.py"
 Cohesion: 0.24
@@ -3328,8 +3294,8 @@ Cohesion: 0.67
 Nodes (3): Métricas Proyectadas, ROI Estimado, 📊 Tabla Comparativa: Antes vs Después
 
 ### Community 475 - "Pasos Rápidos para Generar tu Primer APK"
-Cohesion: 0.25
-Nodes (8): Calidad y Testing, Fase W1: Administración Completa (3-4 semanas), Fase W2: Analytics Avanzado (2-3 semanas), Fase W3: Mejoras UX/UI (3-4 semanas), Fase W4: Funcionalidades Médicas (2-3 semanas), Hitos, 🌐 Roadmap Web (React) - RespiCare Tacna, Visión
+Cohesion: 0.03
+Nodes (65): Fase 1: Infra y Bases, Fase 2: Analítica y Modelos Clásicos, Fase 3: Avances ML/NLP, Fase 4: Calidad y Rendimiento, Fase A1: Infra y Core, Fase A2: Modelos y Analítica, Fase A3: Avances ML/NLP/AutoML, Fase A4: Calidad y Rendimiento (+57 more)
 
 ### Community 476 - "Pruebas de DDoS"
 Cohesion: 0.15
@@ -3349,7 +3315,7 @@ Nodes (13): 4.1 Resumen General, 4.2.1 Strategy Pattern Tests, 4.2.2 Factory Pat
 
 ### Community 480 - "2. Detalle por Fases y Sprints"
 Cohesion: 0.15
-Nodes (13): 2. Detalle por Fases y Sprints, Entregables, Entregables, Entregables, Fase 10: Seguridad Avanzada (Sprint 13), Fase 3: Analytics/ML Inicial (Sprints 3-4), Fase 4: Seguridad Base (Sprint 5), Fase 8: Integraciones Externas (Sprint 11) (+5 more)
+Nodes (13): 2. Detalle por Fases y Sprints, Entregables, Entregables, Entregables, Fase 13: Escalabilidad & Arquitectura, Fase 3: Analytics/ML Inicial (Sprints 3-4), Fase 4: Seguridad Base (Sprint 5), Fase 8: Integraciones Externas (Sprint 11) (+5 more)
 
 ### Community 481 - "backup-infra.sh"
 Cohesion: 0.47
@@ -3369,7 +3335,7 @@ Nodes (12): Item(), ItemActions(), ItemContent(), ItemDescription(), ItemFooter(
 
 ### Community 485 - "📱 RespiCare Mobile - React Native"
 Cohesion: 0.15
-Nodes (13): **Análisis de Síntomas:**, **Chatbot Médico:**, **Endpoints Integrados:**, 🎯 Funcionalidades Implementadas, 🔌 Integración con Backend, **Medidas Implementadas:**, 📊 Monitoreo y Analytics, **Métricas Implementadas:** (+5 more)
+Nodes (12): **Análisis de Síntomas:**, **Chatbot Médico:**, **Endpoints Integrados:**, 🔌 Integración con Backend, **Medidas Implementadas:**, 📊 Monitoreo y Analytics, **Métricas Implementadas:**, 📱 RespiCare Mobile - React Native (+4 more)
 
 ### Community 486 - ".agents/skills/caveman/SKILL.md"
 Cohesion: 0.17
@@ -3388,8 +3354,8 @@ Cohesion: 0.17
 Nodes (12): 6.10 Use React DOM Resource Hints, 6.11 Use useTransition Over Manual Loading States, 6.1 Animate SVG Wrapper Instead of SVG Element, 6.2 CSS content-visibility for Long Lists, 6.3 Hoist Static JSX Elements, 6.4 Optimize SVG Precision, 6.5 Prevent Hydration Mismatch Without Flickering, 6.6 Suppress Expected Hydration Mismatches (+4 more)
 
 ### Community 490 - ".clear_models"
-Cohesion: 0.25
-Nodes (4): AvailabilityInput, router, SAMPLE_APPOINTMENTS, SampleAppointment
+Cohesion: 0.22
+Nodes (8): mockAuthUser, mockDoctors, mockGet, mockInstance, mockPatients, mockPost, mockReferrals, mockStats
 
 ### Community 491 - "analyze_prediction_trends.py"
 Cohesion: 0.30
@@ -3431,6 +3397,10 @@ Nodes (7): Smoke tests para Federated Learning, Test de registro de clientes FL,
 Cohesion: 0.20
 Nodes (11): bcrypt, DIAGNOSES, DISTRICTS, generateMedicalHistories(), MedicalHistorySchema, mongoose, randomDate(), seedMedicalHistories() (+3 more)
 
+### Community 501 - "MLOrchestrationService"
+Cohesion: 0.29
+Nodes (7): Accesibilidad, Checklist, Checklist, Herramientas, Implementación, Mobile, Web (WCAG 2.1 AA)
+
 ### Community 502 - ".claude/skills/caveman/SKILL.md"
 Cohesion: 0.17
 Nodes (10): caveman, Example output, How to invoke, See also, What it does, Auto-Clarity, Boundaries, Intensity (+2 more)
@@ -3444,8 +3414,8 @@ Cohesion: 0.17
 Nodes (12): 6.10 Use React DOM Resource Hints, 6.11 Use useTransition Over Manual Loading States, 6.1 Animate SVG Wrapper Instead of SVG Element, 6.2 CSS content-visibility for Long Lists, 6.3 Hoist Static JSX Elements, 6.4 Optimize SVG Precision, 6.5 Prevent Hydration Mismatch Without Flickering, 6.6 Suppress Expected Hydration Mismatches (+4 more)
 
 ### Community 505 - "7. Anexos"
-Cohesion: 0.17
-Nodes (12): 7.10. Resumen Ejecutivo de Anexos, 7.3.1. Métricas Generales, 7.3.2. Métricas por Componente, 7.3.3. Evolución de Calidad, 7.3. Comandos de Ejecución, 7.3. Métricas Antes y Después del Análisis, 7.7. Tabla Comparativa de Herramientas, 7.8. Diagrama de Flujo del Proceso de Análisis (+4 more)
+Cohesion: 0.05
+Nodes (38): 7.10. Resumen Ejecutivo de Anexos, 7.1.1. Tabla Resumen de Hallazgos por Componente, 7.1.2. Tabla Detallada de Problemas por Categoría, 7.1.3. Tabla de Herramientas Utilizadas y Resultados, 7.1. Tabla Completa de Hallazgos y Resultados Encontrados, 7.2.1. Reporte de ESLint - Backend, 7.2.2. Reporte de Pylint - AI Services, 7.2.3. Reporte de Bandit - AI Services (+30 more)
 
 ### Community 506 - "Rotar JWT Secrets"
 Cohesion: 0.17
@@ -3496,8 +3466,8 @@ Cohesion: 0.17
 Nodes (9): Assets no se actualizan, Cache no funciona, Configuración de CDN con CloudFlare, Monitoreo, Métricas en CloudFlare, Purge Cache, Referencias, Requisitos Previos (+1 more)
 
 ### Community 518 - "Guía Rápida: Iniciar ngrok Manualmente"
-Cohesion: 0.50
-Nodes (3): is_pattern_enabled(), Nombre de Objeto: pattern_config Fecha de Creación: 2026-04-25 Propietario: Cesa, Check if a pattern is enabled
+Cohesion: 0.29
+Nodes (3): flushMicrotasks(), { labService }, runHandler()
 
 ### Community 520 - "🧪 Testing"
 Cohesion: 0.17
@@ -3545,7 +3515,7 @@ Nodes (7): patch, Tests de manejo de errores y timeouts, Test de manejo de timeo
 
 ### Community 533 - "mlMonitoringDev.ts"
 Cohesion: 0.15
-Nodes (7): asyncio, Test follow-up plan in comprehensive analysis, Test symptom trends analysis with error, Test health risk assessment for high risk, Test health risk assessment with patient context, Test batch analysis with strategy preference, Test symptom trend analysis
+Nodes (7): asyncio, Test follow-up plan in comprehensive analysis, Test basic analysis using service manager, Test symptom trends analysis, Test symptom trends analysis with error, Test comprehensive symptom analysis with basic options, Test comprehensive analysis with recommendations
 
 ### Community 534 - "CreateUserRequestDto"
 Cohesion: 0.25
@@ -3669,7 +3639,7 @@ Nodes (9): main(), parse_args(), percentile(), Namespace, Nombre de Objeto: benc
 
 ### Community 570 - "TestMixedLanguageInputs"
 Cohesion: 0.33
-Nodes (8): find_dataset(), main(), Path, Nombre de Objeto: train_production_models Fecha de Creación: 2026-06-27 Propieta, Prueba rapida de carga y prediccion para verificar que los modelos funcionan., Corre un script de entrenamiento como subproceso., run_training(), validate_models()
+Nodes (4): Tests for RESPIRATORY_KNOWLEDGE_BASE, Test knowledge base structure, Test that expected diseases are in knowledge base, TestKnowledgeBase
 
 ### Community 571 - "TestDataValidation"
 Cohesion: 0.20
@@ -3683,17 +3653,13 @@ Nodes (6): Smoke Tests para ML Avanzado Tests rápidos para verificar que los se
 Cohesion: 0.20
 Nodes (6): Smoke tests para Reinforcement Learning, Test de configuración de agente RL, Test de entrenamiento de agente RL, Test de acción del agente RL, Test específico para optimizador de recordatorios, TestReinforcementLearningSmoke
 
-### Community 576 - "SymptomValueObject"
-Cohesion: 0.38
-Nodes (10): AI_SERVICE_CANDIDATES, applyMlMonitoringDev(), experimentsHandler(), fairnessHandler(), featuresHandler(), fetchFromAiService(), getMlExperimentModel(), isMongoConnected() (+2 more)
-
 ### Community 577 - "seed-chat-conversations.js"
-Cohesion: 0.12
-Nodes (14): ChatConversation, chatConversationSchema, messageSchema, mongoose, ChatConversationModel, DISEASES, DISTRICTS, generateChatConversations() (+6 more)
+Cohesion: 0.24
+Nodes (9): ChatConversationModel, DISEASES, DISTRICTS, generateChatConversations(), mongoose, randomDate(), seedChatConversations(), SYMPTOMS (+1 more)
 
 ### Community 579 - "exportService.test.ts"
 Cohesion: 0.02
-Nodes (117): getAdminDashboard, getDoctorDashboard, getPatientDashboard, getSystemHealth, createContent, deleteContent, getContentById, getPersonalizedContent (+109 more)
+Nodes (126): exportReport, generateReport, getAllReports, getLatestReport, getReportById, getReportsByType, getReportStats, getAdminDashboard (+118 more)
 
 ### Community 580 - "dependencies"
 Cohesion: 0.25
@@ -3724,8 +3690,8 @@ Cohesion: 0.20
 Nodes (10): Caso Específico: Vulnerabilidad de glob en Expo, Opción 1: Actualizar Dependencias Principales (Recomendado), Opción 2: Usar npm overrides (npm 8.3+), Opción 3: Usar resolutions (si usas yarn), Opción 4: Evaluar el Riesgo Real, Opción 5: Documentar y Monitorear, Opción 6: Usar npm-check-updates, Problema 7: Vulnerabilidades en Dependencias Transitivas (npm audit) (+2 more)
 
 ### Community 587 - "3.2. Análisis Detallado por Componente"
-Cohesion: 0.29
-Nodes (4): CATEGORIES, CATEGORY_LABELS, EducationalContentManagement(), EMPTY_FORM
+Cohesion: 0.33
+Nodes (5): bcrypt, demoUsers, mongoose, seedUsers(), UserSchema
 
 ### Community 588 - "Guía de GitOps con ArgoCD para RespiCare"
 Cohesion: 0.20
@@ -3756,8 +3722,8 @@ Cohesion: 0.20
 Nodes (10): Comandos Rápidos de Referencia, Contactos de Emergencia, Rollback, Rollback a Versión Específica, Rollback Automático, Rollback Manual, Rollback Rápido (Última Versión), 📘 Runbooks de Operaciones - RespiCare Tacna (+2 more)
 
 ### Community 595 - "📱 MOBILE_INTEGRATION_COMPLETE.md"
-Cohesion: 0.39
-Nodes (3): FhirResourceViewer(), FhirPage(), mockPatientBundle
+Cohesion: 0.21
+Nodes (5): AlertConsole(), FhirResourceViewer(), FhirPage(), mockPatientBundle, mockAlerts
 
 ### Community 596 - "INFORME FINAL DE PROYECTO"
 Cohesion: 0.20
@@ -3820,8 +3786,8 @@ Cohesion: 0.14
 Nodes (15): ConsentManagement(), EMPTY_FORM, getStatusClass(), getStatusLabel(), getTypeLabel(), STATUS_CLASS, STATUS_LABELS, TYPE_LABELS (+7 more)
 
 ### Community 613 - "PatientMonitoringPage.js"
-Cohesion: 0.29
-Nodes (4): fixture, Create performance metrics decorator, Create metrics decorator instance, Create business metrics decorator
+Cohesion: 0.33
+Nodes (5): baseListeners, loadApp(), LoadedApp, LoadOptions, PROCESS_EVENTS
 
 ### Community 614 - "securityUtils.test.js"
 Cohesion: 0.38
@@ -3838,10 +3804,6 @@ Nodes (9): asyncUtilTimeout, computedStyleSupportsPseudoElements, defaultHidden,
 ### Community 617 - "PerformanceLoggingDecorator"
 Cohesion: 0.22
 Nodes (5): PerformanceLoggingDecorator, Decorator for performance logging with detailed metrics, Apply performance logging decorator to function, Log performance metrics for synchronous function execution, Log performance metrics
-
-### Community 618 - "Fase 4: API Routes (Prioridad Crítica) - Semana 5"
-Cohesion: 0.33
-Nodes (5): asyncio, R3 — El system prompt siempre debe definir el rol de médico experto., El system prompt debe mencionar 'médico' o el dominio respiratorio., El system prompt de procesamiento de texto médico debe definir un especialista., TestSystemPromptRegression
 
 ### Community 619 - "test_automl_respiratory_risk.py"
 Cohesion: 0.20
@@ -3872,8 +3834,8 @@ Cohesion: 0.22
 Nodes (5): fixture, Create QLearningAgent instance, Sample patient profile, Create ReminderEnvironment instance, Create ReinforcementLearningAgent instance
 
 ### Community 627 - "rbacAudit.ts"
-Cohesion: 0.17
-Nodes (12): uuid, uuid, uuid, overrides, aws-sdk, body-parser, fast-uri, glob (+4 more)
+Cohesion: 0.12
+Nodes (17): uuid, uuid, glob, uuid, overrides, aws-sdk, body-parser, fast-uri (+9 more)
 
 ### Community 628 - "authRoutesDev.js"
 Cohesion: 0.22
@@ -3987,17 +3949,13 @@ Nodes (9): 1. Crear S3 Bucket para Assets, 2. Configurar Política de Bucket, 3.
 Cohesion: 0.22
 Nodes (9): 1. Usar React.memo para Componentes Pesados, 2. Evitar Re-renders Innecesarios, 3. Lazy Load de Componentes Grandes, 4. Optimizar Listas Grandes, 5. Cachear Resultados Costosos, 6. Debounce Eventos Frecuentes, 7. Optimizar Imágenes, 8. Limpiar Recursos (+1 more)
 
-### Community 656 - "ReferralService"
-Cohesion: 0.38
-Nodes (4): Any, Predict using ensemble of models                  Args:             symptoms: Li, Weighted voting ensemble, Average confidence ensemble
-
 ### Community 657 - "setup-android-sdk.js"
 Cohesion: 0.28
 Nodes (8): ANDROID_DIR, createLocalProperties(), findAndroidSDK(), fs, LOCAL_PROPERTIES, main(), os, path
 
 ### Community 658 - "✅ **Funcionalidades Implementadas:**"
-Cohesion: 0.29
-Nodes (7): 7.6. Evidencias de Corrección Detalladas, Evidencia 1: Corrección de Import Circular, Evidencia 2: Corrección de Vulnerabilidad de Seguridad, Evidencia 3: Corrección de Vulnerabilidad npm, Evidencia 4: Corrección de Línea Demasiado Larga, Evidencia 5: Corrección de Tipo 'any' en TypeScript, Evidencia 6: Corrección de Import No Utilizado
+Cohesion: 0.40
+Nodes (4): axios, jwt, mongoose, testDashboardPatient()
 
 ### Community 660 - "development"
 Cohesion: 0.22
@@ -4013,15 +3971,15 @@ Nodes (6): global, branches, functions, lines, statements, coverageThreshold
 
 ### Community 664 - "ExecutiveDashboard.js"
 Cohesion: 0.20
-Nodes (6): Test MedicalHistoryService implementation, Test comprehensive processing with all options enabled, Test care recommendations generation, Test error handling in comprehensive processing, Test processing with risk assessment, TestMedicalHistoryService
+Nodes (6): Test MedicalHistoryService implementation, Test care recommendations generation, Las condiciones crónicas mencionadas en entities deben quedar en risk_factors, Test comprehensive processing with basic options, Test medical summary generation, TestMedicalHistoryService
 
 ### Community 665 - "Plan de Mejora de Cobertura de Pruebas - AI Services"
-Cohesion: 0.50
-Nodes (4): ✅ Plan de Acción, Prioridad Alta 🔴, Prioridad Baja 🟢, Prioridad Media 🟡
+Cohesion: 0.40
+Nodes (5): **Fase 3: Machine Learning (Sprints 5-8)**, **Sprint 5: Dataset y Random Forest**, **Sprint 6: XGBoost Optimizado**, **Sprint 7: Integración Chatbot + ML**, **Sprint 8: Analytics Avanzados**
 
 ### Community 667 - "Roadmap Semanal"
-Cohesion: 0.06
-Nodes (35): deleteUserData(), exportUserData(), hasDoubleConfirmation(), InteractionSchema, MedicationSchema, PRESCRIPTION_STATUSES, PrescriptionDocument, PrescriptionModel (+27 more)
+Cohesion: 0.08
+Nodes (25): deleteUserData(), exportUserData(), hasDoubleConfirmation(), InteractionSchema, MedicationSchema, PRESCRIPTION_STATUSES, PrescriptionDocument, PrescriptionModel (+17 more)
 
 ### Community 668 - "🏥 Enfermedades Soportadas"
 Cohesion: 0.25
@@ -4044,8 +4002,8 @@ Cohesion: 0.32
 Nodes (7): create_advanced_features(), main(), ndarray, Nombre de Objeto: train_xgboost_simple Fecha de Creación: 2026-04-25 Propietario, Create advanced features from symptoms, Busca el dataset en rutas alternativas si el path no existe., _resolve_dataset()
 
 ### Community 673 - "evaluate_model_with_ensemble"
-Cohesion: 0.32
-Nodes (7): evaluate_model_with_ensemble(), generate_comparison_table(), main(), DataFrame, Nombre de Objeto: validate_models_comparison_v2 Fecha de Creación: 2026-04-25 Pr, Generate comparison table and markdown, Evaluate a single model using ensemble predictor
+Cohesion: 0.40
+Nodes (5): 🎯 Audiencia, 📖 Contenido, Documentación Adicional, 📚 Documentación de Mobile App, Documentación Principal
 
 ### Community 674 - "TestMainApp"
 Cohesion: 0.25
@@ -4064,20 +4022,16 @@ Cohesion: 0.25
 Nodes (6): candidateFields, collections, d, excludeFromMax, globalMax, now
 
 ### Community 679 - "appointmentsDev.ts"
-Cohesion: 0.29
-Nodes (4): fixture, Create mock service manager, Create symptom analysis service instance, Sample symptoms for testing
+Cohesion: 0.11
+Nodes (4): MedicalHistoryController, ApiResponse, ApiResponseBuilder, MedicalHistoryResponseDto
 
 ### Community 680 - "ConsentLog.ts"
-Cohesion: 0.25
-Nodes (3): ConsentLogDocument, ConsentLogModel, ConsentLogSchema
+Cohesion: 0.29
+Nodes (7): Fase 1: Fundamentos y Estructura, Fase 2: Funcionalidad Core, Fase 3: UX/UI, Fase 4: Integraciones, Fase 5: Calidad, Hitos, 🕸️ Roadmap Web - RespiCare Tacna
 
 ### Community 682 - "fhirRoutesDev.js"
-Cohesion: 0.32
-Nodes (6): express, formatHl7DateTime(), mapHl7ToFhirObservation(), parseHl7Message(), { parseStringPromise }, router
-
-### Community 683 - "symptomReportsRoutes.ts"
-Cohesion: 0.67
-Nodes (3): Fase 2: Dominios Core (Sprints 1-2), Sprint 1: Autenticación y Backend Básico, Sprint 2: Frontend y Dashboard
+Cohesion: 0.50
+Nodes (3): jwt, mongoose, testPatientLoginAndHistories()
 
 ### Community 684 - "AnalyticsService"
 Cohesion: 0.20
@@ -4188,8 +4142,8 @@ Cohesion: 0.25
 Nodes (8): **7.1 Sistema de Alertas y Notificaciones** ✅, **7.2 Sistema de Citas Médicas** ✅, **7.3 Sistema de Prescripciones** ✅, **7.4 Sistema de Reportes Médicos** ✅, **7.5 Pendientes - Funcionalidades Mobile** ✅, **7.6 Sistema de Referidos (Referrals)** ✅, **7.7 Sistema de Consentimientos Informados** ✅, **Fase 7: Funcionalidades Core** ✅ 100%
 
 ### Community 716 - "✅ Métricas de Éxito"
-Cohesion: 0.29
-Nodes (7): Accesibilidad, Checklist, Checklist, Herramientas, Implementación, Mobile, Web (WCAG 2.1 AA)
+Cohesion: 0.67
+Nodes (3): 🚀 Deployment, **Docker:**, **Variables de Producción:**
 
 ### Community 717 - "🌐 Roadmap Web (React) - RespiCare Tacna"
 Cohesion: 0.22
@@ -4244,16 +4198,16 @@ Cohesion: 0.25
 Nodes (8): 1. Crear CloudFront Distribution, 2. Configurar Behaviors, 3. Configurar SSL Certificate, 4. Configurar Custom Error Responses, Behavior 1: Assets Estáticos, Behavior 2: API, Behavior 3: Default, Opción 2: CloudFront con Origin (Load Balancer)
 
 ### Community 731 - "ConsentScreen.tsx"
-Cohesion: 0.22
-Nodes (8): mockAuthUser, mockDoctors, mockGet, mockInstance, mockPatients, mockPost, mockReferrals, mockStats
+Cohesion: 0.67
+Nodes (3): Entregables, Fase 10: Seguridad Avanzada (Sprint 13), Story Points
 
 ### Community 732 - "empty.tsx"
 Cohesion: 0.29
 Nodes (7): Empty(), EmptyContent(), EmptyDescription(), EmptyHeader(), EmptyMedia(), emptyMediaVariants, EmptyTitle()
 
-### Community 734 - "✅ **Funcionalidades Principales (Completas)**"
-Cohesion: 0.33
-Nodes (6): 1.1. Título del evento práctico, 1.2. Objetivos, 1.3. Tiempo de duración, 1.4. Resultados de Aprendizaje (RA), 1.5. Recursos Utilizados, 1. Información sobre el evento práctico
+### Community 733 - "☁️ Opción 2: Cloudflare Tunnel (Recomendado)"
+Cohesion: 0.40
+Nodes (5): 1. Desarrollo (Development), 2. Integración Continua (CI/CD), 3. Pre-deployment, 4. Post-deployment, 🔄 Proceso de Testing
 
 ### Community 735 - "manifest.json"
 Cohesion: 0.25
@@ -4276,12 +4230,8 @@ Cohesion: 0.29
 Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 Defer Non-Critical Third-Party Libraries, 2.4 Dynamic Imports for Heavy Components, 2.5 Prefer Statically Analyzable Paths, 2.6 Preload Based on User Intent, 2. Bundle Size Optimization
 
 ### Community 740 - "clear_cache_pattern"
-Cohesion: 0.40
-Nodes (5): 1. Desarrollo (Development), 2. Integración Continua (CI/CD), 3. Pre-deployment, 4. Post-deployment, 🔄 Proceso de Testing
-
-### Community 741 - "delete_cache"
-Cohesion: 0.33
-Nodes (6): 7.2.1. Reporte de ESLint - Backend, 7.2.2. Reporte de Pylint - AI Services, 7.2.3. Reporte de Bandit - AI Services, 7.2.4. Reporte de npm audit - Mobile (Antes de Corrección), 7.2.5. Reporte de npm audit - Mobile (Después de Corrección), 7.2. Reportes de Salida de Herramientas
+Cohesion: 0.07
+Nodes (29): _allow_request(), analyze_query(), body_size_limit_middleware(), generate_response(), get_diseases(), get_symptom_categories(), health_check(), performance_logging_middleware() (+21 more)
 
 ### Community 742 - "set_cache"
 Cohesion: 0.36
@@ -4290,6 +4240,10 @@ Nodes (6): envSchema, isPlaceholder(), PLACEHOLDER_PATTERNS, secretSchema(), val
 ### Community 743 - "get_dataset_paths"
 Cohesion: 0.33
 Nodes (6): get_dataset_paths(), print_registry_summary(), Path, Nombre de Objeto: dataset_registry Fecha de Creación: 2026-06-27 Propietario: Ce, Devuelve lista de Path de archivos existentes para el modelo dado.      Args:, Imprime un resumen del estado del registro.
+
+### Community 744 - "Fase 2: Services (Prioridad Crítica) - Semana 2-3"
+Cohesion: 0.50
+Nodes (4): 🔍 Análisis de Código, Análisis Estático, 🎯 Audiencia, 📚 Contenido
 
 ### Community 746 - "📚 Uso de la API"
 Cohesion: 0.29
@@ -4308,24 +4262,16 @@ Cohesion: 0.29
 Nodes (6): Archivos Corregidos:, Cambio Aplicado:, ✅ Correcciones Aplicadas, 🚀 Ejecutar Tests, Fix Aplicado: Tests de API y Error de Torch, 📝 Nota
 
 ### Community 750 - "TestMlAnalyzeEndpoint"
-Cohesion: 0.22
-Nodes (3): Regresión: cuando ambos modelos ML fallan al cargar, el endpoint         recurre, Uses the global shap_explainer mock registered in tests/conftest.py     (disease, TestMlAnalyzeEndpoint
+Cohesion: 0.67
+Nodes (3): Entregables, Fase 12: DevOps & Deployment (Sprint 15), Story Points
 
 ### Community 751 - ".chatbot_service"
-Cohesion: 0.29
-Nodes (4): fixture, Create enhanced chatbot service instance, Sample user message with symptoms, Sample greeting message
-
-### Community 752 - ".rule_based_strategy"
-Cohesion: 0.29
-Nodes (7): Fase 1: Infra y Bases, Fase 2: Analítica y Modelos Clásicos, Fase 3: Avances ML/NLP, Fase 4: Calidad y Rendimiento, Hitos, 🤖 Roadmap AI Services - RespiCare Tacna, Sprint 13: Validación clínica con vitales de wearables
+Cohesion: 0.67
+Nodes (3): Fase 2: Dominios Core (Sprints 1-2), Sprint 1: Autenticación y Backend Básico, Sprint 2: Frontend y Dashboard
 
 ### Community 754 - "📊 Modelos de Datos"
 Cohesion: 0.29
 Nodes (7): **AIAnalysis** (Nuevo), **AutomaticReport** (Nuevo), **ChatConversation** (Nuevo), **MedicalHistory**, 📊 Modelos de Datos, **SymptomReport** (Nuevo), **User**
-
-### Community 756 - "MLExperimentModel"
-Cohesion: 0.29
-Nodes (7): Fase 1: Fundamentos y Estructura, Fase 2: Funcionalidad Core, Fase 3: UX/UI, Fase 4: Integraciones, Fase 5: Calidad, Hitos, 🕸️ Roadmap Web - RespiCare Tacna
 
 ### Community 757 - "localizedErrors.ts"
 Cohesion: 0.52
@@ -4370,10 +4316,6 @@ Nodes (7): 📦 Instalación, Paso 1: Navegar a la Carpeta de AI Services, Paso 
 ### Community 767 - "Roadmap de Implementación"
 Cohesion: 0.29
 Nodes (7): Fase 1: Base (Semana 1-2), Fase 2: API Gateway (Semana 2-3), Fase 3: Message Queue (Semana 3-4), Fase 4: Service Mesh (Semana 4-5), Fase 5: Microservicios (Semana 5-8), Fase 6: Base de Datos (Semana 8-9), Roadmap de Implementación
-
-### Community 769 - "🚀 Propuestas de Mejora para App y Web"
-Cohesion: 0.33
-Nodes (6): Calidad, Fase B1: Integraciones Externas (3-4 semanas), Fase B2: Seguridad Avanzada (2-3 semanas), Fase B3: DevOps y Escalabilidad (3-4 semanas), Fase B4: ML Avanzado (4-6 semanas), 🧰 Roadmap Backend (Node.js/TypeScript) - RespiCare Tacna
 
 ### Community 772 - "AI Services (Python)"
 Cohesion: 0.29
@@ -4506,10 +4448,6 @@ Nodes (7): 1. Arithmetic Operator Replacement (AOR), 2. Relational Operator Repl
 ### Community 810 - "Tipos de Mutaciones"
 Cohesion: 0.29
 Nodes (7): 1. Arithmetic Operators (AOR), 2. Relational Operators (ROR), 3. Logical Operators (LOR), 4. Conditional Operators (COR), 5. Statement Deletion (SDL), 6. Block Statement (BLS), Tipos de Mutaciones
-
-### Community 811 - "📚 Contenido"
-Cohesion: 0.40
-Nodes (5): 1. ResNet50 (Por Defecto), 2. EfficientNet-B0, 3. EfficientNet-B4, 4. Vision Transformer (ViT), Modelos de Computer Vision
 
 ### Community 812 - "CI/CD Integration"
 Cohesion: 0.29
@@ -4647,13 +4585,9 @@ Nodes (6): AI Services - Flake8, AI Services - Pylint, Backend - ESLint, Backend
 Cohesion: 0.33
 Nodes (6): Ejemplo de Workflow para Análisis Estático, GitHub Actions, Instalación de Husky (Backend), 🔄 Integración con CI/CD, Pre-commit Hook Manual, Pre-commit Hooks
 
-### Community 852 - "1. Información sobre el evento práctico"
-Cohesion: 0.25
-Nodes (8): **Compliance y Regulatorio**, **Engagement (Nuevas)**, **Funcionales**, **Interoperabilidad**, ✅ Métricas de Éxito, **Operacionales**, **Seguridad**, **Técnicas (actualizadas)**
-
 ### Community 853 - "7.2. Reportes de Salida de Herramientas"
-Cohesion: 0.25
-Nodes (8): 1. **Conexión al Backend** 🔗, 2. **Servicios de IA** 🤖, 3. **Chatbot Médico** 💬, 4. **Funcionalidades de Base de Datos** 💾, 5. **Captura de Datos** 📝, 6. **Notificaciones** 🔔, 7. **Funcionalidad Offline** 📱, ✅ **Funcionalidades Principales (Completas)**
+Cohesion: 0.22
+Nodes (9): 1. **Conexión al Backend** 🔗, 2. **Servicios de IA** 🤖, 3. **Chatbot Médico** 💬, 4. **Funcionalidades de Base de Datos** 💾, 5. **Captura de Datos** 📝, 6. **Notificaciones** 🔔, 7. **Funcionalidad Offline** 📱, 🎯 Funcionalidades Implementadas (+1 more)
 
 ### Community 854 - "Uso en el Código"
 Cohesion: 0.33
@@ -4791,18 +4725,6 @@ Nodes (6): 2.1 De la Teoría al Diseño: El Modelo SSDF como Articulador, 2.2 El
 Cohesion: 0.60
 Nodes (5): error(), info(), validate-infra.sh script, success(), warning()
 
-### Community 890 - ".test_considers_elderly_age_as_risk"
-Cohesion: 0.33
-Nodes (6): Fase 1: CI Básico, Fase 2: Artefactos y Releases, Fase 3: CD/Staging, Fase 4: Producción, Integraciones, 🛠️ Roadmap Workflows (CI/CD) - RespiCare Tacna
-
-### Community 891 - "aws-sdk"
-Cohesion: 0.40
-Nodes (5): 5.1. Primera Conclusión, 5.2. Segunda Conclusión, 5.3. Tercera Conclusión, 5.4. Conclusión Adicional, 5. Conclusiones
-
-### Community 892 - ".test_generate_preparation_tips_no_context"
-Cohesion: 0.40
-Nodes (5): 7.5.1. Backend - Configuración ESLint Completa, 7.5.2. AI Services - Configuración Pylint Completa, 7.5.3. AI Services - Configuración Flake8 Completa, 7.5.4. Mobile - Configuración ESLint Completa, 7.5. Configuraciones Utilizadas
-
 ### Community 893 - "darkTheme.ts"
 Cohesion: 0.60
 Nodes (3): darkTheme, Theme, ThemeColors
@@ -4819,10 +4741,6 @@ Nodes (5): bootstrap-sha, include-v-in-tag, packages, pull-request-title-pattern
 Cohesion: 0.80
 Nodes (5): err(), ok(), deploy-vm.sh script, wait_healthy(), warn()
 
-### Community 898 - "FairnessVisualization.js"
-Cohesion: 0.40
-Nodes (5): 🟡 **Corto Plazo (Q2 2025)**, 🔴 **Inmediato (Q1 2025)**, 🔵 **Largo Plazo (2026+)**, 🟢 **Mediano Plazo (Q3-Q4 2025)**, 🎯 Priorización Recomendada
-
 ### Community 900 - "Common Patterns"
 Cohesion: 0.40
 Nodes (5): Common Patterns, Custom Render with Providers, Query Within Container, Rerender with New Props, Testing Hooks
@@ -4830,14 +4748,6 @@ Nodes (5): Common Patterns, Custom Render with Providers, Query Within Container
 ### Community 901 - "8. Advanced Patterns"
 Cohesion: 0.40
 Nodes (5): 8.1 Do Not Put Effect Events in Dependency Arrays, 8.2 Initialize App Once, Not Per Mount, 8.3 Store Event Handlers in Refs, 8.4 useEffectEvent for Stable Callback Refs, 8. Advanced Patterns
-
-### Community 903 - ".test_assess_severity_many_symptoms"
-Cohesion: 0.50
-Nodes (4): 7.1.1. Tabla Resumen de Hallazgos por Componente, 7.1.2. Tabla Detallada de Problemas por Categoría, 7.1.3. Tabla de Herramientas Utilizadas y Resultados, 7.1. Tabla Completa de Hallazgos y Resultados Encontrados
-
-### Community 904 - ".test_generate_recommendations_no_symptoms"
-Cohesion: 0.50
-Nodes (4): 7.4.1. Distribución de Problemas por Severidad, 7.4.2. Problemas por Tipo de Herramienta, 7.4.3. Tiempo de Corrección por Categoría, 7.4. Estadísticas Detalladas de Análisis
 
 ### Community 905 - "✨ Características Inteligentes"
 Cohesion: 0.40
@@ -4867,10 +4777,6 @@ Nodes (3): fixture, Create NLP processor instance, Sample medical text for testi
 Cohesion: 0.70
 Nodes (4): print_header(), print_success(), print_warning(), generate-code.sh script
 
-### Community 912 - "CreateMedicalHistoryUseCase"
-Cohesion: 0.50
-Nodes (4): 🔍 Análisis de Código, Análisis Estático, 🎯 Audiencia, 📚 Contenido
-
 ### Community 915 - "8. Advanced Patterns"
 Cohesion: 0.40
 Nodes (5): 8.1 Do Not Put Effect Events in Dependency Arrays, 8.2 Initialize App Once, Not Per Mount, 8.3 Store Event Handlers in Refs, 8.4 useEffectEvent for Stable Callback Refs, 8. Advanced Patterns
@@ -4882,10 +4788,6 @@ Nodes (5): Ejemplo 1: Consulta sobre Asma, Ejemplo 2: Síntomas de Neumonía, Ej
 ### Community 917 - "📖 Contenido"
 Cohesion: 0.40
 Nodes (5): 🎯 Audiencia, 📖 Contenido, 📚 Documentación de AI Services, Documentación Específica, Documentación Principal
-
-### Community 918 - "Modelos de Computer Vision"
-Cohesion: 0.09
-Nodes (20): EMERGENCY_TYPES, EmergencyView(), EmergencyViewProps, HEALTH_CENTER_TYPE_LABELS, HealthCenterMap, STATUS_CONFIG, centerIcon, HEALTH_CENTER_TYPE_LABELS (+12 more)
 
 ### Community 919 - "Optimización de Rendimiento"
 Cohesion: 0.40
@@ -4904,8 +4806,8 @@ Cohesion: 0.40
 Nodes (5): 🏗️ Arquitectura, Arquitectura del Sistema, 🎯 Audiencia, 📚 Contenido, 🔗 Documentación Relacionada
 
 ### Community 925 - "5. Conclusiones"
-Cohesion: 0.50
-Nodes (4): 🔴 Prioridad ALTA (Crítico), 🟢 Prioridad BAJA (Mejoras), 🟡 Prioridad MEDIA (Importante), 📋 Resumen de Tareas Pendientes
+Cohesion: 0.67
+Nodes (3): 🚀 Automatización de Testing, Continuous Testing, Test Automation Pipeline
 
 ### Community 927 - "🐛 Issues Críticos Encontrados"
 Cohesion: 0.40
@@ -4959,6 +4861,10 @@ Nodes (5): Backend, Checklist de Performance, Mobile, MongoDB, Web
 Cohesion: 0.40
 Nodes (5): Causas Comunes, Diagnóstico, Latencia Alta, Soluciones, Síntomas
 
+### Community 941 - ".test_generate_detailed_recommendations_low"
+Cohesion: 0.60
+Nodes (5): checkValidServiceWorker(), isLocalhost, register(), registerValidSW(), unregister()
+
 ### Community 942 - "7.3 Metodología de Implementación"
 Cohesion: 0.40
 Nodes (5): 7.3.1 Fases y Sprints, 7.3.2 Épicas del Sistema (Backlog de Alto Nivel), 7.3.3 Artefactos de Metodología de Implementación, 7.3 Metodología de Implementación, 7. DESARROLLO DE LA PROPUESTA
@@ -4986,6 +4892,10 @@ Nodes (5): Crear Nueva Cita, Gestionar Citas, Recordatorios, Sistema de Citas, V
 ### Community 948 - "Solución de Problemas"
 Cohesion: 0.40
 Nodes (5): El Chatbot no Responde, El Dashboard no Carga, Los Reportes no se Generan, No Puedo Iniciar Sesión, Solución de Problemas
+
+### Community 949 - "📖 Contenido"
+Cohesion: 0.67
+Nodes (3): Crear archivo .env para testing, Ejecutar con archivo de entorno específico, 📝 Variables de Entorno
 
 ### Community 950 - "Troubleshooting"
 Cohesion: 0.40
@@ -5111,10 +5021,6 @@ Nodes (5): **Calidad**, 🚀 Definition of Done (DoD), **Deployment**, **Desarro
 Cohesion: 0.40
 Nodes (5): **CI/CD**, **Comunicación**, **Gestión de Proyectos**, 🛠️ Herramientas Ágiles Utilizadas, **Tracking**
 
-### Community 982 - ".test_create_follow_up_plan"
-Cohesion: 0.67
-Nodes (3): 🤝 Contribución, **Convenciones:**, **Guías de Desarrollo:**
-
 ### Community 983 - "I. INTRODUCCIÓN"
 Cohesion: 0.40
 Nodes (5): 1.1 Continuidad respecto a la Unidad I, 1.2 Problema Específico de esta Unidad, 1.3 Justificación, 1.4 Alcance y Limitaciones, I. INTRODUCCIÓN
@@ -5139,6 +5045,14 @@ Nodes (4): Alert(), AlertDescription(), AlertTitle(), alertVariants
 Cohesion: 0.67
 Nodes (3): Fase 7: Funcionalidades Core (Sprints 9-10), Sprint 10: Prescripciones y Reportes, Sprint 9: Alertas y Citas
 
+### Community 990 - "Estrategias de Caching"
+Cohesion: 0.67
+Nodes (3): 🔧 Requisitos Previos, Software Requerido, Verificar Instalación
+
+### Community 991 - "🚀 Automatización de Testing"
+Cohesion: 0.67
+Nodes (3): 8.1 Resumen General, 8.2 Patrones Cubiertos, 8. Pruebas de Patrones de Diseño
+
 ### Community 992 - "start-mobile-pwa.sh script"
 Cohesion: 0.70
 Nodes (4): err(), ok(), start-mobile-pwa.sh script, step()
@@ -5152,8 +5066,12 @@ Cohesion: 0.50
 Nodes (3): File-System Paths, Import Paths, Prefer Statically Analyzable Paths
 
 ### Community 998 - "12. Próximos Pasos"
+Cohesion: 0.40
+Nodes (5): 1. ResNet50 (Por Defecto), 2. EfficientNet-B0, 3. EfficientNet-B4, 4. Vision Transformer (ViT), Modelos de Computer Vision
+
+### Community 999 - ".test_clear_models"
 Cohesion: 0.67
-Nodes (3): Crear archivo .env para testing, Ejecutar con archivo de entorno específico, 📝 Variables de Entorno
+Nodes (3): Entregables, Fase 9: Analytics & BI (Sprint 12), Story Points
 
 ### Community 1004 - "🎯 Ejemplos Prácticos"
 Cohesion: 0.50
@@ -5192,8 +5110,8 @@ Cohesion: 0.50
 Nodes (4): 📖 Documentación Adicional, Documentación Específica (docs/), Documentación Principal (Raíz), Enlaces Externos
 
 ### Community 1014 - "SHAPDiseaseExplainerMock"
-Cohesion: 0.10
-Nodes (26): client(), event_loop(), mock_cache(), mock_database(), mock_model_manager(), mock_openai_response(), fixture, pytest_configure() (+18 more)
+Cohesion: 0.09
+Nodes (27): client(), event_loop(), mock_cache(), mock_database(), mock_model_manager(), mock_openai_response(), fixture, pytest_configure() (+19 more)
 
 ### Community 1015 - "📚 Documentación"
 Cohesion: 0.50
@@ -5202,10 +5120,6 @@ Nodes (4): 📚 Documentación, **Documentación Técnica:**, **Postman Collecti
 ### Community 1016 - "🤖 Integración con IA"
 Cohesion: 0.50
 Nodes (4): **Endpoints de IA:**, **Flujo de Integración:**, 🤖 Integración con IA, **Servicios AI Disponibles:**
-
-### Community 1017 - ".test_process_medical_text_success"
-Cohesion: 0.67
-Nodes (3): 8.1 Resumen General, 8.2 Patrones Cubiertos, 8. Pruebas de Patrones de Diseño
 
 ### Community 1019 - ".test_fallback_medical_text_processing"
 Cohesion: 0.67
@@ -5250,10 +5164,6 @@ Nodes (4): Configuración Istio, Istio, Service Mesh, Virtual Services
 ### Community 1032 - "Kubernetes y Orquestación"
 Cohesion: 0.50
 Nodes (4): Kubernetes y Orquestación, Namespaces por Entorno, Pod Disruption Budgets, Resource Quotas
-
-### Community 1036 - "7.4. Estadísticas Detalladas de Análisis"
-Cohesion: 0.40
-Nodes (5): **Fase 3: Machine Learning (Sprints 5-8)**, **Sprint 5: Dataset y Random Forest**, **Sprint 6: XGBoost Optimizado**, **Sprint 7: Integración Chatbot + ML**, **Sprint 8: Analytics Avanzados**
 
 ### Community 1037 - "Backend (Node.js/TypeScript)"
 Cohesion: 0.50
@@ -5527,6 +5437,10 @@ Nodes (8): name, overrides, glob, minimatch, qs, systeminformation, private, ver
 Cohesion: 0.50
 Nodes (3): envPath, fs, path
 
+### Community 1115 - "🏗️ Arquitectura Técnica"
+Cohesion: 0.50
+Nodes (3): is_pattern_enabled(), Nombre de Objeto: pattern_config Fecha de Creación: 2026-04-25 Propietario: Cesa, Check if a pattern is enabled
+
 ### Community 1116 - "📱 Características Móviles"
 Cohesion: 0.50
 Nodes (4): **Arquitectura de Servicios:**, 🏗️ Arquitectura Técnica, **Servicios Base (actualizado)**, **Stack Tecnológico:**
@@ -5663,17 +5577,9 @@ Nodes (3): 9.1 Cumplimiento de Fechas, 9.2 Velocidad y Productividad, 9. Métric
 Cohesion: 0.67
 Nodes (3): Entregables, Fase 6: Optimización & Performance (Sprint 8), Story Points
 
-### Community 1173 - "Fase 9: Analytics & BI (Sprint 12)"
-Cohesion: 0.67
-Nodes (3): Entregables, Fase 9: Analytics & BI (Sprint 12), Story Points
-
 ### Community 1175 - "Fase 12: DevOps & Deployment (Sprint 15)"
 Cohesion: 0.70
 Nodes (4): err(), ok(), backup-vm.sh script, warn()
-
-### Community 1176 - "Fase 13: Escalabilidad & Arquitectura"
-Cohesion: 0.67
-Nodes (3): Entregables, Fase 13: Escalabilidad & Arquitectura, Story Points
 
 ### Community 1177 - "Fase 14: Documentación & Capacitación"
 Cohesion: 0.67
@@ -5711,43 +5617,39 @@ Nodes (3): Análisis de Dependencias, Identificar Dependencias Pesadas, Recomend
 Cohesion: 0.67
 Nodes (3): Battery Monitor, Integración con BatteryOptimizationService, Optimización Avanzada de Batería
 
-### Community 1260 - ".update_config"
+### Community 1270 - "Outputs"
 Cohesion: 0.67
-Nodes (3): Entregables, Fase 12: DevOps & Deployment (Sprint 15), Story Points
+Nodes (3): Ejemplo de respuesta:, Outputs, `ResourceForecast`
 
 ### Community 1286 - ".test_analyze_medical_history_for_insights_error_handling"
 Cohesion: 0.50
 Nodes (4): 2. Pruebas de Componente (Component Tests), Backend API — Node.js/TypeScript, Mobile App — React (Next.js + Capacitor), Web Frontend — React
-
-### Community 1391 - "🔧 Requisitos Previos"
-Cohesion: 0.67
-Nodes (3): 🔧 Requisitos Previos, Software Requerido, Verificar Instalación
 
 ### Community 1498 - "Pruebas de Seguridad"
 Cohesion: 0.50
 Nodes (4): OWASP ZAP, Pruebas de Carga (DDoS Simulation), Pruebas de Penetración, Pruebas de Seguridad
 
 ## Knowledge Gaps
-- **7076 isolated node(s):** `fs`, `path`, `{
+- **7089 isolated node(s):** `fs`, `path`, `{
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   ImageRun, HeadingLevel, AlignmentType, BorderStyle, WidthType,
   ShadingType, PageOrientation, PageBreak, PageNumber, Header, Footer,
   LevelFormat, TabStopType, TabStopPosition,
-}`, `border`, `borders` (+7071 more)
+}`, `border`, `borders` (+7084 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **377 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **364 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `OpenAIStrategy` connect `TestOpenAIStrategy` to `emergency-view.tsx`, `authController.ts`, `✅ Integración de Red Neuronal y Ensemble - COMPLETADA`, `Navbar.js`, `TestPatientFriendlyExplainerQuality`, `Fase 4: API Routes (Prioridad Crítica) - Semana 5`, `TestOpenAIStrategyResponseParsing`, `TestHealthEndpoint`, `.create_strategy`, `aiAnalysisReviewService.ts`, `TestSymptomFormattingRegression`, `institutionalAuth.ts`, `asyncio`, `asyncio`, `asyncio`, `Resultados de la Prueba`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `dependencies` to `📊 Resumen del Proyecto RespiCare Tacna y Propuestas de Mejora`, `@opentelemetry/api`, `✅ Implementación Completa: AI Services con Chatbot Médico`, `backend/package.json`, `Fase 2: Services (Prioridad Crítica) - Semana 2-3`, `compression`, `📋 Plan de Implementación por Fases`, `StressTester`, `rateLimiter.test.ts`, `☁️ Opción 2: Cloudflare Tunnel (Recomendado)`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Why does `redis` connect `dependencies` to `SHAPDiseaseExplainerMock`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Are the 86 inferred relationships involving `Exception` (e.g. with `.call()` and `._retry_with_exponential_backoff()`) actually correct?**
-  _`Exception` has 86 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `OpenAIStrategy` connect `📊 Implementación de Gráficos Adicionales - COMPLETADA` to `authController.ts`, `✅ Integración de Red Neuronal y Ensemble - COMPLETADA`, `Navbar.js`, `TestPatientFriendlyExplainerQuality`, `TestSymptomFormattingRegression`, `asyncio`, `TestEdgeCases`, `asyncio`, `AuthController.ts`, `asyncio`, `Estado de Cobertura y Tests - AI Services`, `TestOpenAIStrategyResponseParsing`, `TestCacheExtended`, `medicalHistoryController.ts`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `SHAPDiseaseExplainer` connect `SHAPDiseaseExplainer` to `symptom_ml_analyzer.py`, `close_cache`, `MedicalBERTModel`, `test_shap_explainer.py`, `MedicalHistoryModel`, `validate_models_comparison.py`, `ModelValidator`, `test_additional_coverage.py`, `services/index.ts`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `dependencies` to `@opentelemetry/api`, `✅ Implementación Completa: AI Services con Chatbot Médico`, `backend/package.json`, `7.4. Estadísticas Detalladas de Análisis`, `twilio`, `✅ Plan de Acción`, `swagger-jsdoc`, `swagger-ui-express`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Are the 92 inferred relationships involving `Exception` (e.g. with `.call()` and `._retry_with_exponential_backoff()`) actually correct?**
+  _`Exception` has 92 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 42 inferred relationships involving `OpenAIStrategy` (e.g. with `StrategyFactory` and `StrategyType`) actually correct?**
   _`OpenAIStrategy` has 42 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `fs`, `path`, `{
@@ -5756,6 +5658,6 @@ _Questions this graph is uniquely positioned to answer:_
   ShadingType, PageOrientation, PageBreak, PageNumber, Header, Footer,
   LevelFormat, TabStopType, TabStopPosition,
 }` to the rest of the system?**
-  _7076 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _7089 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AIServiceManager` be split into smaller, more focused modules?**
   _Cohesion score 0.0663265306122449 - nodes in this community are weakly interconnected._
