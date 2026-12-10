@@ -159,11 +159,11 @@ function registerUser() {
   const registerUrl = `${BASE_URL}${API_VERSION}/auth/register`;
   const timestamp = Date.now();
   const userData = {
+    name: 'Load Test',
     email: `loadtest_${timestamp}@example.com`,
     password: 'Test123456!',
-    firstName: 'Load',
-    lastName: 'Test',
     role: 'patient',
+    dataConsentAccepted: true,
   };
 
   const registerParams = {
@@ -195,15 +195,14 @@ function registerUser() {
 function createMedicalHistory(token) {
   const medicalHistoryUrl = `${BASE_URL}${API_VERSION}/medical-histories`;
   const medicalHistoryData = {
+    patientId: 'test-patient-id',
     patientName: 'Test Patient',
     age: 30,
-    gender: 'M',
     diagnosis: 'Bronquitis',
     symptoms: [
-      { name: 'Tos', severity: 'moderate', duration: 3 },
-      { name: 'Fiebre', severity: 'mild', duration: 1 },
+      { name: 'Tos', severity: 'moderate', duration: '3 días' },
+      { name: 'Fiebre', severity: 'mild', duration: '1 día' },
     ],
-    treatment: 'Reposo y medicación',
     date: new Date().toISOString(),
   };
 
@@ -265,11 +264,10 @@ function analyzeSymptoms(token) {
   const analyzeUrl = `${BASE_URL}${API_VERSION}/symptom-analyzer/analyze`;
   const symptomsData = {
     symptoms: [
-      { name: 'Tos seca', severity: 'moderate', duration: 3 },
-      { name: 'Fiebre', severity: 'mild', duration: 1 },
-      { name: 'Dificultad para respirar', severity: 'mild', duration: 2 },
+      { symptom: 'Tos seca', severity: 'moderate', duration: '3 días' },
+      { symptom: 'Fiebre', severity: 'mild', duration: '1 día' },
+      { symptom: 'Dificultad para respirar', severity: 'mild', duration: '2 días' },
     ],
-    patientId: 'test-patient-id',
   };
 
   const params = {

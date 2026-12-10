@@ -116,6 +116,9 @@ class TestReminderEnvironment:
     
     def test_step_delay_reminder(self, env):
         """Test step with delay_reminder action"""
+        # Fijar la hora lejos de cualquier dosis programada (08:00/14:00/20:00)
+        # para que el test sea determinista y no dependa de la hora real de ejecución
+        env.current_time = env.current_time.replace(hour=10, minute=0, second=0, microsecond=0)
         state, reward, done = env.step('delay_reminder')
         
         assert isinstance(state, dict)
