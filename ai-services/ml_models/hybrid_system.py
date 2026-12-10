@@ -185,7 +185,9 @@ class HybridRuleMLSystem:
         total_confidence = {}
         
         for model_name, pred in predictions.items():
-            disease = pred.get('disease', pred.get('disease', {}).get('name', ''))
+            disease = pred.get('disease', '')
+            if isinstance(disease, dict):
+                disease = disease.get('name', '')
             confidence = pred.get('confidence', 0.5)
             
             if disease not in disease_counts:
@@ -208,7 +210,7 @@ class HybridRuleMLSystem:
     
     def _pattern_match(self, symptoms: List[str]) -> Dict[str, Any]:
         """Fallback pattern matching"""
-        from .enhanced_chatbot_service import EnhancedChatbotService
+        from services.enhanced_chatbot_service import EnhancedChatbotService
         
         service = EnhancedChatbotService()
         result = service._classify_by_patterns(' '.join(symptoms), [], symptoms)
