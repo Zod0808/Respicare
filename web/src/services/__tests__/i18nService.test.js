@@ -116,6 +116,10 @@ describe('i18nService', () => {
     it('should return key for invalid nested path', () => {
       expect(t('common.invalid.nested.key')).toBe('common.invalid.nested.key');
     });
+
+    it('should accept params even when the translation has no placeholders', () => {
+      expect(t('common.save', { unused: 'x' })).toBe('Guardar');
+    });
   });
 
   describe('Language persistence', () => {

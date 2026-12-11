@@ -3,7 +3,7 @@
  */
 
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { ThemeProvider, useThemeContext } from '../ThemeProvider';
 import { getTheme } from '../../theme/theme';
 
@@ -163,12 +163,52 @@ describe('ThemeProvider', () => {
         <TestComponent />
       </ThemeProvider>
     );
-    
+
     const setDarkButton = screen.getByTestId('set-dark');
     fireEvent.click(setDarkButton);
-    
+
     expect(getTheme).toHaveBeenCalledWith('dark');
     expect(screen.getByTestId('primary-color')).toHaveTextContent('#90caf9');
+  });
+
+  it('should toggle back to light on a second toggle', () => {
+    render(
+      <ThemeProvider>
+        <TestComponent />
+      </ThemeProvider>
+    );
+
+    const toggleButton = screen.getByTestId('toggle');
+    fireEvent.click(toggleButton);
+    expect(screen.getByTestId('mode')).toHaveTextContent('dark');
+
+    fireEvent.click(toggleButton);
+    expect(screen.getByTestId('mode')).toHaveTextContent('light');
+  });
+
+  it('should listen for system color-scheme changes when mode is auto', () => {
+    localStorageMock.getItem.mockReturnValue('auto');
+    const addEventListener = jest.fn();
+    const removeEventListener = jest.fn();
+    window.matchMedia = jest.fn(() => ({ addEventListener, removeEventListener }));
+
+    const { unmount } = render(
+      <ThemeProvider>
+        <TestComponent />
+      </ThemeProvider>
+    );
+
+    expect(window.matchMedia).toHaveBeenCalledWith('(prefers-color-scheme: dark)');
+    const handleChange = addEventListener.mock.calls[0][1];
+
+    act(() => handleChange({ matches: true }));
+    expect(getTheme).toHaveBeenCalledWith('dark');
+
+    act(() => handleChange({ matches: false }));
+    expect(getTheme).toHaveBeenCalledWith('light');
+
+    unmount();
+    expect(removeEventListener).toHaveBeenCalled();
   });
 });
 

@@ -106,6 +106,13 @@ describe('API Base Utilities', () => {
       const { AI_BASE_URL } = require('../apiBase');
       expect(AI_BASE_URL).toBe('http://ai.example.com/api/v1');
     });
+
+    it('should append /v1 if AI URL ends with /api', () => {
+      process.env.REACT_APP_AI_URL = 'http://ai.example.com/api';
+      jest.resetModules();
+      const { AI_BASE_URL } = require('../apiBase');
+      expect(AI_BASE_URL).toBe('http://ai.example.com/api/v1');
+    });
   });
 
   describe('LEGACY_API_BASE', () => {
@@ -139,6 +146,14 @@ describe('API Base Utilities', () => {
       jest.resetModules();
       const { BACKEND_BASE_URL } = require('../apiBase');
       expect(BACKEND_BASE_URL).toBe('http://example.com:3001');
+    });
+
+    it('should fall back to the configured port and localhost hostname when missing', () => {
+      window.location.hostname = '';
+      process.env.REACT_APP_BACKEND_URL = 'http://backend';
+      jest.resetModules();
+      const { BACKEND_BASE_URL } = require('../apiBase');
+      expect(BACKEND_BASE_URL).toBe('http://localhost:3001');
     });
   });
 });
