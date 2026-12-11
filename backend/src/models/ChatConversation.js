@@ -163,7 +163,7 @@ chatConversationSchema.virtual('duration').get(function() {
 
 // Virtual for message count
 chatConversationSchema.virtual('messageCount').get(function() {
-  return this.messages.length;
+  return this.messages ? this.messages.length : 0;
 });
 
 // Method to add a message
