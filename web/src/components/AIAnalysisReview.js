@@ -305,23 +305,34 @@ const AIAnalysisReview = () => {
           ) : (
             <div className="ai-review-form">
               <div className="ai-review-field">
-                <label>Comentarios {decision === 'rejected' ? '(motivo del rechazo)' : '(opcional)'}</label>
-                <textarea value={comments} onChange={(e) => setComments(e.target.value)} />
+                <label htmlFor="ai-review-comments">
+                  Comentarios {decision === 'rejected' ? '(motivo del rechazo)' : '(opcional)'}
+                </label>
+                <textarea
+                  id="ai-review-comments"
+                  value={comments}
+                  onChange={(e) => setComments(e.target.value)}
+                />
               </div>
 
               {decision === 'adjusted' && (
                 <>
                   <div className="ai-review-field">
-                    <label>Diagnóstico ajustado</label>
+                    <label htmlFor="ai-review-adjusted-diagnosis">Diagnóstico ajustado</label>
                     <input
+                      id="ai-review-adjusted-diagnosis"
                       type="text"
                       value={adjustedDiagnosis}
                       onChange={(e) => setAdjustedDiagnosis(e.target.value)}
                     />
                   </div>
                   <div className="ai-review-field">
-                    <label>Urgencia ajustada</label>
-                    <select value={adjustedUrgency} onChange={(e) => setAdjustedUrgency(e.target.value)}>
+                    <label htmlFor="ai-review-adjusted-urgency">Urgencia ajustada</label>
+                    <select
+                      id="ai-review-adjusted-urgency"
+                      value={adjustedUrgency}
+                      onChange={(e) => setAdjustedUrgency(e.target.value)}
+                    >
                       <option value="">— Sin cambio —</option>
                       <option value="low">Baja</option>
                       <option value="medium">Media</option>
@@ -333,8 +344,9 @@ const AIAnalysisReview = () => {
               )}
 
               <div className="ai-review-field">
-                <label>Firma electrónica (nombre del médico)</label>
+                <label htmlFor="ai-review-signature">Firma electrónica (nombre del médico)</label>
                 <input
+                  id="ai-review-signature"
                   type="text"
                   value={signatureName}
                   onChange={(e) => setSignatureName(e.target.value)}

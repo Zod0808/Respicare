@@ -240,8 +240,9 @@ const EducationalContentManagement = () => {
             <h2 className="text-xl font-bold mb-4">Nuevo Artículo Educativo</h2>
             <form onSubmit={handleCreateContent}>
               <div className="mb-4">
-                <label className="block text-sm font-medium mb-2">Título *</label>
+                <label htmlFor="edu-content-title" className="block text-sm font-medium mb-2">Título *</label>
                 <input
+                  id="edu-content-title"
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
@@ -251,8 +252,9 @@ const EducationalContentManagement = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Categoría *</label>
+                  <label htmlFor="edu-content-category" className="block text-sm font-medium mb-2">Categoría *</label>
                   <select
+                    id="edu-content-category"
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     className="w-full border rounded px-3 py-2"
@@ -266,10 +268,11 @@ const EducationalContentManagement = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label htmlFor="edu-content-target-conditions" className="block text-sm font-medium mb-2">
                     Condiciones objetivo (separadas por coma)
                   </label>
                   <input
+                    id="edu-content-target-conditions"
                     type="text"
                     value={formData.targetConditions}
                     onChange={(e) => setFormData({ ...formData, targetConditions: e.target.value })}
@@ -279,8 +282,9 @@ const EducationalContentManagement = () => {
                 </div>
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium mb-2">Resumen *</label>
+                <label htmlFor="edu-content-summary" className="block text-sm font-medium mb-2">Resumen *</label>
                 <textarea
+                  id="edu-content-summary"
                   value={formData.summary}
                   onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                   className="w-full border rounded px-3 py-2"
@@ -289,8 +293,9 @@ const EducationalContentManagement = () => {
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium mb-2">Contenido *</label>
+                <label htmlFor="edu-content-body" className="block text-sm font-medium mb-2">Contenido *</label>
                 <textarea
+                  id="edu-content-body"
                   value={formData.content}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   className="w-full border rounded px-3 py-2"
