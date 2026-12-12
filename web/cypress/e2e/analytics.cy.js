@@ -120,13 +120,7 @@ describe('Analytics E2E Tests', () => {
     cy.contains(/no se pudieron cargar los datos del dashboard/i).should('be.visible');
   });
 
-  // Bloqueado: AnalyticsDashboard (montada antes que cualquier otro tab,
-  // ver Analytics.js activeTab inicial) rompe este spec con
-  // "Cannot assign to read only property 'lanes' of object FiberNode" —
-  // incompatibilidad real de recharts 3.10.1 con React 19 StrictMode
-  // (web/src/index.js), reproducible también en 3 pruebas preexistentes
-  // de este archivo. Ver INC-005, Anexo B, Lab02_Plan_de_Pruebas_RespiCare.md.
-  it.skip('CP-010-02 (negativo): genera un reporte automático de un periodo sin datos con totales en cero', () => {
+  it('CP-010-02 (negativo): genera un reporte automático de un periodo sin datos con totales en cero', () => {
     cy.wait('@getDashboard');
 
     cy.intercept('GET', '**/api/v1/reports/automatic*', {
