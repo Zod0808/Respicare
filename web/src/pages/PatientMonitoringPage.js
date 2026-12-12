@@ -142,6 +142,7 @@ export default function PatientMonitoringPage() {
   const soundEnabledRef = useRef(false);
   const prevStatusRef = useRef({});
   const patientsRef = useRef({});
+  const prevPatientIdsRef = useRef(new Set());
 
   const [connected, setConnected] = useState(false);
   const [patients, setPatients] = useState({});
@@ -414,9 +415,10 @@ export default function PatientMonitoringPage() {
 
   // Fetch DB alerts when a new patient appears
   useEffect(() => {
-    const prevPids = new Set(Object.keys(patientsRef.current));
-    const newPids = Object.keys(patients).filter((pid) => !prevPids.has(pid));
+    const currentPids = Object.keys(patients);
+    const newPids = currentPids.filter((pid) => !prevPatientIdsRef.current.has(pid));
     newPids.forEach((pid) => fetchPatientAlerts(pid));
+    prevPatientIdsRef.current = new Set(currentPids);
   }, [patients, fetchPatientAlerts]);
 
   // Periodic DB alert refresh

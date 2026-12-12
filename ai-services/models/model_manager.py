@@ -68,9 +68,12 @@ class ModelManager:
             )
 
             if settings.ENABLE_ASYNC_MODEL_LOADING:
-                self._load_task = asyncio.create_task(
-                    asyncio.gather(*loaders, return_exceptions=False)
-                )
+                async def _gather_loaders() -> None:
+                    await asyncio.gather(*loaders, return_exceptions=False)
+
+                # asyncio.create_task() exige una coroutine; asyncio.gather() devuelve
+                # un Future, no una coroutine, así que se envuelve en una coroutine propia.
+                self._load_task = asyncio.create_task(_gather_loaders())
                 await self._load_task
             else:
                 for loader in loaders:

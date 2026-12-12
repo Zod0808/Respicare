@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
 import axios from 'axios';
@@ -374,6 +374,160 @@ describe('AdminPage', () => {
     withRouter(<AdminPage />);
     await waitFor(() =>
       expect(screen.getByText('No tienes permisos de administrador.')).toBeInTheDocument()
+    );
+  });
+
+  it('creates a user via the modal form', async () => {
+    axios.get.mockResolvedValue({ data: { data: [], total: 0 } });
+    axios.post.mockResolvedValue({ data: { data: { _id: 'new1', name: 'Nuevo', email: 'n@h.com', role: 'patient' } } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText(/no se encontraron usuarios/i)).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: /crear usuario/i }));
+    fireEvent.change(screen.getByPlaceholderText(/juan pérez/i), { target: { value: 'Nuevo' } });
+    fireEvent.change(screen.getByPlaceholderText(/usuario@ejemplo.com/i), { target: { value: 'n@h.com' } });
+    fireEvent.change(screen.getByPlaceholderText(/mínimo 8 caracteres/i), { target: { value: 'password123' } });
+    fireEvent.click(screen.getByRole('button', { name: /^guardar$/i }));
+
+    await waitFor(() =>
+      expect(axios.post).toHaveBeenCalledWith(
+        expect.stringContaining('/auth/users'),
+        expect.objectContaining({ name: 'Nuevo', email: 'n@h.com', password: 'password123' }),
+        expect.anything()
+      )
+    );
+    await waitFor(() => expect(screen.getByText('Nuevo')).toBeInTheDocument());
+  });
+
+  it('shows an error inside the modal when create fails', async () => {
+    axios.get.mockResolvedValue({ data: { data: [], total: 0 } });
+    axios.post.mockRejectedValue({ response: { data: { message: 'El correo ya existe.' } } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText(/no se encontraron usuarios/i)).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: /crear usuario/i }));
+    fireEvent.change(screen.getByPlaceholderText(/juan pérez/i), { target: { value: 'Nuevo' } });
+    fireEvent.change(screen.getByPlaceholderText(/usuario@ejemplo.com/i), { target: { value: 'n@h.com' } });
+    fireEvent.change(screen.getByPlaceholderText(/mínimo 8 caracteres/i), { target: { value: 'password123' } });
+    fireEvent.click(screen.getByRole('button', { name: /^guardar$/i }));
+
+    await waitFor(() => expect(screen.getByText('El correo ya existe.')).toBeInTheDocument());
+  });
+
+  it('edits a user via the modal form', async () => {
+    axios.get
+      .mockResolvedValueOnce({
+        data: { data: [{ _id: 'u1', name: 'Dr. García', email: 'g@h.com', role: 'doctor' }], total: 1 },
+      })
+      .mockResolvedValueOnce({ data: { data: null } });
+    axios.patch.mockResolvedValue({ data: { data: { name: 'Dr. García Actualizado' } } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText('Dr. García')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: /editar/i }));
+    fireEvent.change(screen.getByPlaceholderText(/juan pérez/i), { target: { value: 'Dr. García Actualizado' } });
+    fireEvent.click(screen.getByRole('button', { name: /^guardar$/i }));
+
+    await waitFor(() =>
+      expect(axios.patch).toHaveBeenCalledWith(
+        expect.stringContaining('/auth/users/u1'),
+        expect.objectContaining({ name: 'Dr. García Actualizado' }),
+        expect.anything()
+      )
+    );
+    await waitFor(() => expect(screen.getByText('Dr. García Actualizado')).toBeInTheDocument());
+  });
+
+  it('closes the modal without saving when cancel is clicked', async () => {
+    axios.get.mockResolvedValue({ data: { data: [], total: 0 } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText(/no se encontraron usuarios/i)).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: /crear usuario/i }));
+    expect(screen.getByRole('heading', { name: /crear usuario/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /cancelar/i }));
+    expect(screen.queryByRole('heading', { name: /crear usuario/i })).not.toBeInTheDocument();
+    expect(axios.post).not.toHaveBeenCalled();
+  });
+
+  it('toggles a user active state after confirmation', async () => {
+    const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
+    axios.get
+      .mockResolvedValueOnce({
+        data: { data: [{ _id: 'u1', name: 'Dr. García', email: 'g@h.com', role: 'doctor', isActive: true }], total: 1 },
+      })
+      .mockResolvedValueOnce({ data: { data: null } });
+    axios.patch.mockResolvedValue({ data: {} });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText('Dr. García')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: /desactivar/i }));
+
+    expect(confirmSpy).toHaveBeenCalled();
+    await waitFor(() =>
+      expect(axios.patch).toHaveBeenCalledWith(
+        expect.stringContaining('/auth/users/u1/toggle'),
+        {},
+        expect.anything()
+      )
+    );
+    await waitFor(() => expect(screen.getByRole('button', { name: /reactivar/i })).toBeInTheDocument());
+
+    confirmSpy.mockRestore();
+  });
+
+  it('does not toggle the user when confirmation is cancelled', async () => {
+    const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(false);
+    axios.get
+      .mockResolvedValueOnce({
+        data: { data: [{ _id: 'u1', name: 'Dr. García', email: 'g@h.com', role: 'doctor', isActive: true }], total: 1 },
+      })
+      .mockResolvedValueOnce({ data: { data: null } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText('Dr. García')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: /desactivar/i }));
+
+    expect(confirmSpy).toHaveBeenCalled();
+    expect(axios.patch).not.toHaveBeenCalled();
+
+    confirmSpy.mockRestore();
+  });
+
+  it('hides the toggle button for the current logged-in user', async () => {
+    useAuth.mockReturnValue({ ...AUTH, user: { _id: 'u1', name: 'Admin', role: 'admin' } });
+    axios.get
+      .mockResolvedValueOnce({
+        data: { data: [{ _id: 'u1', name: 'Admin', email: 'a@h.com', role: 'admin', isActive: true }], total: 1 },
+      })
+      .mockResolvedValueOnce({ data: { data: null } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText(/\(tú\)/i)).toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: /desactivar/i })).not.toBeInTheDocument();
+  });
+
+  it('renders stats cards when stats are available', async () => {
+    axios.get
+      .mockResolvedValueOnce({ data: { data: [], total: 0 } })
+      .mockResolvedValueOnce({ data: { data: { totalUsers: 5, doctorCount: 2, patientCount: 3, activeUsers: 4 } } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText('Total usuarios')).toBeInTheDocument());
+    expect(screen.getByText('5')).toBeInTheDocument();
+  });
+
+  it('shows pagination controls and loads the next page', async () => {
+    axios.get.mockResolvedValue({ data: { data: [], total: 20 } });
+    withRouter(<AdminPage />);
+    await waitFor(() => expect(screen.getByText(/página 1 de 2/i)).toBeInTheDocument());
+
+    axios.get.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /siguiente/i }));
+
+    await waitFor(() =>
+      expect(axios.get).toHaveBeenCalledWith(
+        expect.stringContaining('/auth/users'),
+        expect.objectContaining({ params: { page: 2, limit: 15 } })
+      )
     );
   });
 });
