@@ -119,4 +119,56 @@ describe('Analytics E2E Tests', () => {
     cy.wait('@getDashboardError');
     cy.contains(/no se pudieron cargar los datos del dashboard/i).should('be.visible');
   });
+
+  // Bloqueado: AnalyticsDashboard (montada antes que cualquier otro tab,
+  // ver Analytics.js activeTab inicial) rompe este spec con
+  // "Cannot assign to read only property 'lanes' of object FiberNode" —
+  // incompatibilidad real de recharts 3.10.1 con React 19 StrictMode
+  // (web/src/index.js), reproducible también en 3 pruebas preexistentes
+  // de este archivo. Ver INC-005, Anexo B, Lab02_Plan_de_Pruebas_RespiCare.md.
+  it.skip('CP-010-02 (negativo): genera un reporte automático de un periodo sin datos con totales en cero', () => {
+    cy.wait('@getDashboard');
+
+    cy.intercept('GET', '**/api/v1/reports/automatic*', {
+      statusCode: 200,
+      body: { success: true, data: { reports: [] } },
+    }).as('getReportsEmpty');
+    cy.intercept('GET', '**/api/v1/reports/automatic/stats', {
+      statusCode: 200,
+      body: { success: true, data: { total: 0, byType: { daily: 0, weekly: 0, monthly: 0 } } },
+    }).as('getStats');
+
+    cy.contains(/📋 Reportes Automáticos/).click();
+    cy.wait('@getReportsEmpty');
+    cy.wait('@getStats');
+
+    const emptyPeriodReport = {
+      _id: 'report-empty-001',
+      reportType: 'daily',
+      status: 'completed',
+      period: { startDate: '2026-01-01T00:00:00.000Z', endDate: '2026-01-01T23:59:59.999Z' },
+      metrics: { totalMedicalHistories: 0, totalAlerts: 0, totalAppointments: 0, aiAnalyses: 0 },
+      anomalies: [],
+    };
+
+    cy.intercept('POST', '**/api/v1/reports/automatic/generate', {
+      statusCode: 200,
+      body: { success: true, data: emptyPeriodReport },
+    }).as('generateReport');
+    cy.intercept('GET', '**/api/v1/reports/automatic*', {
+      statusCode: 200,
+      body: { success: true, data: { reports: [emptyPeriodReport] } },
+    }).as('getReportsAfterGenerate');
+
+    cy.contains('📅 Generar Diario').click();
+    cy.wait('@generateReport');
+    cy.wait('@getReportsAfterGenerate');
+
+    cy.get('.error-message').should('not.exist');
+    cy.get('.report-card').within(() => {
+      cy.contains('Historias clínicas').parent().should('contain.text', '0');
+      cy.contains('Alertas').parent().should('contain.text', '0');
+      cy.contains('Citas').parent().should('contain.text', '0');
+    });
+  });
 });

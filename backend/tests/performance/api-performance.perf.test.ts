@@ -562,6 +562,46 @@ describe('Performance — ML Symptom Analyzer (coherencia médica) Endpoint', ()
     const stats = computeStats(durations);
     assertSLA(stats, SLA.write, 'POST /symptom-analyzer/ml-analyze');
   });
+
+  it('CP-002-07: POST /api/v1/symptom-analyzer/ml-analyze con 50 síntomas (carga de volumen) cumple SLA (mean<350ms, p95<600ms)', async () => {
+    jest.spyOn(aiIntegrationService, 'analyzeSymptomsML').mockResolvedValue({
+      disease: 'Neumonía',
+      confidence: 0.82,
+      urgency_level: 'high',
+      needs_medical_attention: true,
+      is_clinically_coherent: true,
+      coherence_warnings: [],
+      top_3_predictions: [
+        { disease: 'Neumonía', confidence: '0.82' },
+        { disease: 'Bronquitis', confidence: '0.11' },
+      ],
+      explanation: {
+        method: 'shap',
+        models_used: ['xgboost'],
+        description: 'La tos y la dificultad respiratoria son los principales factores',
+        positive_factors: [{ feature_index: 0, shap_value: 0.35, feature_importance: 0.35 }],
+        negative_factors: [],
+        decision_factors: [{ feature_index: 0, shap_value: 0.35, feature_importance: 0.35 }],
+        explainability_score: 0.9,
+      },
+      personalized_recommendations: ['Reposo', 'Control médico en 48h'],
+      timestamp: new Date().toISOString(),
+    } as any);
+
+    const manySymptoms = Array.from({ length: 50 }, (_, index) => `sintoma_${index}`);
+
+    const durations = await measureN(ITERATIONS, async () => {
+      const res = await request(app)
+        .post('/api/v1/symptom-analyzer/ml-analyze')
+        .set('Authorization', `Bearer ${patientToken}`)
+        .send({ symptoms: manySymptoms, patient_age: 35 });
+      expect([200, 400, 422]).toContain(res.status);
+      expect(res.status).not.toBe(401);
+    });
+
+    const stats = computeStats(durations);
+    assertSLA(stats, SLA.write, 'POST /symptom-analyzer/ml-analyze (50 síntomas)');
+  });
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════

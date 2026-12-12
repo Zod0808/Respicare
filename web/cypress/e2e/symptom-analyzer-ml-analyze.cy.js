@@ -106,4 +106,45 @@ describe('Symptom Analyzer ML E2E Tests (RF-002 / CP-002-01)', () => {
     cy.contains(/bronquitis/i).should('be.visible');
     cy.contains('82.0%').should('be.visible');
   });
+
+  it('CP-004-02 (negativo): un síntoma leve no dispara la recomendación de atención médica', () => {
+    cy.intercept('POST', '**/symptom-analyzer/ml-analyze', {
+      statusCode: 200,
+      body: {
+        success: true,
+        data: {
+          disease: 'resfriado_comun',
+          confidence: 0.6,
+          urgency_level: 'low',
+          top_3_predictions: [],
+          needs_medical_attention: false,
+          timestamp: new Date().toISOString(),
+          aiAnalysisId: '507f1f77bcf86cd799439098',
+          reviewQueued: false,
+        },
+      },
+    }).as('mlAnalyze');
+
+    cy.intercept('POST', '**/analyze', {
+      statusCode: 200,
+      body: {
+        message: 'Gracias, estoy revisando tus síntomas.',
+        urgency_level: 'low',
+        symptom_count: 1,
+        symptom_categories: ['respiratorio'],
+      },
+    }).as('aiAnalyze');
+
+    cy.get('.chatbot-input textarea').type('Tengo congestión nasal');
+    cy.get('.send-button').click();
+
+    cy.wait('@mlAnalyze').its('request.body').should((body) => {
+      expect(body.symptoms).to.include('congestión');
+      expect(body.symptoms).to.include('nasal');
+    });
+    cy.wait('@aiAnalyze');
+
+    cy.contains(/urgencia:\s*LOW/i).should('be.visible');
+    cy.contains(/IMPORTANTE.*consultar con un médico/i).should('not.exist');
+  });
 });
