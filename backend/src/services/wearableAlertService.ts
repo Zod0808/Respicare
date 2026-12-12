@@ -12,6 +12,7 @@
 
 import AlertModel from '../models/Alert';
 import { logger } from '../utils/logger';
+import { captureMessage } from '../utils/sentry';
 
 export interface WearableReading {
   heartRate?: number;
@@ -220,8 +221,17 @@ export async function checkThresholdsAndAlert(
         },
         tags: ['wearable', alert.metric, alert.level],
       });
-    } catch (err) {
+    } catch (err: any) {
       logger.error('Error creando alerta de wearable en BD', { err, patientId, alert });
+      // La alerta ya se devuelve en memoria (triggered), pero sin persistirla nunca
+      // llegará al centro de notificaciones (RF-009). Se reporta a Sentry para que
+      // no quede como una pérdida de trazabilidad silenciosa (CP-014-02, INC-004).
+      captureMessage('Alerta de wearable no persistida en BD (RF-009)', 'error', {
+        patientId,
+        metric: alert.metric,
+        level: alert.level,
+        error: err.message,
+      });
     }
   }
 

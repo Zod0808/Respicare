@@ -22,6 +22,7 @@ import rateLimit from 'express-rate-limit';
 import InstitutionalApiClient, { InstitutionalApiScope } from '../models/InstitutionalApiClient';
 import InstitutionalAuditLog from '../models/InstitutionalAuditLog';
 import { logger } from '../utils/logger';
+import { captureMessage } from '../utils/sentry';
 
 export interface InstitutionalRequest extends Request {
   institutionalClient?: {
@@ -67,6 +68,15 @@ async function writeAuditLog(
     });
   } catch (error: any) {
     logger.error('No se pudo escribir el log de auditoría institucional', { error: error.message });
+    // La sincronización/respuesta ya se envió al cliente institucional; sin el log de
+    // auditoría, esa operación queda sin rastro auditable. Se reporta a Sentry para que
+    // no quede como una pérdida de trazabilidad silenciosa (CP-013-01).
+    captureMessage('Log de auditoría institucional no persistido (RF-013)', 'error', {
+      clientId: client?.id,
+      path: req.originalUrl,
+      statusCode,
+      error: error.message,
+    });
   }
 }
 
