@@ -177,9 +177,9 @@ const SEED_CONFIG = {
   },
 };
 
-const SEED_DATE_END = new Date(process.env.SEED_END_DATE || '2025-11-11T23:59:59Z');
-const SEED_DATE_START = new Date(process.env.SEED_START_DATE || '2024-11-11T00:00:00Z');
 const DAY_MS = 24 * 60 * 60 * 1000;
+const SEED_DATE_END = new Date(process.env.SEED_END_DATE || Date.now());
+const SEED_DATE_START = new Date(process.env.SEED_START_DATE || SEED_DATE_END.getTime() - 365 * DAY_MS);
 
 type DateBucket = { minDays: number; maxDays: number; proportion: number };
 
