@@ -38,6 +38,7 @@
     "seed:wearables": "ts-node src/scripts/seedWearableData.ts",
     "seed:consent-logs": "ts-node src/scripts/seedConsentLogs.ts",
     "seed:automatic-reports": "ts-node src/scripts/seedAutomaticReports.ts",
+    "seed:all": "npm run seed:demo && npm run seed:automatic-reports && docker exec respicare-ai python scripts/seed_ml_predictions.py --count 150 --days 7 && docker restart respicare-ai",
     "institutional:generate-key": "ts-node src/scripts/generateInstitutionalApiKey.ts",
     "rotate:encryption-key": "ts-node --transpile-only src/scripts/rotateFieldEncryptionKey.ts",
     "generate": "bash scripts/generate-code.sh",

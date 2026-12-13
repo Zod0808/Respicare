@@ -18,6 +18,7 @@ import MedicalHistoryModel from '../models/MedicalHistory';
 import AppointmentModel from '../models/Appointment';
 import AlertModel from '../models/Alert';
 import AIAnalysisModel from '../models/AIAnalysis';
+import { generateWearableReadings } from './seedWearableData';
 
 // Modelo en JS
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -1161,6 +1162,8 @@ async function seedDemoData(): Promise<void> {
     seedAlerts(SEED_CONFIG.alerts, context),
     seedChatConversations(SEED_CONFIG.chatConversations, context),
   ]);
+
+  await generateWearableReadings();
 
   logger.info('✅ Datos demo generados correctamente', {
     symptomReports: reportsCreated,

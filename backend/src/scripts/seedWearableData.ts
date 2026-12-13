@@ -69,24 +69,29 @@ const buildReadingsForPatient = (patientId: mongoose.Types.ObjectId) => {
   return readings;
 };
 
+// Asume una conexión mongoose ya abierta (reutilizable desde seedDemoData.ts)
+export const generateWearableReadings = async () => {
+  logger.info('🌱 Iniciando seeding de datos de wearables...');
+
+  const patients = await User.find({ role: 'patient' }).select('_id').limit(15).lean();
+  if (patients.length === 0) {
+    logger.warn('⚠️ No hay pacientes en la base de datos, no se generó ninguna lectura');
+    return;
+  }
+
+  await WearableData.deleteMany({ patientId: { $in: patients.map((p) => p._id) } });
+
+  const readings = patients.flatMap((p) => buildReadingsForPatient(p._id as mongoose.Types.ObjectId));
+  const inserted = await WearableData.insertMany(readings);
+
+  logger.info(`✅ ${inserted.length} lecturas de wearables generadas para ${patients.length} pacientes`);
+};
+
 const seedWearableData = async () => {
   await connectDatabase();
 
   try {
-    logger.info('🌱 Iniciando seeding de datos de wearables...');
-
-    const patients = await User.find({ role: 'patient' }).select('_id').limit(15).lean();
-    if (patients.length === 0) {
-      logger.warn('⚠️ No hay pacientes en la base de datos, no se generó ninguna lectura');
-      return;
-    }
-
-    await WearableData.deleteMany({ patientId: { $in: patients.map((p) => p._id) } });
-
-    const readings = patients.flatMap((p) => buildReadingsForPatient(p._id as mongoose.Types.ObjectId));
-    const inserted = await WearableData.insertMany(readings);
-
-    logger.info(`✅ ${inserted.length} lecturas de wearables generadas para ${patients.length} pacientes`);
+    await generateWearableReadings();
   } catch (error) {
     logger.error('❌ Error generando datos de wearables', { error });
     throw error;
