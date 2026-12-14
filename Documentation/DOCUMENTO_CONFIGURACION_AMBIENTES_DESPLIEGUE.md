@@ -15,7 +15,7 @@ Diseño y Elaboración del Documento de Configuración de Ambientes y Procedimie
 |---|---|
 | Proyecto | RespiCare — Sistema Web y Móvil para la Detección de Enfermedades Respiratorias en Tacna |
 | Curso | Construcción de Software II |
-| Docente | Ing. Ricardo Valcárcel Alvarado |
+| Docente | Mag. Ricardo Eduardo Valcárcel Alvarado |
 | Integrantes | Cesar Fabian Chávez Linares (2019063854) — Líder de equipo, desarrollo y despliegue · Piero Alexander Paja de la Cruz (2020067576) — Documentación |
 | Versión del documento | 1.0.0 |
 | Versión del sistema documentado | v2.1.5 (ver `CHANGELOG.md`) |
@@ -185,7 +185,7 @@ El equipo utiliza la solución de software desarrollada durante las sesiones de 
 | Versión | 1.0.0 (documento) / v2.1.5 (sistema) |
 | Fecha | 24/10/2026 |
 | Integrantes | Cesar Fabian Chávez Linares (2019063854) — líder de equipo, desarrollo y despliegue · Piero Alexander Paja de la Cruz (2020067576) — documentación |
-| Docente | Ing. Ricardo Valcárcel Alvarado |
+| Docente | Mag. Ricardo Eduardo Valcárcel Alvarado |
 
 ---
 
@@ -504,4 +504,4 @@ Este documento se apoya y es consistente con los siguientes artefactos ya existe
 ---
 
 *Documento elaborado para RespiCare — Construcción de Software II — Universidad Privada de Tacna — 2026*
-*Versión: 1.0.0 | Docente: Ing. Ricardo Valcárcel Alvarado*
+*Versión: 1.0.0 | Docente: Mag. Ricardo Eduardo Valcárcel Alvarado*

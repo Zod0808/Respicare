@@ -17,20 +17,22 @@
 | Modalidad | Trabajo grupal aplicado al proyecto desarrollado durante el curso |
 | Norma de referencia | ISO/IEC 14764 (Mantenimiento de software) e ISO/IEC 12207 (Procesos del ciclo de vida del software) |
 | Fuente base de la guía | Capítulo 4 de UPS-CT005189: Herrera Caldas, V. A. (2015) |
-| Fecha de elaboración | Noviembre 2026 |
+| Fecha de elaboración | Diciembre 2026 (v2 — replanificado) |
 
 > **Nota de autoría.** El desarrollo técnico (código, pruebas, infraestructura) del proyecto RespiCare es responsabilidad individual de Cesar Fabian Chávez Linares. Piero Alexander Paja de la Cruz (2020067576) participa como integrante del equipo en los entregables documentales del curso, sin intervención en la implementación, por lo que en este laboratorio se le referencia únicamente en roles de apoyo documental (ver Plantilla 7, Fase 1).
 
+> **Nota de versión.** La primera versión de este plan documentó cinco modificaciones **ya ejecutadas** (commits ya mergeados en el repositorio), lo que el docente observó correctamente como un informe de mantenimiento ya realizado, no como un *plan*. Esta versión lo corrige: los cinco MR siguientes son problemas reales y verificables del sistema en producción, pero **deliberadamente no implementados todavía** — se planifica su análisis, diseño de solución y cronograma de ejecución proyectado para 2027, replicando el mismo tratamiento que este plan ya daba a las Fases 5 y 6 (migración y retiro), que desde el inicio se documentaron como escenarios planificados y no ejecutados.
+
 ## II. Objetivo General
 
-Elaborar el Plan de Mantenimiento de Software del proyecto RespiCare, aplicando las seis fases del proceso de mantenimiento de ISO/IEC 14764 sobre solicitudes de modificación (MR) reales, extraídas y verificadas directamente del historial de control de versiones del repositorio (`git log`), en vez de ejemplos ficticios.
+Elaborar el Plan de Mantenimiento de Software del proyecto RespiCare, aplicando las seis fases del proceso de mantenimiento de ISO/IEC 14764 sobre solicitudes de modificación (MR) reales y **aún no resueltas**, identificadas mediante auditoría técnica del sistema en producción (`npm audit`, revisión de código, roadmap de escalabilidad del propio proyecto) y proyectadas para su implementación durante 2027, en vez de documentar mantenimiento ya ejecutado.
 
 ### Objetivos específicos
 
 1. Redactar las secciones preliminares del plan (introducción, alcance, propósito, documentos aplicables, definiciones).
 2. Registrar y analizar MR de los cuatro tipos de mantenimiento (correctivo, adaptativo, perfectivo, preventivo) usando las Plantillas 1 a 7.
 3. Identificar los componentes afectados por cada modificación y diseñar su plan de pruebas (Plantillas 8 y 9).
-4. Validar el mantenimiento realizado mediante una revisión estructurada (Plantilla 10).
+4. Planificar la validación del mantenimiento una vez ejecutado (Plantilla 10).
 5. Planificar un escenario de migración (Plantillas 11 a 15).
 6. Planificar el retiro del software a futuro (Plantilla 16).
 
@@ -66,7 +68,7 @@ Elaborar el Plan de Mantenimiento de Software del proyecto RespiCare, aplicando 
 
 ### Metodología de este laboratorio
 
-Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan **no son ejemplos inventados**: corresponden a cinco commits reales del repositorio de RespiCare, verificados con `git log`/`git show` antes de redactar cada plantilla (hash, autor, fecha, archivos y diff exactos). Las Plantillas 1, 2, 3, 6, 7, 8 y 9 documentan hechos verificables del repositorio. Las Plantillas 4 y 5 (análisis de ≥3 opciones de solución, exigido por la Actividad 6 de la guía) sí son una reconstrucción pedagógica: en la realidad el mantenedor implementó directamente la solución documentada como "Opción 2" en cada caso; las opciones 1 y 3 son alternativas plausibles construidas para esta actividad, explícitamente marcadas como tales, y no se presentan como decisiones que realmente se debatieron en su momento. Por la misma razón de honestidad documental, las plantillas de las Fases 5 y 6 (migración y retiro) describen un escenario **planificado pero aún no ejecutado**: la migración de MongoDB a un replica set de 3 nodos es el siguiente paso pendiente del propio roadmap de escalabilidad del proyecto (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`), y el retiro proyecta un horizonte de 5 años sobre el mismo roadmap; ninguna de las dos se presenta como ya realizada.
+Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan **no son ejemplos inventados ni mantenimiento ya ejecutado**: son problemas reales y reproducibles del sistema en producción a la fecha de elaboración de este plan (11 de diciembre de 2026), verificados directamente por el mantenedor, pero **cuya solución aún no se ha implementado** — el objetivo de este laboratorio es planificar el mantenimiento, no reportarlo. Cada MR se sustenta en evidencia técnica verificable: salida de `npm audit` en `backend/` y `web/`, código de diagnóstico ya escrito localmente pero sin mergear a la rama principal (`backend/src/middleware/institutionalAuth.ts`, `backend/src/services/wearableAlertService.ts`), y el roadmap de escalabilidad del propio proyecto (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`). Las Plantillas 4 y 5 presentan ≥3 opciones reales de solución para cada MR (Actividad 6 de la guía); ninguna opción se ha implementado todavía, y la columna "(recomendada)" indica la decisión de planificación tomada en este plan, no un hecho consumado. El cronograma (Plantilla 8) proyecta la ejecución de los 5 MR durante distintos trimestres de 2027, según su prioridad Pigoski. Esto es consistente con el tratamiento que este mismo plan ya daba a las Fases 5 y 6 (migración y retiro), documentadas como escenarios planificados y no ejecutados desde la primera versión.
 
 ## IV. Plan de Mantenimiento de Software del Proyecto RespiCare
 
@@ -80,7 +82,7 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 **Entorno tecnológico de producción:** Vercel (SPA React) → Cloudflare Tunnel → Nginx (Alpine, reverse proxy) → Backend (Node.js/Express/TS) + AI Services (Python/FastAPI) → MongoDB 6.0 + Redis 7, desplegados con Docker Compose sobre una única VM (`docker-compose.vm.yml`).
 
-**¿Por qué RespiCare necesita un plan de mantenimiento?** Al tratarse de un sistema de salud digital en producción activa, con usuarios reales (pacientes y médicos) y datos clínicos sensibles, todo cambio posterior a la entrega —corrección de errores, adaptación a nuevas versiones de dependencias (p. ej. React 19), mejoras de rendimiento u observabilidad, o actualizaciones preventivas de seguridad— debe seguir un proceso controlado y trazable. ISO/IEC 14764 define ese proceso en seis fases (sección III): implementación de la solicitud, análisis de la modificación, implementación del cambio, aceptación/revisión, migración y retiro. Aplicar estas fases a RespiCare reduce el riesgo de regresiones sobre flujos clínicos críticos (RF-004 motor de reglas de emergencia, RF-007 validación médica) y deja evidencia auditable de cada cambio, algo especialmente relevante en software de salud.
+**¿Por qué RespiCare necesita un plan de mantenimiento?** Al tratarse de un sistema de salud digital en producción activa, con usuarios reales (pacientes y médicos) y datos clínicos sensibles, todo cambio posterior a la entrega —corrección de errores, adaptación a herramientas externas que llegan a su fin de vida (p. ej. Create React App), mejoras de rendimiento u observabilidad, o actualizaciones preventivas de seguridad— debe seguir un proceso controlado y trazable **antes** de ejecutarse, no solo documentarse después. ISO/IEC 14764 define ese proceso en seis fases (sección III): implementación de la solicitud, análisis de la modificación, implementación del cambio, aceptación/revisión, migración y retiro. Aplicar estas fases a RespiCare reduce el riesgo de regresiones sobre flujos clínicos críticos (RF-004 motor de reglas de emergencia, RF-007 validación médica, RF-009 alertas, RF-013 interoperabilidad institucional) y deja evidencia auditable de cada cambio planificado, algo especialmente relevante en software de salud.
 
 ### 4.2 Alcance y Propósito
 
@@ -96,7 +98,7 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 | Hardware de wearables de terceros | Sensores físicos | No | — (fuera de alcance; solo su capa de integración) |
 | Plataformas institucionales (MINSA/DIRESA) | Sistemas externos | No | — (fuera de alcance; RespiCare solo las consume) |
 
-**4.2.2 Propósito.** Establecer un procedimiento único y repetible para recibir, priorizar, analizar, implementar, validar, migrar y eventualmente retirar cambios sobre RespiCare, de manera que cualquier integrante del equipo de mantenimiento pueda ejecutar el proceso completo sin depender del conocimiento tácito del autor original del cambio.
+**4.2.2 Propósito.** Establecer un procedimiento único y repetible para recibir, priorizar, analizar, planificar, implementar, validar, migrar y eventualmente retirar cambios sobre RespiCare, de manera que cualquier integrante del equipo de mantenimiento pueda ejecutar el proceso completo sin depender del conocimiento tácito del autor original del cambio.
 
 ### 4.3 Documentos Aplicables
 
@@ -108,7 +110,7 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 | 4 | Manual de usuario | Guías de uso web y móvil | Cesar Chávez | `docs/​manuals/​MANUAL_​USUARIO_​WEB.​md`, `docs/​manuals/​MANUAL_​USUARIO_​MOBILE.​md` |
 | 5 | Manual técnico / arquitectura | Arquitectura limpia del backend y arquitectura de escalabilidad objetivo | Cesar Chávez | `docs/​backend/​CLEAN_​ARCHITECTURE.​md`, `docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md` |
 | 6 | Catálogo de pruebas | ~272 archivos de prueba del repositorio | Cesar Chávez | `docs/​testing/​CATALOGO_​PRUEBAS.​md` |
-| 7 | Repositorio de control de versiones | Historial completo de cambios (fuente de los MR de este plan) | Cesar Chávez | Repositorio Git, rama `fabian` |
+| 7 | Auditoría técnica de dependencias | `npm audit` en `backend/` y `web/`, fuente de los MR-003 y MR-004 de este plan | Cesar Chávez | `backend/package.json`, `web/package.json` |
 | 8 | ISO/IEC 14764:2006 | Norma de mantenimiento de software | — | Norma internacional |
 | 9 | ISO/IEC 12207:2008 | Procesos del ciclo de vida del software | — | Norma internacional |
 | 10 | IEEE Std 610.12-1990 | Glosario estándar de terminología de ingeniería de software | — | Norma internacional |
@@ -117,14 +119,14 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 | Término | Definición aplicada a RespiCare |
 |---|---|
-| MR (Solicitud de Modificación) | Petición formal de cambio sobre el sistema, registrada en la Plantilla 1 (p. ej., MR-002, el hueco de autorización en referidos) |
-| Mantenimiento correctivo | Corrige un error ya detectado (p. ej., MR-001, MR-002) |
-| Mantenimiento adaptativo | Adapta el sistema a un cambio del entorno externo (p. ej., MR-003, compatibilidad con React 19) |
-| Mantenimiento preventivo | Corrige una falla latente antes de que se manifieste (p. ej., MR-005, 42 alertas de Dependabot) |
-| Mantenimiento perfectivo | Mejora el rendimiento o la mantenibilidad sin corregir un error funcional (p. ej., MR-004, sample rate de Sentry) |
+| MR (Solicitud de Modificación) | Petición formal de cambio sobre el sistema, registrada en la Plantilla 1 (p. ej., MR-002, la pérdida silenciosa de alertas de wearable no persistidas) |
+| Mantenimiento correctivo | Corrige un error ya detectado (p. ej., MR-001, MR-002: fugas silenciosas de trazabilidad) |
+| Mantenimiento adaptativo | Adapta el sistema a un cambio del entorno externo (p. ej., MR-003, fin de vida de Create React App) |
+| Mantenimiento preventivo | Corrige una falla latente antes de que se manifieste (p. ej., MR-004, vulnerabilidades críticas aún no explotadas del driver de MongoDB) |
+| Mantenimiento perfectivo | Mejora el rendimiento o la mantenibilidad sin corregir un error funcional (p. ej., MR-005, Redis Cluster) |
 | Mantenibilidad | Facilidad con la que RespiCare puede modificarse; se favorece con capas separadas (controladores/servicios/modelos en backend, arquitectura limpia documentada en `docs/​backend/​CLEAN_​ARCHITECTURE.​md`) |
-| Mantenedor | Rol responsable de recibir, analizar e implementar los MR; en este plan, Cesar Fabian Chávez Linares |
-| PR (Informe de Problema) | Reporte de una falla observada que origina un MR; en RespiCare puede provenir de QA interno, auditoría de seguridad o una alerta automática (Dependabot) |
+| Mantenedor | Rol responsable de recibir, analizar, planificar e implementar los MR; en este plan, Cesar Fabian Chávez Linares |
+| PR (Informe de Problema) | Reporte de una falla o riesgo observado que origina un MR; en RespiCare puede provenir de QA interno, auditoría de dependencias (`npm audit`) o revisión de código |
 | Migración | Traslado de un elemento del sistema a un nuevo entorno de ejecución sin cambiar su función (Fase 5 de este plan: MongoDB standalone → replica set) |
 | Retiro (baja) | Discontinuación controlada de un producto de software, con soporte residual planificado (Fase 6 de este plan) |
 
@@ -134,99 +136,99 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 | MR | Solicitante | Fecha recepción | Descripción del problema | Prioridad solicitante | Mantenedor | Prioridad final | Tipo de mantenimiento | Estado | Fecha análisis | Aprobado por |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MR-001 | QA interno (autoevaluación de usabilidad web) | 2026-11-19 | El menú desplegable "Analítica/Clínica" del navbar no es clickeable en `/heatmap`: queda oculto detrás del encabezado de la página | 4 | Cesar Chávez | 4 | Correctivo | Aprobado e implementado | 2026-11-19 | Cesar Chávez |
-| MR-002 | Auditoría interna de seguridad / revisión de código | 2026-10-30 | Un médico puede aceptar un referido ya asignado a otro médico vía `/accept`; además, `/complete` y `/cancel` invierten los argumentos y graban el ID de usuario en el campo de notas clínicas | 2 | Cesar Chávez | 2 | Correctivo | Aprobado e implementado | 2026-10-30 | Cesar Chávez |
-| MR-003 | QA interno (error reportado en `/analytics`) | 2026-11-19 | Excepción `Cannot assign to read only property` al renderizar los gráficos de `/analytics` tras actualizar a React 19 | 2 | Cesar Chávez | 2 | Adaptativo | Aprobado e implementado | 2026-11-19 | Cesar Chávez |
-| MR-004 | DevOps / monitoreo de infraestructura | 2026-11-07 | Sentry traza el 100 % de las transacciones (incluida cada consulta a MongoDB) fuera de producción, con riesgo de saturación y consumo excesivo de cuota | 4 | Cesar Chávez | 4 | Perfectivo | Aprobado e implementado | 2026-11-07 | Cesar Chávez |
-| MR-005 | Alerta automática de Dependabot (GitHub) | 2026-11-07 | 42 alertas de seguridad en dependencias transitivas (`minimatch`, `glob`, `systeminformation`, `node-forge`, `follow-redirects`, `svgo`, `postcss-selector-parser`) y `pylint` desactualizado en `ai-​services` | 3 | Cesar Chávez | 3 | Preventivo | Aprobado e implementado | 2026-11-07 | Cesar Chávez |
+| MR-001 | Auditoría interna de código (revisión de observabilidad, ligada a `Especificacion_CP-013_Interoperabilidad_Institucional.docx`) | 2026-12-11 | El log de auditoría institucional (RF-013) falla silenciosamente: si `InstitutionalAuditLog.create()` lanza error, la respuesta ya fue enviada al cliente institucional (MINSA/DIRESA) y no queda rastro trazable de la operación | 3 | Cesar Chávez | 3 | Correctivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
+| MR-002 | Auditoría interna de código (revisión clínica, ligada a `Especificacion_CP-014_Wearables_Validacion_Clinica.docx`) | 2026-12-11 | Si `AlertModel.create()` falla al persistir una alerta de wearable (RF-009), la alerta nunca llega al centro de notificaciones del paciente/médico, aunque ya fue detectada en memoria | 2 | Cesar Chávez | 2 | Correctivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
+| MR-003 | DevOps / análisis de dependencias (`npm audit` en `web/`) | 2026-12-11 | `web` sigue sobre `react-scripts` 5.0.1 (Create React App, en fin de vida); 33 vulnerabilidades (31 moderadas, 2 altas) en la cadena de `webpack-dev-server`/`jest` ya no se pueden parchear sin romper el toolchain | 4 | Cesar Chávez | 4 | Adaptativo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
+| MR-004 | DevOps / análisis de dependencias (`npm audit` en `backend/`) | 2026-12-11 | El driver `mongodb` usado por `mongoose` 8.18.0 tiene 2 vulnerabilidades críticas (bypass de `ALLOWED_HOSTS` vía OIDC, redirección de tráfico vía SRV) que exigen una actualización mayor a `mongoose` 9.x | 1 | Cesar Chávez | 1 | Preventivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
+| MR-005 | Roadmap de escalabilidad del proyecto (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`) | 2026-12-11 | Redis corre como instancia única (`respicare-redis`), sin réplicas; es punto único de fallo para caché y sesiones, y el propio roadmap ya identifica Redis Cluster como siguiente paso de la estrategia de caching | 4 | Cesar Chávez | 4 | Perfectivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
 
 ### 4.6 Fase 2 — Análisis de Modificaciones (Actividades 6-7)
 
 #### Plantilla 2 — Registro del Historial del MR
 
-| ID MR | Fecha de recepción | Fecha de análisis | Estado del MR | Documentos afectados |
+| ID MR | Fecha de recepción | Fecha de análisis | Estado del MR | Documentos/elementos que se planea modificar |
 |---|---|---|---|---|
-| MR-001 | 2026-11-19 | 2026-11-19 | Cerrado | `web/​src/​components/​Navbar.​js`, `web/​src/​components/​Navbar.​css` |
-| MR-002 | 2026-10-30 | 2026-10-30 | Cerrado | `backend/​src/​routes/​referral​Routes.​ts`, `backend/​src/​services/​referral​Service.​ts`, `backend/​src/​models/​Referral.​ts`, `backend/​tests/​integration/​referrals.​integration.​test.​ts` |
-| MR-003 | 2026-11-19 | 2026-11-19 | Cerrado | `web/​package.​json`, `web/​package-​lock.​json` |
-| MR-004 | 2026-11-07 | 2026-11-07 | Cerrado | `backend/​src/​utils/​sentry.​ts`, `backend/.​env.​example` |
-| MR-005 | 2026-11-07 | 2026-11-07 | Cerrado | `backend/​package.​json`, `web/​package.​json`, `mobile/​medical-​app/​package.​json`, `ai-​services/​requirements-​lint.​txt` |
+| MR-001 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `backend/​src/​middleware/​institutional​Auth.​ts`, nueva cola de reintento, `backend/​tests/​unit/​middleware/​institutional​Auth.​test.​ts` |
+| MR-002 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `backend/​src/​services/​wearable​Alert​Service.​ts`, nueva cola de reintento, `backend/​tests/​unit/​services/​wearable​Alert​Service.​test.​ts` |
+| MR-003 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `web/​package.​json`, `web/​vite.​config.​js` (nuevo), `web/​src/​**`, suites de prueba (`jest` → `vitest`) |
+| MR-004 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `backend/​package.​json`, `backend/​src/​models/​**`, `backend/​tests/​**` |
+| MR-005 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `docker-​compose.​vm.​yml`, `backend/​src/​config/​redis​Client.​ts` |
 
 #### Plantilla 3 — Registro de Pruebas del MR (reproducción de la falla)
 
 | ID prueba | ID MR | Responsable | Objetivo | Resultado obtenido |
 |---|---|---|---|---|
-| PRB-001 | MR-001 | Cesar Chávez | Reproducir el menú no clickeable en `/heatmap` con el navbar en `position: sticky` | Falla reproducida: `.navbar` crea su propio stacking context y atrapa el dropdown, que queda detrás del header de la página |
-| PRB-002 | MR-002 | Cesar Chávez | Reproducir que un médico B puede aceptar un referido ya asignado al médico A, y que `complete`/`cancel` invierten los argumentos | Falla reproducida en `backend/​tests/​integration/​referrals.​integration.​test.​ts` antes del fix |
-| PRB-003 | MR-003 | Cesar Chávez | Reproducir el crash de React 19 al cargar `/analytics` | Falla reproducida: `recharts` y `@reduxjs/toolkit` resuelven versiones distintas de `immer`, y dos instancias mutan el mismo Fiber tree |
-| PRB-004 | MR-004 | Cesar Chávez | Reproducir el volumen de transacciones de Sentry en un entorno no-productivo con `tracesSampleRate=1.0` | Falla reproducida: cada consulta a MongoDB se traza individualmente, generando un volumen excesivo de transacciones |
-| PRB-005 | MR-005 | Cesar Chávez | Reproducir las 42 alertas reportadas por Dependabot en `backend`, `web`, `mobile/​medical-​app` y `ai-​services` | Falla reproducida: 42 alertas confirmadas sobre dependencias transitivas |
+| PRB-001 | MR-001 | Cesar Chávez | Forzar un fallo de escritura en `InstitutionalAuditLog.create()` tras una sincronización institucional exitosa | Falla reproducida: el middleware ya respondió al cliente institucional; el `catch` solo deja un `logger.error` en Winston, sin alerta en el panel de observabilidad ni reintento |
+| PRB-002 | MR-002 | Cesar Chávez | Forzar un fallo de escritura en `AlertModel.create()` dentro de `checkThresholdsAndAlert()` con un umbral crítico superado | Falla reproducida: la alerta se devuelve en memoria (`triggered`) pero nunca se persiste ni llega al centro de notificaciones |
+| PRB-003 | MR-003 | Cesar Chávez | Ejecutar `npm audit` en `web/` sobre la cadena de dependencias de `react-scripts` | 33 vulnerabilidades confirmadas (31 moderadas, 2 altas); fix disponible solo vía `npm audit fix --force`, cambio disruptivo sobre `react-scripts` |
+| PRB-004 | MR-004 | Cesar Chávez | Ejecutar `npm audit` en `backend/` sobre `mongoose`/`mongodb` | 3 vulnerabilidades confirmadas (2 críticas: SRV redirect, OIDC `ALLOWED_HOSTS` bypass); fix disponible solo vía upgrade mayor a `mongoose` 9.x |
+| PRB-005 | MR-005 | Cesar Chávez | Revisar la topología de Redis en `docker-​compose.​vm.​yml` y el roadmap de escalabilidad | Confirmado: un único contenedor `respicare-redis`, sin réplicas; el roadmap ya marca Redis Cluster como pendiente |
 
 #### Plantilla 4 — Registro de Opciones
 
-> Las columnas Extensión/Impacto/Riesgo se describen cualitativamente aquí y se puntúan 1 (más favorable) a 5 (menos favorable) en la matriz comparativa de la sección 4.7 (Actividad 7). La opción 2 es, en los cinco casos, la que realmente se implementó.
+> Las columnas Extensión/Impacto/Riesgo se describen cualitativamente aquí y se puntúan 1 (más favorable) a 5 (menos favorable) en la matriz comparativa de la sección 4.7 (Actividad 7). Ninguna opción se ha implementado todavía; "(recomendada)" es la decisión de planificación de este plan, a ejecutar en 2027.
 
-**MR-001 — Requerimiento de la organización:** restaurar la interacción del menú sin introducir regresiones visuales en otras páginas.
-
-| ID Opción | Descripción | Extensión | Impacto | Riesgos |
-|---|---|---|---|---|
-| 1 | Subir el `z-index` del menú y de los headers de página a un valor arbitrariamente alto | Baja (solo CSS) | Medio: no corrige la causa raíz, abre una "guerra de z-index" con futuros stacking contexts | Medio |
-| 2 (elegida) | Portal del menú a `document.body` con `createPortal`, comparando su posición en la raíz del DOM | Baja (un componente) | Bajo: corrige la causa raíz (stacking context anidado) | Bajo |
-| 3 | Quitar `position: sticky` del navbar | Media (afecta a todas las páginas) | Alto: regresión de UX, el navbar deja de quedar fijo al hacer scroll | Alto |
-
-**MR-002 — Requerimiento de la organización:** cerrar el hueco de autorización sin romper los endpoints de referidos existentes.
+**MR-001 — Requerimiento de la organización:** no perder trazabilidad auditable de las operaciones institucionales, sin introducir latencia perceptible en la API de interoperabilidad.
 
 | ID Opción | Descripción | Extensión | Impacto | Riesgos |
 |---|---|---|---|---|
-| 1 | Corregir solo el chequeo de reasignación en `/accept`, sin filtrar `/pending/list` ni `/overdue/list` por médico | Baja | Bajo esfuerzo, pero deja expuesta la fuga de datos clínicos entre médicos en los listados | Medio (vulnerabilidad residual) |
-| 2 (elegida) | Cerrar las 3 fugas (accept, pending/list, overdue/list) y corregir el orden de argumentos en complete/cancel | Media | Alto: cierra la vulnerabilidad completa y corrige la pérdida silenciosa de notas clínicas | Bajo |
-| 3 | Reescribir primero un middleware de autorización genérico y reutilizable para todos los recursos clínicos | Alta (refactor amplio) | Alto, pero retrasa la corrección de una vulnerabilidad activa | Alto |
+| 1 | No actuar: mantener solo el `logger.error` en Winston que existe hoy | Nula | Bajo esfuerzo, pero mantiene la brecha de trazabilidad regulatoria frente a MINSA/DIRESA | Alto (auditoría sin evidencia) |
+| 2 (recomendada) | Reportar el fallo a Sentry en el `catch` (diagnóstico ya prototipado localmente, sin mergear) + cola de reintento simple sobre Redis para reescribir el log fallido | Baja (un middleware + un worker) | Bajo: corrige la causa raíz sin rediseñar el flujo institucional | Bajo |
+| 3 | Reescribir el middleware para que el audit log sea síncrono y bloqueante antes de responder al cliente institucional | Media | Alto: riesgo de timeouts en la API institucional por acoplar la respuesta a la escritura del log | Alto |
 
-**MR-003 — Requerimiento de la organización:** mantener la actualización a React 19 sin degradar `/analytics`.
-
-| ID Opción | Descripción | Extensión | Impacto | Riesgos |
-|---|---|---|---|---|
-| 1 | Revertir React a la versión 18.x | Media (downgrade de una dependencia núcleo) | Alto: se pierden las mejoras/soporte de React 19 en toda la aplicación | Alto |
-| 2 (elegida) | Forzar una única versión de `immer` (11.2.9) compartida entre `recharts` y `@reduxjs/toolkit` vía `npm overrides` | Baja (`package.json`) | Bajo: corrige la causa raíz (dos instancias de immer mutando el mismo Fiber tree) | Bajo |
-| 3 | Reemplazar `recharts` por otra librería de gráficos sin dependencia de `immer` | Alta (reescribir todos los componentes de `/analytics`) | Alto, pero desproporcionado para el problema puntual | Alto |
-
-**MR-004 — Requerimiento de la organización:** mantener observabilidad de Sentry sin saturar el backend fuera de producción.
+**MR-002 — Requerimiento de la organización:** garantizar que ninguna alerta clínica detectada se pierda por un fallo de persistencia, sin rediseñar el pipeline de alertas completo.
 
 | ID Opción | Descripción | Extensión | Impacto | Riesgos |
 |---|---|---|---|---|
-| 1 | Desactivar por completo la integración de Mongo en Sentry fuera de producción | Baja | Medio: se pierde visibilidad de queries lentas en desarrollo/staging | Medio |
-| 2 (elegida) | Parametrizar `tracesSampleRate`/`profilesSampleRate` vía variable de entorno con default seguro 0.1 en todos los entornos | Baja | Bajo: mantiene observabilidad configurable sin saturar | Bajo |
-| 3 | Deshabilitar Sentry por completo fuera de producción | Baja | Alto: se pierde la captura de errores en staging, donde históricamente se detectan regresiones antes de producción | Medio |
+| 1 | No actuar: mantener solo el `logger.error` que existe hoy | Nula | Bajo esfuerzo, pero deja alertas clínicas sin notificación ante un fallo transitorio de BD | Alto (riesgo clínico) |
+| 2 (recomendada) | Reportar el fallo a Sentry en el `catch` (diagnóstico ya prototipado localmente, sin mergear) + cola de reintento con Redis/BullMQ para reescribir la alerta no persistida | Baja (un servicio + un worker) | Bajo: corrige la causa raíz con el mismo mecanismo de reintento planificado para MR-001 | Bajo |
+| 3 | Mover todo el pipeline de alertas a un bus de mensajería (RabbitMQ, ya contemplado en el roadmap de microservicios) | Alta (adelanta trabajo de Fase 6) | Alto, pero desproporcionado para resolver un fallo puntual de persistencia | Alto |
 
-**MR-005 — Requerimiento de la organización:** resolver las 42 alertas sin romper el toolchain de `react-scripts` (EOL).
+**MR-003 — Requerimiento de la organización:** eliminar la dependencia de un toolchain en fin de vida sin detener el desarrollo de `web` durante la migración.
 
 | ID Opción | Descripción | Extensión | Impacto | Riesgos |
 |---|---|---|---|---|
-| 1 | Actualizar directamente las versiones mayores de `webpack-dev-server`/`webpack-dev-middleware`/`ajv` | Alta | Alto riesgo de romper el dev server de `react-scripts` (ya EOL, sin soporte de versiones nuevas) | Alto |
-| 2 (elegida) | `npm overrides` para forzar versiones parcheadas de las dependencias transitivas, sin tocar las mayores de `react-scripts`; bump de `pylint` 3.0.3→4.0.9 en `ai-​services` | Media (3 proyectos) | Bajo: resuelve las 42 alertas sin romper el toolchain | Bajo |
-| 3 | Migrar `web` de `react-scripts` a Vite para eliminar de raíz la cadena de dependencias vulnerables | Alta | Alto, fuera de alcance de una corrección preventiva puntual | Alto |
+| 1 | Mantener `react-scripts` y seguir aplicando `npm overrides` indefinidamente | Baja (recurrente) | Medio: la brecha de vulnerabilidades vuelve a crecer con cada nueva versión de `jest`/`webpack-dev-server` | Medio (deuda técnica creciente) |
+| 2 (recomendada) | Migrar incrementalmente de Create React App a Vite + Vitest, preservando `react-router` y la estructura de componentes | Media-Alta (todo el proyecto `web`, por etapas) | Bajo-Medio: elimina la dependencia de CRA de raíz; Vite no agrega las vulnerabilidades heredadas de `webpack-dev-server` | Medio |
+| 3 | Migrar `web` de SPA a Next.js, para unificar con el stack del móvil (Capacitor + Next.js) | Alta | Alto: replantea el ruteo SPA actual y el despliegue en Vercel | Alto |
+
+**MR-004 — Requerimiento de la organización:** resolver las 2 vulnerabilidades críticas del driver de MongoDB antes de que sean explotadas, sin interrumpir el servicio clínico en producción.
+
+| ID Opción | Descripción | Extensión | Impacto | Riesgos |
+|---|---|---|---|---|
+| 1 | No actuar (aceptar el riesgo) | Nula | Bajo esfuerzo, pero deja abiertas 2 CVE críticas sobre datos clínicos en producción | Alto (seguridad de datos de salud) |
+| 2 (recomendada) | Actualizar `mongoose` 8.18.0 → 9.x en una rama de prueba y correr toda la suite de integración (~272 archivos) antes de mergear a producción | Media (bump de dependencia + ajustes de breaking changes) | Bajo: resuelve las CVE sin reescribir el acceso a datos | Medio (requiere regresión completa) |
+| 3 | Reemplazar Mongoose por el driver nativo de MongoDB (sin ODM) | Alta (reescribir todos los modelos) | Alto, desproporcionado frente al problema puntual de versión | Alto |
+
+**MR-005 — Requerimiento de la organización:** eliminar el punto único de fallo de Redis sin sobredimensionar la infraestructura de una VM única.
+
+| ID Opción | Descripción | Extensión | Impacto | Riesgos |
+|---|---|---|---|---|
+| 1 | Escalar verticalmente la instancia única de Redis (más memoria) | Baja | Bajo esfuerzo, pero sigue siendo un punto único de fallo | Medio |
+| 2 (recomendada) | Redis Cluster de 3 nodos, tal como lo define el propio roadmap de escalabilidad (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`, "Estrategias de Caching") | Media (nuevos servicios en `docker-​compose.​vm.​yml` + cliente con awareness de cluster) | Bajo: reparte caché/sesiones y elimina el punto único de fallo | Bajo |
+| 3 | Redis Sentinel (alta disponibilidad sin sharding) | Baja-Media | Medio: más simple de operar, pero no resuelve el cuello de botella de throughput en un solo nodo con alta carga | Medio |
 
 #### Plantilla 5 — Registro de Asignación de Recursos
 
-*(Costo estimado a una tarifa interna referencial de S/ 25/hora-persona.)*
+*(Costo estimado a una tarifa interna referencial de S/ 25/hora-persona; horas proyectadas para 2027, aún no ejecutadas.)*
 
 | ID MR | ID Opción | N° Personas | N° Horas | Costo | Observación |
 |---|---|---|---|---|---|
-| MR-001 | 1 | 1 | 1 | S/ 25 | Riesgo de regresión futura por acumulación de z-index |
-| MR-001 | 2 | 1 | 2 | S/ 50 | Opción elegida |
-| MR-001 | 3 | 1 | 3 | S/ 75 | Requiere revalidar UX de scroll en todas las páginas |
-| MR-002 | 1 | 1 | 2 | S/ 50 | Deja vulnerabilidad residual, no recomendable |
-| MR-002 | 2 | 1 | 3 | S/ 75 | Opción elegida |
-| MR-002 | 3 | 1 | 8 | S/ 200 | Refactor amplio, fuera de la urgencia del MR |
-| MR-003 | 1 | 1 | 4 | S/ 100 | Pérdida de beneficios de React 19 |
-| MR-003 | 2 | 1 | 1 | S/ 25 | Opción elegida |
-| MR-003 | 3 | 1 | 16 | S/ 400 | Reescritura de todos los gráficos de analytics |
-| MR-004 | 1 | 1 | 1 | S/ 25 | Pierde visibilidad de queries lentas |
-| MR-004 | 2 | 1 | 1 | S/ 25 | Opción elegida |
-| MR-004 | 3 | 1 | 1 | S/ 25 | Pierde captura de errores en staging |
-| MR-005 | 1 | 1 | 6 | S/ 150 | Alto riesgo sobre el dev server EOL |
-| MR-005 | 2 | 1 | 3 | S/ 75 | Opción elegida |
-| MR-005 | 3 | 1 | 24 | S/ 600 | Migración de build tool, fuera de alcance |
+| MR-001 | 1 | 1 | 0 | S/ 0 | Mantiene la brecha de trazabilidad |
+| MR-001 | 2 | 1 | 6 | S/ 150 | Opción recomendada |
+| MR-001 | 3 | 1 | 12 | S/ 300 | Riesgo de latencia en la API institucional |
+| MR-002 | 1 | 1 | 0 | S/ 0 | Riesgo clínico de alertas no notificadas |
+| MR-002 | 2 | 1 | 8 | S/ 200 | Opción recomendada |
+| MR-002 | 3 | 1 | 40 | S/ 1000 | Adelanta trabajo de Fase 6, fuera de la urgencia del MR |
+| MR-003 | 1 | 1 | 3 | S/ 75 | Recurrente; la brecha vuelve a crecer |
+| MR-003 | 2 | 1 | 60 | S/ 1500 | Opción recomendada |
+| MR-003 | 3 | 1 | 120 | S/ 3000 | Replantea todo el ruteo SPA |
+| MR-004 | 1 | 1 | 0 | S/ 0 | CVE críticas sin resolver |
+| MR-004 | 2 | 1 | 24 | S/ 600 | Opción recomendada |
+| MR-004 | 3 | 1 | 200 | S/ 5000 | Reescritura de todos los modelos |
+| MR-005 | 1 | 1 | 2 | S/ 50 | Sigue siendo punto único de fallo |
+| MR-005 | 2 | 1 | 16 | S/ 400 | Opción recomendada |
+| MR-005 | 3 | 1 | 8 | S/ 200 | No resuelve el cuello de botella de throughput |
 
 ### 4.7 Selección de la Mejor Opción (Actividad 7)
 
@@ -234,82 +236,84 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 | MR | Opción | Costo | Riesgo | Tiempo | Total |
 |---|---|---|---|---|---|
-| MR-001 | 1 | 1 | 3 | 1 | 5 |
-| MR-001 | **2** | 1 | 1 | 2 | **4** |
-| MR-001 | 3 | 2 | 4 | 2 | 8 |
-| MR-002 | 1 | 1 | 4 | 1 | 6 |
+| MR-001 | 1 | 1 | 4 | 1 | 6 |
+| MR-001 | **2** | 2 | 1 | 2 | **5** |
+| MR-001 | 3 | 4 | 3 | 4 | 11 |
+| MR-002 | 1 | 1 | 5 | 1 | 7 |
 | MR-002 | **2** | 2 | 1 | 2 | **5** |
-| MR-002 | 3 | 4 | 4 | 5 | 13 |
-| MR-003 | 1 | 3 | 4 | 2 | 9 |
-| MR-003 | **2** | 1 | 1 | 1 | **3** |
-| MR-003 | 3 | 5 | 4 | 5 | 14 |
-| MR-004 | 1 | 1 | 2 | 1 | 4 |
-| MR-004 | **2** | 1 | 1 | 1 | **3** |
-| MR-004 | 3 | 1 | 3 | 1 | 5 |
-| MR-005 | 1 | 3 | 5 | 3 | 11 |
+| MR-002 | 3 | 5 | 3 | 5 | 13 |
+| MR-003 | 1 | 1 | 5 | 2 | 8 |
+| MR-003 | **2** | 3 | 1 | 3 | **7** |
+| MR-003 | 3 | 5 | 2 | 5 | 12 |
+| MR-004 | 1 | 1 | 5 | 1 | 7 |
+| MR-004 | **2** | 2 | 1 | 2 | **5** |
+| MR-004 | 3 | 5 | 3 | 5 | 13 |
+| MR-005 | 1 | 1 | 4 | 1 | 6 |
 | MR-005 | **2** | 2 | 1 | 2 | **5** |
-| MR-005 | 3 | 5 | 5 | 5 | 15 |
+| MR-005 | 3 | 2 | 2 | 2 | 6 |
 
-En los cinco MR, la Opción 2 obtiene el total más bajo y coincide con la solución realmente implementada en el repositorio — justificación técnica consistente, no una coincidencia forzada: en cada caso corrige la causa raíz identificada en la Plantilla 3 con el menor costo y riesgo.
+En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige la causa raíz identificada en la Plantilla 3 con el menor costo y riesgo razonables. Es la opción recomendada por este plan **para ejecutarse en 2027**; ninguna se ha implementado a la fecha de este documento.
 
 #### Plantilla 6 — Registro del Análisis de la Solicitud de Modificación
 
-| ID MR | Descripción de la solución | Estado del MR | Motivo del rechazo | Responsable del análisis |
+| ID MR | Descripción de la solución planificada | Estado del MR | Motivo del rechazo | Responsable del análisis |
 |---|---|---|---|---|
-| MR-001 | Portal del dropdown a `document.body` vía `createPortal` | Aprobado | — | Cesar Chávez |
-| MR-002 | Verificación de reasignación en `/accept`, filtrado por médico en listados, corrección de orden de argumentos en complete/cancel | Aprobado | — | Cesar Chávez |
-| MR-003 | `npm override` fijando `immer` 11.2.9 para `@reduxjs/toolkit` | Aprobado | — | Cesar Chávez |
-| MR-004 | `tracesSampleRate`/`profilesSampleRate` parametrizados vía env var, default 0.1 | Aprobado | — | Cesar Chávez |
-| MR-005 | `npm overrides` sobre dependencias transitivas vulnerables + bump de `pylint` | Aprobado | — | Cesar Chávez |
+| MR-001 | Reporte a Sentry + cola de reintento sobre Redis para el log de auditoría institucional | Aprobado para implementación en 2027 | — | Cesar Chávez |
+| MR-002 | Reporte a Sentry + cola de reintento sobre Redis/BullMQ para la alerta de wearable no persistida | Aprobado para implementación en 2027 | — | Cesar Chávez |
+| MR-003 | Migración incremental de `web` de Create React App a Vite + Vitest | Aprobado para implementación en 2027 | — | Cesar Chávez |
+| MR-004 | Actualización de `mongoose` 8.x → 9.x con regresión completa de la suite de integración | Aprobado para implementación en 2027 | — | Cesar Chávez |
+| MR-005 | Redis Cluster de 3 nodos para caché y sesiones | Aprobado para implementación en 2027 | — | Cesar Chávez |
 
 #### Plantilla 7 — Registro del Equipo de Trabajo
 
 | Detalle del mantenimiento | Nombre y apellido | Rol | Observación |
 |---|---|---|---|
-| Implementación de las 5 correcciones (MR-001 a MR-005) | Cesar Fabian Chávez Linares | Mantenedor / Desarrollador Full-Stack | Autor de los 5 commits verificados en el repositorio |
+| Implementación planificada de las 5 correcciones (MR-001 a MR-005) durante 2027 | Cesar Fabian Chávez Linares | Mantenedor / Desarrollador Full-Stack | Trabajo aún no iniciado; cronograma de ejecución en la Plantilla 8 |
 | Documentación del plan de mantenimiento | Piero Alexander Paja de la Cruz (2020067576) | Apoyo documental | No participa en la implementación técnica; su rol en el equipo es exclusivamente documental, por acuerdo registrado en `Documentation/​actas/​Acta_​Reunion_​4.​docx` |
 
 ### 4.8 Fase 3 — Implementación de la Modificación (Actividades 8-9)
 
-#### Plantilla 8 — Listado de los Elementos a Modificar
+#### Plantilla 8 — Listado de los Elementos a Modificar (cronograma proyectado 2027)
 
-| N° | Elemento a ser modificado | Capa de la arquitectura | Descripción de la modificación | Responsable | Duración |
-|---|---|---|---|---|---|
-| 1 | `web/​src/​components/​Navbar.​js` (MR-001) | Presentación (UI web) | Importar `createPortal` y renderizar `.nav-dropdown-menu` en `document.body`; agregar `menuRef` para no cerrar el menú al clickear sus opciones | Cesar Chávez | 1.5 h |
-| 2 | `web/​src/​components/​Navbar.​css` (MR-001) | Presentación (estilos) | Ajustar las reglas de posicionamiento del menú ya portado | Cesar Chávez | 0.5 h |
-| 3 | `backend/​src/​routes/​referral​Routes.​ts` (MR-002) | Lógica de negocio (rutas/autorización) | Separar el chequeo "asignado a mí" del de `manage_all_referrals`; agregar verificación de reasignación; corregir el orden de argumentos en complete/cancel | Cesar Chávez | 2 h |
-| 4 | `backend/​src/​services/​referral​Service.​ts` (MR-002) | Lógica de negocio (servicios) | Agregar parámetro opcional `doctorId` a `getPendingReferrals`/`getOverdueReferrals` | Cesar Chávez | 0.5 h |
-| 5 | `backend/​src/​models/​Referral.​ts` (MR-002) | Datos (modelo Mongoose) | Ajustar `findPending`/`findOverdue` para filtrar por `doctorId` | Cesar Chávez | 1 h |
-| 6 | `backend/​tests/​integration/​referrals.​integration.​test.​ts` (MR-002) | Pruebas (integración) | Agregar casos que cubren los 3 huecos de autorización cerrados | Cesar Chávez | 2 h |
-| 7 | `web/​package.​json` (MR-003) | Dependencias (build) | Agregar `overrides` forzando `immer` 11.2.9 para `@reduxjs/toolkit` | Cesar Chávez | 0.5 h |
-| 8 | `backend/​src/​utils/​sentry.​ts` (MR-004) | Infraestructura / observabilidad | Parametrizar `tracesSampleRate`/`profilesSampleRate` vía env var, default 0.1 | Cesar Chávez | 0.5 h |
-| 9 | `backend/.​env.​example` (MR-004) | Configuración | Documentar `SENTRY_TRACES_SAMPLE_RATE`/`SENTRY_PROFILES_SAMPLE_RATE` | Cesar Chávez | 0.2 h |
-| 10 | `backend/​package.​json`, `web/​package.​json`, `mobile/​medical-​app/​package.​json` (overrides, MR-005) | Dependencias | Forzar versiones parcheadas de `minimatch`, `glob`, `systeminformation`, `node-forge`, `follow-redirects`, `svgo`, `postcss-selector-parser` | Cesar Chávez | 3 h |
-| 11 | `ai-​services/​requirements-​lint.​txt` (MR-005) | Dependencias (Python) | Bump `pylint` 3.0.3 → 4.0.9 | Cesar Chávez | 0.3 h |
+| N° | Elemento a ser modificado | Capa de la arquitectura | Descripción de la modificación planificada | Responsable | Duración estimada | Trimestre 2027 |
+|---|---|---|---|---|---|---|
+| 1 | `backend/​src/​middleware/​institutional​Auth.​ts` (MR-004, prioridad 1) | Dependencias / Datos | Actualizar `mongoose` 8.18.0 → 9.x y ajustar sintaxis afectada en los modelos que este middleware consume | Cesar Chávez | — | Q1 (ene-feb) |
+| 2 | `backend/​package.​json`, `backend/​src/​models/​**` (MR-004) | Dependencias / Datos | Bump de `mongoose` + ajuste de breaking changes en los esquemas Mongoose | Cesar Chávez | 16 h | Q1 (ene-feb) |
+| 3 | `backend/​tests/​**` (MR-004) | Pruebas | Correr y corregir la suite de integración (~272 archivos) tras el bump de `mongoose` | Cesar Chávez | 8 h | Q1 (ene-feb) |
+| 4 | `backend/​src/​services/​wearable​Alert​Service.​ts`, nuevo worker de reintento (MR-002, prioridad 2) | Lógica de negocio / Infraestructura | Integrar `captureMessage` (ya prototipado) + cola de reintento Redis/BullMQ para alertas no persistidas | Cesar Chávez | 8 h | Q1 (feb-mar) |
+| 5 | `backend/​tests/​unit/​services/​wearable​Alert​Service.​test.​ts` (MR-002) | Pruebas | Casos de prueba sobre fallo de persistencia y reintento exitoso | Cesar Chávez | incluida en ítem 4 | Q1 (feb-mar) |
+| 6 | `backend/​src/​middleware/​institutional​Auth.​ts`, worker de reintento compartido (MR-001, prioridad 3) | Lógica de negocio / Infraestructura | Integrar `captureMessage` (ya prototipado) + reutilizar la cola de reintento del ítem 4 para el log de auditoría institucional | Cesar Chávez | 6 h | Q2 (abr-may) |
+| 7 | `backend/​tests/​unit/​middleware/​institutional​Auth.​test.​ts` (MR-001) | Pruebas | Casos de prueba sobre fallo de escritura del audit log y reintento | Cesar Chávez | incluida en ítem 6 | Q2 (abr-may) |
+| 8 | `docker-​compose.​vm.​yml` (MR-005, prioridad 4) | Infraestructura | Agregar 2 nodos secundarios de Redis y configuración de cluster | Cesar Chávez | 6 h | Q2-Q3 (jun-ago) |
+| 9 | `backend/​src/​config/​redis​Client.​ts` (MR-005) | Infraestructura | Cliente Redis con awareness de cluster (hash slots, reconexión) | Cesar Chávez | 6 h | Q2-Q3 (jun-ago) |
+| 10 | Pruebas de carga sobre caché/sesiones (MR-005) | Pruebas | Verificar reparto de carga y failover entre nodos | Cesar Chávez | 4 h | Q2-Q3 (jun-ago) |
+| 11 | `web/​package.​json`, `web/​vite.​config.​js` (nuevo) (MR-003, prioridad 4) | Build | Configurar Vite + plugin de React, retirar `react-scripts` | Cesar Chávez | 16 h | Q3-Q4 (set-nov) |
+| 12 | `web/​src/​**` (MR-003) | Presentación | Ajustar variables de entorno (`process.env` → `import.meta.env`) y referencias estáticas | Cesar Chávez | 24 h | Q3-Q4 (set-nov) |
+| 13 | `web/​cypress/​**`, `web/​src/​**/​__tests__` (MR-003) | Pruebas | Migrar la suite de `jest` a `vitest` | Cesar Chávez | 20 h | Q3-Q4 (set-nov) |
 
-#### Plantilla 9 — Registro de Pruebas sobre el Sistema Modificado
+#### Plantilla 9 — Plan de Pruebas sobre el Sistema a Modificar (ejecución proyectada en 2027)
 
 | ID MR | Tipo de prueba | Elemento a probar | Precondición | Datos de entrada | Resultados esperados | Resultados obtenidos |
 |---|---|---|---|---|---|---|
-| MR-001 | Funcional, Visual, Accesibilidad | `NavDropdown` en `/heatmap` | Usuario autenticado rol doctor/admin | Click en botón "Clínica"/"Analítica" | El menú se muestra sobre el header de la página y sus opciones son clickeables | OK — `web/​src/​components/​__tests__/​Navbar.​test.​js`, `Navbar.​enhanced.​test.​js`, `web/​src/​tests/​visual/​navbar.​visual.​test.​js`, `web/​src/​tests/​accessibility/​navbar.​accessibility.​test.​js` en verde |
-| MR-002 | Unitaria, Integración, Aceptación (E2E) | `POST /referrals/:id/accept`, `GET /referrals/pending/list`, `GET /referrals/overdue/list`, `POST /referrals/:id/complete`, `POST /referrals/:id/cancel` | 2 médicos con tokens válidos, un referido asignado al médico A | Médico B intenta aceptar/leer el referido de A; médico A completa/cancela con notas | 403 para médico B en accept y listados filtrados por médico; notas guardadas correctamente en `clinicalNotes` | OK — `backend/​tests/​integration/​referrals.​integration.​test.​ts`, `backend/​tests/​unit/​services/​referral​Service.​test.​ts`, `backend/​tests/​unit/​models/​Referral.​test.​ts`, `backend/​tests/​e2e/​referrals.​e2e.​test.​ts` en verde |
-| MR-003 | Funcional, Aceptación (E2E) | Página `/analytics` y sus gráficos (recharts) | React 19 instalado, usuario autenticado rol admin/doctor | Navegar a `/analytics` | Los gráficos renderizan sin la excepción `Cannot assign to read only property` | OK — `web/​cypress/​e2e/​analytics.​cy.​js` pasa sin errores de consola tras fijar `immer` 11.2.9 |
-| MR-004 | Verificación de configuración / observabilidad | Inicialización de Sentry (`initSentry`) | `SENTRY_ENABLED=true`, entorno ≠ producción, sin override explícito | Tráfico normal de consultas a MongoDB | `tracesSampleRate` efectivo ≤ 0.1 salvo override explícito | OK — `parseFloat(process.env.SENTRY_TRACES_SAMPLE_RATE \|\| '0.1')` en `backend/​src/​utils/​sentry.​ts` cae a 0.1 sin override |
-| MR-005 | Instalación / compilación (no funcional) | Instalación de dependencias en `backend`, `web`, `mobile/​medical-​app`, `ai-​services` | Lockfiles actualizados con los `overrides` | `npm ci` / `pip install` en los 4 proyectos | Instalación y build exitosos, 0 alertas remanentes en las dependencias cubiertas | OK — los 4 proyectos compilan/instalan correctamente (confirmado en el commit `044a783e`), 42 alertas resueltas |
+| MR-001 | Unitaria, Integración | `writeAuditLog()` en `institutionalAuth.ts` | `InstitutionalAuditLog.create()` falla de forma forzada | Request institucional válido con BD de auditoría caída | Se reporta a Sentry y el log se reescribe vía la cola de reintento sin perder el registro | Pendiente — se ejecutará junto con la implementación en 2027 |
+| MR-002 | Unitaria, Integración | `checkThresholdsAndAlert()` en `wearableAlertService.ts` | `AlertModel.create()` falla de forma forzada | Lectura de wearable que supera un umbral crítico | Se reporta a Sentry y la alerta se reescribe vía la cola de reintento hasta persistir y notificar | Pendiente — se ejecutará junto con la implementación en 2027 |
+| MR-003 | Instalación / compilación, Aceptación (E2E) | Build y suite E2E de `web` sobre Vite | `web` migrado a `vite.config.js`, suites convertidas a `vitest` | `npm run build`, `npx cypress run` | Build e instalación exitosos, 0 vulnerabilidades heredadas de `react-scripts`, suites E2E en verde | Pendiente — se ejecutará junto con la implementación en 2027 |
+| MR-004 | Regresión (Integración completa) | Suite de integración de `backend` (~272 archivos) tras bump de `mongoose` | `mongoose` actualizado a 9.x en rama de prueba | `npm run test:integration` | 0 fallas de regresión, `npm audit` sin las 2 CVE críticas previas | Pendiente — se ejecutará junto con la implementación en 2027 |
+| MR-005 | Carga / infraestructura | Redis Cluster (3 nodos) en `docker-​compose.​vm.​yml` | Cluster inicializado en entorno de prueba | Tráfico simulado de caché/sesiones con caída de un nodo | Failover automático sin pérdida de sesiones activas | Pendiente — se ejecutará junto con la implementación en 2027 |
 
 ### 4.9 Fase 4 — Aceptación y Revisión (Actividad 10)
 
-> **Adaptación metodológica.** La guía de laboratorio pide que dos grupos intercambien proyectos para validar el mantenimiento el uno al otro. El desarrollo técnico de RespiCare es individual (ver nota de autoría, sección I), por lo que no existe un segundo equipo de desarrollo con quien intercambiar el proyecto. Se adapta la actividad a una revisión por rol separado: el mismo mantenedor (Cesar Chávez), actuando explícitamente como "equipo revisor" independiente de su rol como "equipo desarrollador", re-ejecuta la evidencia de prueba de cada MR (Plantilla 9) y evalúa los cuatro criterios pedidos por la guía. Esta limitación se documenta aquí de forma explícita en vez de simularse como una validación cruzada real.
+> **Adaptación metodológica.** La guía de laboratorio pide que dos grupos intercambien proyectos para validar el mantenimiento el uno al otro. El desarrollo técnico de RespiCare es individual (ver nota de autoría, sección I), por lo que no existe un segundo equipo de desarrollo con quien intercambiar el proyecto. Se adapta la actividad a una revisión por rol separado: el mismo mantenedor (Cesar Chávez), actuando explícitamente como "equipo revisor" independiente de su rol como "equipo desarrollador", re-ejecutará la evidencia de prueba de cada MR (Plantilla 9) **una vez implementado cada MR en 2027** y evaluará los cuatro criterios pedidos por la guía. Esta limitación se documenta aquí de forma explícita en vez de simularse como una validación cruzada real.
 
-#### Plantilla 10 — Registro de Pruebas de Aprobación
+#### Plantilla 10 — Registro de Pruebas de Aprobación (a ejecutar tras cada implementación en 2027)
 
 | ID MR | Elemento a probar | Resultados esperados | Resultados obtenidos | Estado | Observaciones |
 |---|---|---|---|---|---|
-| MR-001 | `NavDropdown` en `/heatmap` | Menú clickeable sobre el header de la página | Confirmado — ver Plantilla 9 | Aprobado | Funcionamiento correcto, cumple el requerimiento, evidencia de prueba y documentación actualizadas |
-| MR-002 | Endpoints de `/referrals` (accept, pending/list, overdue/list, complete, cancel) | 403 para médico no autorizado; notas clínicas correctamente guardadas | Confirmado — ver Plantilla 9 | Aprobado | Cierra una vulnerabilidad de autorización sobre datos clínicos; evidencia en 4 suites de prueba |
-| MR-003 | Página `/analytics` | Gráficos renderizan sin crash en React 19 | Confirmado — ver Plantilla 9 | Aprobado | Evidencia en Cypress (`analytics.​cy.​js`) |
-| MR-004 | Inicialización de Sentry | `tracesSampleRate` ≤ 0.1 por defecto | Confirmado — ver Plantilla 9 | Aprobado | Cambio de configuración, sin regresión funcional |
-| MR-005 | Instalación de dependencias en los 4 proyectos | Build/instalación exitosos, 0 alertas remanentes | Confirmado — ver Plantilla 9 | Aprobado | Verificado en el propio commit (`044a783e`) |
+| MR-001 | `writeAuditLog()` en `institutionalAuth.ts` | Sentry + reintento evitan la pérdida de trazabilidad | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q2 2027 |
+| MR-002 | `checkThresholdsAndAlert()` en `wearableAlertService.ts` | Sentry + reintento evitan la pérdida de alertas clínicas | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q1 2027 |
+| MR-003 | Build y E2E de `web` sobre Vite | Build limpio, 0 vulnerabilidades heredadas de CRA | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q3-Q4 2027 |
+| MR-004 | Suite de integración tras bump de `mongoose` | 0 regresiones, CVE críticas resueltas | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q1 2027 |
+| MR-005 | Redis Cluster (3 nodos) | Failover automático sin pérdida de sesiones | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q2-Q3 2027 |
 
 ### 4.10 Fase 5 — Migración (Actividad 11)
 
@@ -354,7 +358,7 @@ En los cinco MR, la Opción 2 obtiene el total más bajo y coincide con la soluc
 | Bloque | Elemento | Tipo de soporte | Descripción | Observación |
 |---|---|---|---|---|
 | Elementos migrados | Instancia standalone `respicare-mongodb` | Paralelo | Se mantiene corriendo como respaldo de lectura durante la ventana de transición, sincronizada manualmente hasta confirmar estabilidad del replica set | Apagar solo tras un período sin incidentes |
-| Elementos no migrados | Redis (`respicare-redis`, caché/sesiones) | Sin cambios | No forma parte de esta migración | Candidato a Redis Cluster en una fase posterior del roadmap (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`, "Estrategias de Caching") |
+| Elementos no migrados | Redis (`respicare-redis`, caché/sesiones) | Migración planificada en este mismo plan | La instancia única de Redis se reemplaza por un Redis Cluster de 3 nodos bajo MR-005 (sección 4.6-4.8), con ejecución proyectada para Q2-Q3 2027 | Ver Plantilla 8, ítems 8-10 |
 
 ### 4.10bis Fase 6 — Retiro del Software (Actividad 12)
 
@@ -400,10 +404,10 @@ En los cinco MR, la Opción 2 obtiene el total más bajo y coincide con la soluc
 
 ### Conclusiones
 
-- **¿Qué aportó este plan a la mantenibilidad de RespiCare?** Evidenció que las cinco modificaciones reales analizadas ya siguen, de hecho, buenas prácticas de mantenimiento (corrección de causa raíz, overrides de dependencias en vez de reescrituras, cobertura de prueba por capa), y deja ese proceso formalizado y trazable para el resto del equipo.
-- **¿Qué dificultades surgieron al aplicar las fases?** La Fase 2 (análisis con ≥3 opciones) exigió reconstruir alternativas que no se evaluaron formalmente en el momento real del fix; y la Fase 4 (validación entre grupos) no pudo ejecutarse como un intercambio real por tratarse de un desarrollo individual, por lo que se adaptó a una revisión por rol separado (sección 4.9).
-- **¿Qué diferencias existieron entre los tipos de mantenimiento?** Los correctivos (MR-001, MR-002) partieron de una falla ya observada y reproducible; el adaptativo (MR-003) fue forzado por un cambio de versión mayor de una dependencia externa (React 19) fuera del control del equipo; el perfectivo (MR-004) no corrigió un error funcional sino un riesgo de saturación de observabilidad; el preventivo (MR-005) se originó en una alerta automatizada (Dependabot) antes de que la vulnerabilidad fuera explotada.
-- **Mejoras recomendadas para futuras intervenciones:** registrar los MR en una herramienta de seguimiento (en vez de solo el historial de Git) para no tener que reconstruir fechas/prioridades retroactivamente; y, al evaluar opciones de solución, documentar las alternativas descartadas en el propio Pull Request, no solo mentalmente, para que la Plantilla 4 no deba reconstruirse después.
+- **¿Qué aportó este plan a la mantenibilidad de RespiCare?** Convirtió cinco riesgos reales y hoy abiertos (dos fugas de trazabilidad, un toolchain en fin de vida, dos vulnerabilidades críticas de dependencias, un punto único de fallo en caché) en un plan de mantenimiento priorizado y con cronograma, en vez de esperar a que se manifiesten como incidentes.
+- **¿Qué dificultades surgieron al aplicar las fases?** La primera versión de este plan documentó mantenimiento ya ejecutado (commits ya mergeados), lo que el docente observó como un informe retrospectivo, no un plan; se corrigió seleccionando cinco problemas reales pero deliberadamente aún no resueltos, sustentados en `npm audit`, revisión de código y el roadmap de escalabilidad. La Fase 4 (validación entre grupos) tampoco pudo ejecutarse como un intercambio real por tratarse de un desarrollo individual, por lo que se adaptó a una revisión por rol separado a futuro (sección 4.9).
+- **¿Qué diferencias existieron entre los tipos de mantenimiento?** Los correctivos (MR-001, MR-002) corrigen fugas de trazabilidad ya detectadas en el código actual; el adaptativo (MR-003) responde al fin de vida de una herramienta externa (Create React App) fuera del control del equipo; el preventivo (MR-004) anticipa la explotación de 2 CVE críticas aún no materializadas; el perfectivo (MR-005) no corrige un error sino una limitación de disponibilidad ya anticipada en el roadmap.
+- **Mejoras recomendadas para futuras intervenciones:** registrar estos 5 MR en una herramienta de seguimiento de incidencias ANTES de iniciar su implementación en 2027, para que la ejecución quede trazada desde el día uno; y revisar trimestralmente `npm audit` en los 4 proyectos para detectar preventivos como MR-004 antes de que una vulnerabilidad crítica permanezca abierta por meses.
 
 ### Lista de verificación de entregables
 
@@ -416,9 +420,9 @@ En los cinco MR, la Opción 2 obtiene el total más bajo y coincide con la soluc
 | 5 | 5 solicitudes de modificación (2 correctivas, 1 adaptativa, 1 perfectiva, 1 preventiva) | Plantilla 1 | ✅ |
 | 6 | Análisis de las 5 solicitudes | Plantillas 2, 3, 4, 5 | ✅ |
 | 7 | Justificación de la mejor opción + aprobación + equipo | Plantillas 6, 7 | ✅ |
-| 8 | Componentes afectados por MR | Plantilla 8 | ✅ |
+| 8 | Componentes afectados por MR (cronograma proyectado 2027) | Plantilla 8 | ✅ |
 | 9 | Plan de pruebas por MR | Plantilla 9 | ✅ |
-| 10 | Validación del mantenimiento | Plantilla 10 | ✅ |
+| 10 | Validación del mantenimiento (a ejecutar en 2027) | Plantilla 10 | ✅ |
 | 11 | Plan de migración | Plantillas 11, 12, 13, 14, 15 | ✅ |
 | 12 | Plan de retiro + cronograma | Plantilla 16 | ✅ |
 | Final | Informe final con conclusiones | — | ✅ |
@@ -442,4 +446,4 @@ En los cinco MR, la Opción 2 obtiene el total más bajo y coincide con la soluc
 - ISO/IEC 14764:2006 — Software Engineering — Software Life Cycle Processes — Maintenance.
 - ISO/IEC 12207:2008 — Systems and Software Engineering — Software Life Cycle Processes.
 - IEEE Std 610.12-1990 — IEEE Standard Glossary of Software Engineering Terminology.
-- Commits del repositorio RespiCare (rama `fabian`): `7dadee1d`, `77e3af9c`, `05a1f99a`, `557d99aa`, `044a783e`.
+- Evidencia técnica del repositorio RespiCare (rama `fabian`) a la fecha de este plan (2026-12-11): salida de `npm audit` en `backend/` y `web/`; diagnóstico local sin mergear en `backend/src/middleware/institutionalAuth.ts` y `backend/src/services/wearableAlertService.ts`; roadmap de escalabilidad `docs/architecture/SCALABILITY_ARCHITECTURE.md`.

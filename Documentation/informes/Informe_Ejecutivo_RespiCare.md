@@ -6,7 +6,7 @@
 |:---|:---|
 | **Nombre del proyecto** | RespiCare — Sistema Web y Móvil para la Detección de Enfermedades Respiratorias en Tacna |
 | **Institución / Asignatura** | Universidad Privada de Tacna (EPIS) — Construcción de Software II |
-| **Docente** | Ing. Ricardo Valcárcel Alvarado |
+| **Docente** | Mag. Ricardo Eduardo Valcárcel Alvarado |
 | **Cliente / Organización de referencia** | Proyecto académico orientado al ámbito de salud pública de Tacna (DIRESA Tacna / MINSA como stakeholders institucionales de referencia para la interoperabilidad); sin despliegue productivo formal ante dichas entidades a la fecha |
 | **Responsables del proyecto** | Chávez Linares, Cesar Fabian y Paja de la Cruz, Piero — equipo de desarrollo |
 | **Fecha del informe** | 18 de septiembre de 2026 |
