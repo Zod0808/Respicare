@@ -27,7 +27,7 @@ title Arquitectura de Solucion - RespiCare (Ambiente de Produccion)
 cloud "Internet" as internet
 
 node "Vercel" as vercel {
-  component "Frontend Web\nReact 18 (SPA)" as web
+  component "Frontend Web\nReact 19 (SPA)" as web
 }
 
 cloud "Cloudflare Tunnel\n(*.trycloudflare.com)" as tunnel

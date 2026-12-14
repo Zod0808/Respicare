@@ -188,6 +188,7 @@ package "IA y Analítica" {
     delivered
     failed
     acknowledged
+    resolved
     expired
   }
 
@@ -198,6 +199,11 @@ package "IA y Analítica" {
     doctor_notification
     system
     emergency
+    consent
+    laboratory
+    referral
+    ai_analysis
+    health_authority
   }
 
   class Alert {
@@ -277,6 +283,123 @@ package "IA y Analítica" {
     +timestamp: Date
     +source: string
   }
+
+  class SymptomReport {
+    +id: string
+    +patientId: string
+    +district: string
+    +category: string
+    +overallSeverity: string
+    +suspectedDisease: string
+    +status: string
+  }
+  note right of SymptomReport
+    Reporte comunitario anónimo con
+    geolocalización por distrito.
+    Distinto de MedicalHistory.
+  end note
+}
+
+package "Comunicación y Contenido" {
+  class ChatConversation {
+    +id: string
+    +sessionId: string
+    +userId: string
+    +status: string
+    +lastActivityAt: Date
+  }
+
+  class ChatMessage {
+    +role: string
+    +content: string
+    +timestamp: Date
+  }
+
+  class EducationalContent {
+    +id: string
+    +title: string
+    +summary: string
+    +category: string
+    +isActive: boolean
+    +viewCount: number
+  }
+
+  class EducationalContentView {
+    +id: string
+    +userId: string
+    +contentId: string
+    +consultedAt: Date
+  }
+}
+
+package "Red de Salud" {
+  class HealthCenter {
+    +id: string
+    +name: string
+    +type: string
+    +district: string
+    +hasEmergencyServices: boolean
+    +hasRespiratoryCare: boolean
+  }
+}
+
+package "Cumplimiento e Interoperabilidad Institucional" {
+  class InformedConsent {
+    +id: string
+    +patientId: string
+    +doctorId: string
+    +consentType: string
+    +title: string
+    +status: string
+  }
+
+  class ElectronicSignature {
+    +signerId: string
+    +signerRole: string
+    +signatureMethod: string
+    +signedAt: Date
+  }
+
+  class InstitutionalApiClient {
+    +id: string
+    +name: string
+    +keyPrefix: string
+    +scopes: string[]
+    +isActive: boolean
+    +lastUsedAt: Date
+  }
+
+  class InstitutionalAuditLog {
+    +id: string
+    +clientId: string
+    +method: string
+    +path: string
+    +statusCode: number
+    +success: boolean
+    +createdAt: Date
+  }
+
+  class LabResult {
+    +id: string
+    +patientId: string
+    +testName: string
+    +category: string
+    +value: Mixed
+    +status: string
+    +flagged: boolean
+    +date: Date
+  }
+
+  class Referral {
+    +id: string
+    +patientId: string
+    +referringDoctorId: string
+    +referredToDoctorId: string
+    +referredToSpecialty: string
+    +referralType: string
+    +priority: string
+    +status: string
+  }
 }
 
 ' Composición / agregación de objetos embebidos
@@ -312,5 +435,23 @@ User "1" <-- "0..*" WearableData : patientId
 User "0..1" <-- "0..*" AutomaticReport : generatedBy
 User "0..1" <-- "0..*" MLExperiment : metadata.userId
 User "0..1" <-- "0..*" MLExperiment : metadata.patientId
+User "0..1" <-- "0..*" SymptomReport : patientId (opcional, anónimo)
+
+ChatConversation *-- "0..*" ChatMessage
+User "0..1" <-- "0..*" ChatConversation : userId (opcional, anónimo)
+
+User "0..1" <-- "0..*" EducationalContentView : userId
+EducationalContent "1" <-- "0..*" EducationalContentView : contentId
+
+InformedConsent *-- "0..*" ElectronicSignature
+User "1" <-- "0..*" InformedConsent : patientId
+User "1" <-- "0..*" InformedConsent : doctorId
+
+InstitutionalApiClient "0..1" <-- "0..*" InstitutionalAuditLog : clientId
+
+User "1" <-- "0..*" LabResult : patientId
+
+User "1" <-- "0..*" Referral : referringDoctorId
+User "0..1" <-- "0..*" Referral : referredToDoctorId
 
 @enduml

@@ -270,23 +270,34 @@ sequenceDiagram
 ```mermaid
 erDiagram
     USERS ||--o{ MEDICAL_HISTORY : "creates/owns"
-    USERS ||--o{ SYMPTOM_REPORTS : "submits"
-    USERS ||--o{ CHAT_CONVERSATIONS : "participates"
+    USERS |o--o{ SYMPTOM_REPORTS : "submits (opcional, anónimo)"
+    USERS |o--o{ CHAT_CONVERSATIONS : "participates (opcional, anónimo)"
     USERS ||--o{ AI_ANALYSES : "receives"
-    SYMPTOM_REPORTS ||--|| AI_ANALYSES : "has"
+    MEDICAL_HISTORY ||--o{ AI_ANALYSES : "generates"
     MEDICAL_HISTORY ||--o{ SYMPTOM_ITEMS : "contains"
-    CHAT_CONVERSATIONS ||--o{ CHAT_MESSAGES : "contains"
+    CHAT_CONVERSATIONS ||--o{ CHAT_MESSAGES : "embeds"
     USERS ||--o{ ALERTS : "receives/triggers"
     USERS ||--o{ AUTOMATIC_REPORTS : "generates (admin)"
     USERS ||--o{ EDUCATIONAL_CONTENT_VIEWS : "consults"
     EDUCATIONAL_CONTENT ||--o{ EDUCATIONAL_CONTENT_VIEWS : "is consulted via"
+    USERS ||--o{ APPOINTMENTS : "schedules"
+    USERS ||--o{ PRESCRIPTIONS : "issues/receives"
+    PRESCRIPTIONS ||--o{ PRESCRIPTION_MEDICATIONS : "contains"
+    USERS ||--o{ ML_EXPERIMENTS : "triggers (opcional)"
+    USERS ||--o{ WEARABLE_DATA : "generates"
+    USERS ||--o{ CONSENT_LOGS : "accepts"
+    USERS ||--o{ AUDIT_LOGS : "performs"
+    USERS ||--o{ INFORMED_CONSENTS : "signs (patient/doctor)"
+    USERS ||--o{ LAB_RESULTS : "owns"
+    USERS ||--o{ REFERRALS : "refers/is referred"
+    INSTITUTIONAL_API_CLIENTS ||--o{ INSTITUTIONAL_AUDIT_LOGS : "generates"
     
     USERS {
         ObjectId _id PK
         string name
         string email UK
         string password
-        string role "ADMIN, DOCTOR, PATIENT"
+        string role "patient, doctor, admin"
         string avatar
         boolean isActive
         date lastLogin
@@ -307,7 +318,7 @@ erDiagram
         array images
         string audioNotes
         boolean isOffline
-        string syncStatus "PENDING, SYNCED, ERROR"
+        string syncStatus "pending, synced, error"
         date date
         date createdAt
         date updatedAt
@@ -315,53 +326,62 @@ erDiagram
     
     SYMPTOM_REPORTS {
         ObjectId _id PK
-        ObjectId patientId FK
-        array symptoms "name, severity, duration"
-        string context
-        object metadata
-        string status "pending, completed, failed"
-        ObjectId analysisId FK
+        string patientId FK "opcional, anónimo"
+        object location "district (8 distritos de Tacna), coordinates{lat,lng}, address"
+        array symptoms "name, severity, duration{value, unit}"
+        string category "respiratory, fever, pain, digestive, fatigue, neurological"
+        string overallSeverity "low, medium, high"
+        string suspectedDisease "asma, neumonia, bronquitis, covid19, gripe, epoc, resfriado, unknown"
+        number temperature
+        number oxygenSaturation
+        boolean hasPreexistingConditions
+        object contactInfo "phone, email"
+        string status "pending, reviewed, urgent, resolved"
+        boolean medicalAttentionRequired
+        string reportedBy "patient, family, healthcare_worker, anonymous"
+        string source "web, mobile, phone, hospital"
+        boolean isAnonymous
+        date reportedAt
         date createdAt
         date updatedAt
     }
     
     AI_ANALYSES {
         ObjectId _id PK
-        ObjectId reportId FK
-        ObjectId patientId FK
-        string predictedDisease
-        number confidenceScore
-        array top3Predictions
-        object shapExplanation
-        array contributingFactors
-        string urgencyLevel "low, medium, high, critical"
-        number severityScore
-        array recommendations
-        array warningSigns
-        boolean followUpRequired
-        number processingTimeMs
-        date analyzedAt
+        string medicalHistoryId FK
+        string patientId FK
+        array symptoms "name, severity, duration"
+        array possibleDiagnoses "condition, probability, recommendations[]"
+        string urgency "low, medium, high, critical"
+        number confidence
+        object review "doctorId, doctorName, status (pending/approved/rejected/adjusted), signature, reviewedAt"
+        date timestamp
         date createdAt
+        date updatedAt
     }
     
     CHAT_CONVERSATIONS {
         ObjectId _id PK
-        ObjectId userId FK
-        string title
-        string status "active, completed, archived"
-        date lastMessageAt
+        string sessionId UK
+        string userId FK "opcional, anónimo"
+        array messages "ver CHAT_MESSAGES (subdocumento embebido)"
+        object userInfo "name, email, phone, age, gender"
+        object location "district, city, country"
+        object summary "totalMessages, detectedDiseases, detectedSymptoms, highestUrgency, averageConfidence"
+        string status "active, completed, abandoned"
+        boolean requiresFollowUp
+        date startedAt
+        date lastActivityAt
+        date completedAt
         date createdAt
         date updatedAt
     }
     
     CHAT_MESSAGES {
-        ObjectId _id PK
-        ObjectId conversationId FK
-        string role "user, assistant, system"
+        string role "user, bot"
         string content
-        object metadata
-        ObjectId analysisId FK
-        date createdAt
+        date timestamp
+        object metadata "urgencyLevel, confidence, detectedDiseases, detectedSymptoms, questionType"
     }
     
     SYMPTOM_ITEMS {
@@ -372,17 +392,9 @@ erDiagram
         string description
     }
     
-    ANALYTICS {
-        ObjectId _id PK
-        string type "daily, weekly, monthly"
-        date date
-        number totalReports
-        number byDisease
-        number bySeverity
-        object geographical
-        object trends
-        date createdAt
-    }
+    %% Nota: "Analytics" NO es una colección persistida. Las métricas se calculan
+    %% al vuelo (agregaciones) en analyticsService.ts sobre MEDICAL_HISTORY,
+    %% SYMPTOM_REPORTS y AI_ANALYSES; no existe un modelo Mongoose "Analytics".
 
     ALERTS {
         ObjectId _id PK
@@ -391,16 +403,17 @@ erDiagram
         string doctorId FK
         string title
         string message
-        string category "critical_symptom, medication_reminder, follow_up, doctor_notification, system, emergency, consent, laboratory, referral"
+        string category "critical_symptom, medication_reminder, follow_up, doctor_notification, system, emergency, consent, laboratory, referral, ai_analysis, health_authority"
         array channels "in_app, push, email, sms"
         string priority "low, medium, high, critical"
-        string status "pending, scheduled, sent, delivered, failed, acknowledged, expired"
+        string status "pending, scheduled, sent, delivered, failed, acknowledged, resolved, expired"
         object trigger "source, referenceId, metadata"
         object metadata
         array tags
         date scheduledAt
         date dispatchedAt
         date acknowledgedAt
+        date resolvedAt
         date expiresAt
         number retries
         number priorityWeight
@@ -460,6 +473,126 @@ erDiagram
         object location "GeoJSON Point [lng, lat], índice 2dsphere"
         date createdAt
         date updatedAt
+    }
+
+    APPOINTMENTS {
+        ObjectId _id PK
+        string patientId FK
+        string doctorId FK
+        string createdBy FK
+        date scheduledAt
+        number durationMinutes
+        string status "scheduled, completed, cancelled, rescheduled, no_show"
+        string reason
+        string notes
+    }
+
+    PRESCRIPTIONS {
+        ObjectId _id PK
+        string patientId FK
+        string doctorId FK
+        string createdBy FK
+        string diagnosis
+        string status "draft, pending_validation, active, completed, cancelled, rejected"
+        string validatedBy FK
+        date validatedAt
+    }
+
+    PRESCRIPTION_MEDICATIONS {
+        string name
+        string dosage
+        number frequencyPerDay
+        number durationDays
+        string instructions
+    }
+
+    ML_EXPERIMENTS {
+        ObjectId _id PK
+        string experimentId
+        string experimentType "rl_session, fl_round, automl_pipeline, prediction, training, evaluation"
+        string modelName
+        string status "pending, running, completed, failed, cancelled"
+    }
+
+    WEARABLE_DATA {
+        ObjectId _id PK
+        ObjectId patientId FK
+        number heartRate
+        number oxygenSaturation
+        number respiratoryRate
+        number steps
+        date timestamp
+        string source
+    }
+
+    CONSENT_LOGS {
+        ObjectId _id PK
+        string userId FK
+        string version
+        date timestamp
+        date revokedAt
+        string revokedReason
+    }
+
+    AUDIT_LOGS {
+        ObjectId _id PK
+        string userId FK
+        string method
+        string route
+        number statusCode
+        string ip
+        date createdAt
+    }
+
+    INFORMED_CONSENTS {
+        ObjectId _id PK
+        string patientId FK
+        string doctorId FK
+        string consentType
+        string title
+        string status "draft, pending_validation (firmas), active, completed, cancelled, rejected"
+    }
+
+    LAB_RESULTS {
+        ObjectId _id PK
+        string patientId FK
+        string testName
+        string category "hematology, biochemistry, microbiology, imaging, pulmonary, other"
+        object value "string o number"
+        string status
+        boolean flagged
+        date date
+    }
+
+    REFERRALS {
+        ObjectId _id PK
+        string patientId FK
+        string referringDoctorId FK
+        string referredToDoctorId FK
+        string referredToSpecialty
+        string referralType
+        string priority
+        string status
+        string reason
+    }
+
+    INSTITUTIONAL_API_CLIENTS {
+        ObjectId _id PK
+        string name
+        string keyPrefix
+        array scopes
+        boolean isActive
+        date lastUsedAt
+    }
+
+    INSTITUTIONAL_AUDIT_LOGS {
+        ObjectId _id PK
+        string clientId FK
+        string method
+        string path
+        number statusCode
+        boolean success
+        date createdAt
     }
 ```
 
@@ -639,8 +772,8 @@ sequenceDiagram
     AUTH->>AUTH: 6. Verificar password<br/>bcrypt.compare()
     
     alt Credenciales válidas
-        AUTH->>AUTH: 7. Generar JWT Access Token<br/>Exp: 15 min
-        AUTH->>AUTH: 8. Generar Refresh Token<br/>Exp: 7 días
+        AUTH->>AUTH: 7. Generar JWT Access Token<br/>Exp: 7 días
+        AUTH->>AUTH: 8. Generar Refresh Token<br/>Exp: 30 días
         AUTH->>R: 9. Guardar refresh token<br/>Key: refresh:userId
         AUTH->>DB: 10. Actualizar lastLogin
         
