@@ -66,6 +66,20 @@ Elaborar el Plan de Mantenimiento de Software del proyecto RespiCare, aplicando 
 | 4 | Molesta al usuario, sin afectar actividades esenciales |
 | 5 | Cualquier otro efecto |
 
+### Factores clave del mantenimiento
+
+La priorización Pigoski (tabla anterior) depende de cinco factores que, en el caso concreto de RespiCare, se pueden verificar directamente contra el repositorio en vez de asumirse en abstracto:
+
+| Factor | Qué mide | Evidencia en RespiCare |
+|---|---|---|
+| Calidad y cobertura de pruebas | Qué tan seguro es modificar el código sin introducir regresiones | 272 archivos de prueba (Jest/Pytest/Cypress) y CI que ejecuta la suite en cada PR; reduce el riesgo de las Fases 2-3, pero no sustituye la verificación manual de los MR-001 a MR-005 |
+| Deuda técnica y dependencias | Vulnerabilidades y versiones desactualizadas que generan mantenimiento correctivo/preventivo no planificado | Hallazgos reales de `npm audit` en `web/` (MR-003, `react-scripts`) y `backend/` (MR-004, `mongoose`/`mongodb`) |
+| Código ya escrito pero no integrado | Trabajo de mantenimiento iniciado y no cerrado, que aumenta el riesgo de divergencia entre ramas | `backend/src/middleware/institutionalAuth.ts` (MR-001) y `backend/src/services/wearableAlertService.ts` (MR-002), escritos localmente y aún sin mergear a la rama principal |
+| Documentación de arquitectura y roadmap | Qué tan predecible es la Fase de implementación (Actividad 5-9) frente a cambios de infraestructura ya anticipados | Roadmap de escalabilidad documentado en `docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`, que define los próximos pasos de mantenimiento adaptativo/perfectivo |
+| Disponibilidad y continuidad del mantenedor | Riesgo de que el conocimiento del sistema dependa de una sola persona (bus factor) | Rol único de Mantenedor en este plan (Piero Paja de la Cruz); mitigado parcialmente por la documentación de las Plantillas 2-7, que deja registro reproducible del análisis de cada MR |
+
+Estos factores no reemplazan la escala de prioridad Pigoski: la condicionan. Un MR con prioridad 2 pero baja cobertura de pruebas (p. ej. MR-003, ligado a `wearableAlertService.ts`) exige más tiempo de la Fase 2 (Análisis de modificaciones) que uno equivalente con cobertura completa, y así se refleja en el cronograma proyectado de la Plantilla 8.
+
 ### Metodología de este laboratorio
 
 Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan **no son ejemplos inventados ni mantenimiento ya ejecutado**: son problemas reales y reproducibles del sistema en producción a la fecha de elaboración de este plan (11 de diciembre de 2026), verificados directamente por el mantenedor, pero **cuya solución aún no se ha implementado** — el objetivo de este laboratorio es planificar el mantenimiento, no reportarlo. Cada MR se sustenta en evidencia técnica verificable: salida de `npm audit` en `backend/` y `web/`, código de diagnóstico ya escrito localmente pero sin mergear a la rama principal (`backend/src/middleware/institutionalAuth.ts`, `backend/src/services/wearableAlertService.ts`), y el roadmap de escalabilidad del propio proyecto (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`). Las Plantillas 4 y 5 presentan ≥3 opciones reales de solución para cada MR (Actividad 6 de la guía); ninguna opción se ha implementado todavía, y la columna "(recomendada)" indica la decisión de planificación tomada en este plan, no un hecho consumado. El cronograma (Plantilla 8) proyecta la ejecución de los 5 MR durante distintos trimestres de 2027, según su prioridad Pigoski. Esto es consistente con el tratamiento que este mismo plan ya daba a las Fases 5 y 6 (migración y retiro), documentadas como escenarios planificados y no ejecutados desde la primera versión.
