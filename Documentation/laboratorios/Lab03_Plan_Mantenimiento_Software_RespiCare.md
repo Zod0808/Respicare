@@ -23,6 +23,8 @@
 
 > **Nota de versión.** La primera versión de este plan documentó cinco modificaciones **ya ejecutadas** (commits ya mergeados en el repositorio), lo que el docente observó correctamente como un informe de mantenimiento ya realizado, no como un *plan*. Esta versión lo corrige: los cinco MR siguientes son problemas reales y verificables del sistema en producción, pero **deliberadamente no implementados todavía** — se planifica su análisis, diseño de solución y cronograma de ejecución proyectado para 2027, replicando el mismo tratamiento que este plan ya daba a las Fases 5 y 6 (migración y retiro), que desde el inicio se documentaron como escenarios planificados y no ejecutados.
 
+> **Nota de actualización (14 de diciembre de 2026).** El 12 de diciembre de 2026 —un día después de la fecha de elaboración de este plan— se integró en la rama principal el reporte a Sentry (`captureMessage`) descrito en la Opción 2 (recomendada) de MR-001 y MR-002 (commit `02821b1a`, "fix(backend): reportar a Sentry fallos silenciosos de auditoría y alertas de wearable"), adelantándose al cronograma proyectado (Plantilla 8: Q2 y Q1 de 2027, respectivamente). Esto cierra la pérdida silenciosa de trazabilidad de ambos MR: el fallo ya no queda solo en el log local, sino que se reporta a Sentry. La cola de reintento sobre Redis/BullMQ, también parte de la Opción 2, **no** se incluyó en ese commit y sigue pendiente, por lo que el estado de MR-001 y MR-002 se registra como **"Implementado parcialmente"** en las plantillas siguientes, no como "Implementado". MR-003, MR-004 y MR-005 no cambian de estado: siguen pendientes, planificados para 2027.
+
 ## II. Objetivo General
 
 Elaborar el Plan de Mantenimiento de Software del proyecto RespiCare, aplicando las seis fases del proceso de mantenimiento de ISO/IEC 14764 sobre solicitudes de modificación (MR) reales y **aún no resueltas**, identificadas mediante auditoría técnica del sistema en producción (`npm audit`, revisión de código, roadmap de escalabilidad del propio proyecto) y proyectadas para su implementación durante 2027, en vez de documentar mantenimiento ya ejecutado.
@@ -74,7 +76,7 @@ La priorización Pigoski (tabla anterior) depende de cinco factores que, en el c
 |---|---|---|
 | Calidad y cobertura de pruebas | Qué tan seguro es modificar el código sin introducir regresiones | 272 archivos de prueba (Jest/Pytest/Cypress) y CI que ejecuta la suite en cada PR; reduce el riesgo de las Fases 2-3, pero no sustituye la verificación manual de los MR-001 a MR-005 |
 | Deuda técnica y dependencias | Vulnerabilidades y versiones desactualizadas que generan mantenimiento correctivo/preventivo no planificado | Hallazgos reales de `npm audit` en `web/` (MR-003, `react-scripts`) y `backend/` (MR-004, `mongoose`/`mongodb`) |
-| Código ya escrito pero no integrado | Trabajo de mantenimiento iniciado y no cerrado, que aumenta el riesgo de divergencia entre ramas | `backend/src/middleware/institutionalAuth.ts` (MR-001) y `backend/src/services/wearableAlertService.ts` (MR-002), escritos localmente y aún sin mergear a la rama principal |
+| Código ya escrito pero no integrado del todo | Trabajo de mantenimiento iniciado y no cerrado, que aumenta el riesgo de divergencia entre ramas | `backend/src/middleware/institutionalAuth.ts` (MR-001) y `backend/src/services/wearableAlertService.ts` (MR-002): el reporte a Sentry ya se mergeó a la rama principal el 2026-12-12 (commit `02821b1a`); la cola de reintento sobre Redis/BullMQ, también parte de la Opción 2 recomendada, sigue sin integrarse |
 | Documentación de arquitectura y roadmap | Qué tan predecible es la Fase de implementación (Actividad 5-9) frente a cambios de infraestructura ya anticipados | Roadmap de escalabilidad documentado en `docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`, que define los próximos pasos de mantenimiento adaptativo/perfectivo |
 | Disponibilidad y continuidad del mantenedor | Riesgo de que el conocimiento del sistema dependa de una sola persona (bus factor) | Rol único de Mantenedor en este plan (Piero Paja de la Cruz); mitigado parcialmente por la documentación de las Plantillas 2-7, que deja registro reproducible del análisis de cada MR |
 
@@ -82,7 +84,7 @@ Estos factores no reemplazan la escala de prioridad Pigoski: la condicionan. Un 
 
 ### Metodología de este laboratorio
 
-Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan **no son ejemplos inventados ni mantenimiento ya ejecutado**: son problemas reales y reproducibles del sistema en producción a la fecha de elaboración de este plan (11 de diciembre de 2026), verificados directamente por el mantenedor, pero **cuya solución aún no se ha implementado** — el objetivo de este laboratorio es planificar el mantenimiento, no reportarlo. Cada MR se sustenta en evidencia técnica verificable: salida de `npm audit` en `backend/` y `web/`, código de diagnóstico ya escrito localmente pero sin mergear a la rama principal (`backend/src/middleware/institutionalAuth.ts`, `backend/src/services/wearableAlertService.ts`), y el roadmap de escalabilidad del propio proyecto (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`). Las Plantillas 4 y 5 presentan ≥3 opciones reales de solución para cada MR (Actividad 6 de la guía); ninguna opción se ha implementado todavía, y la columna "(recomendada)" indica la decisión de planificación tomada en este plan, no un hecho consumado. El cronograma (Plantilla 8) proyecta la ejecución de los 5 MR durante distintos trimestres de 2027, según su prioridad Pigoski. Esto es consistente con el tratamiento que este mismo plan ya daba a las Fases 5 y 6 (migración y retiro), documentadas como escenarios planificados y no ejecutados desde la primera versión.
+Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan **no son ejemplos inventados ni mantenimiento ya ejecutado en su totalidad**: son problemas reales y reproducibles del sistema en producción a la fecha de elaboración de este plan (11 de diciembre de 2026), verificados directamente por el mantenedor. Cada MR se sustenta en evidencia técnica verificable: salida de `npm audit` en `backend/` y `web/`, código de diagnóstico que en el caso de MR-001 y MR-002 ya se mergeó parcialmente a la rama principal el 2026-12-12 (commit `02821b1a`, `backend/src/middleware/institutionalAuth.ts`, `backend/src/services/wearableAlertService.ts`; ver nota de actualización, sección I), y el roadmap de escalabilidad del propio proyecto (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`). Las Plantillas 4 y 5 presentan ≥3 opciones reales de solución para cada MR (Actividad 6 de la guía); de las cinco, solo la Opción 2 de MR-001 y MR-002 se implementó, y solo parcialmente (reporte a Sentry; la cola de reintento sigue pendiente) — el resto de MR, y el resto de cada una de esas dos opciones, siguen sin implementarse, y la columna "(recomendada)" indica la decisión de planificación tomada en este plan, no un hecho consumado en los demás casos. El cronograma (Plantilla 8) proyecta la ejecución de los 5 MR durante distintos trimestres de 2027, según su prioridad Pigoski; MR-001 y MR-002 se adelantaron parcialmente a ese cronograma. Esto es consistente con el tratamiento que este mismo plan ya daba a las Fases 5 y 6 (migración y retiro), documentadas como escenarios planificados y no ejecutados desde la primera versión.
 
 ## IV. Plan de Mantenimiento de Software del Proyecto RespiCare
 
@@ -150,8 +152,8 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 | MR | Solicitante | Fecha recepción | Descripción del problema | Prioridad solicitante | Mantenedor | Prioridad final | Tipo de mantenimiento | Estado | Fecha análisis | Aprobado por |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MR-001 | Auditoría interna de código (revisión de observabilidad, ligada a `Especificacion_CP-013_Interoperabilidad_Institucional.docx`) | 2026-12-11 | El log de auditoría institucional (RF-013) falla silenciosamente: si `InstitutionalAuditLog.create()` lanza error, la respuesta ya fue enviada al cliente institucional (MINSA/DIRESA) y no queda rastro trazable de la operación | 3 | Cesar Chávez | 3 | Correctivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
-| MR-002 | Auditoría interna de código (revisión clínica, ligada a `Especificacion_CP-014_Wearables_Validacion_Clinica.docx`) | 2026-12-11 | Si `AlertModel.create()` falla al persistir una alerta de wearable (RF-009), la alerta nunca llega al centro de notificaciones del paciente/médico, aunque ya fue detectada en memoria | 2 | Cesar Chávez | 2 | Correctivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
+| MR-001 | Auditoría interna de código (revisión de observabilidad, ligada a `Especificacion_CP-013_Interoperabilidad_Institucional.docx`) | 2026-12-11 | El log de auditoría institucional (RF-013) falla silenciosamente: si `InstitutionalAuditLog.create()` lanza error, la respuesta ya fue enviada al cliente institucional (MINSA/DIRESA) y no queda rastro trazable de la operación | 3 | Cesar Chávez | 3 | Correctivo | Implementado parcialmente — 2026-12-12 (commit `02821b1a`); cola de reintento pendiente | 2026-12-11 | Cesar Chávez (plan) |
+| MR-002 | Auditoría interna de código (revisión clínica, ligada a `Especificacion_CP-014_Wearables_Validacion_Clinica.docx`) | 2026-12-11 | Si `AlertModel.create()` falla al persistir una alerta de wearable (RF-009), la alerta nunca llega al centro de notificaciones del paciente/médico, aunque ya fue detectada en memoria | 2 | Cesar Chávez | 2 | Correctivo | Implementado parcialmente — 2026-12-12 (commit `02821b1a`); cola de reintento pendiente | 2026-12-11 | Cesar Chávez (plan) |
 | MR-003 | DevOps / análisis de dependencias (`npm audit` en `web/`) | 2026-12-11 | `web` sigue sobre `react-scripts` 5.0.1 (Create React App, en fin de vida); 33 vulnerabilidades (31 moderadas, 2 altas) en la cadena de `webpack-dev-server`/`jest` ya no se pueden parchear sin romper el toolchain | 4 | Cesar Chávez | 4 | Adaptativo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
 | MR-004 | DevOps / análisis de dependencias (`npm audit` en `backend/`) | 2026-12-11 | El driver `mongodb` usado por `mongoose` 8.18.0 tiene 2 vulnerabilidades críticas (bypass de `ALLOWED_HOSTS` vía OIDC, redirección de tráfico vía SRV) que exigen una actualización mayor a `mongoose` 9.x | 1 | Cesar Chávez | 1 | Preventivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
 | MR-005 | Roadmap de escalabilidad del proyecto (`docs/​architecture/​SCALABILITY_​ARCHITECTURE.​md`) | 2026-12-11 | Redis corre como instancia única (`respicare-redis`), sin réplicas; es punto único de fallo para caché y sesiones, y el propio roadmap ya identifica Redis Cluster como siguiente paso de la estrategia de caching | 4 | Cesar Chávez | 4 | Perfectivo | Pendiente — planificado para 2027 | 2026-12-11 | Cesar Chávez (plan) |
@@ -162,8 +164,8 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 | ID MR | Fecha de recepción | Fecha de análisis | Estado del MR | Documentos/elementos que se planea modificar |
 |---|---|---|---|---|
-| MR-001 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `backend/​src/​middleware/​institutional​Auth.​ts`, nueva cola de reintento, `backend/​tests/​unit/​middleware/​institutional​Auth.​test.​ts` |
-| MR-002 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `backend/​src/​services/​wearable​Alert​Service.​ts`, nueva cola de reintento, `backend/​tests/​unit/​services/​wearable​Alert​Service.​test.​ts` |
+| MR-001 | 2026-12-11 | 2026-12-11 | Implementado parcialmente (2026-12-12) | `backend/​src/​middleware/​institutional​Auth.​ts` (reporte a Sentry, ya mergeado); nueva cola de reintento y `backend/​tests/​unit/​middleware/​institutional​Auth.​test.​ts` siguen pendientes |
+| MR-002 | 2026-12-11 | 2026-12-11 | Implementado parcialmente (2026-12-12) | `backend/​src/​services/​wearable​Alert​Service.​ts` (reporte a Sentry, ya mergeado); nueva cola de reintento y `backend/​tests/​unit/​services/​wearable​Alert​Service.​test.​ts` siguen pendientes |
 | MR-003 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `web/​package.​json`, `web/​vite.​config.​js` (nuevo), `web/​src/​**`, suites de prueba (`jest` → `vitest`) |
 | MR-004 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `backend/​package.​json`, `backend/​src/​models/​**`, `backend/​tests/​**` |
 | MR-005 | 2026-12-11 | 2026-12-11 | Pendiente de implementación | `docker-​compose.​vm.​yml`, `backend/​src/​config/​redis​Client.​ts` |
@@ -172,22 +174,22 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 | ID prueba | ID MR | Responsable | Objetivo | Resultado obtenido |
 |---|---|---|---|---|
-| PRB-001 | MR-001 | Cesar Chávez | Forzar un fallo de escritura en `InstitutionalAuditLog.create()` tras una sincronización institucional exitosa | Falla reproducida: el middleware ya respondió al cliente institucional; el `catch` solo deja un `logger.error` en Winston, sin alerta en el panel de observabilidad ni reintento |
-| PRB-002 | MR-002 | Cesar Chávez | Forzar un fallo de escritura en `AlertModel.create()` dentro de `checkThresholdsAndAlert()` con un umbral crítico superado | Falla reproducida: la alerta se devuelve en memoria (`triggered`) pero nunca se persiste ni llega al centro de notificaciones |
+| PRB-001 | MR-001 | Cesar Chávez | Forzar un fallo de escritura en `InstitutionalAuditLog.create()` tras una sincronización institucional exitosa | Falla reproducida: el middleware ya respondió al cliente institucional; el `catch` solo dejaba un `logger.error` en Winston, sin alerta en el panel de observabilidad ni reintento. Cerrado parcialmente el 2026-12-12: el `catch` ahora también reporta a Sentry; el reintento sigue sin implementarse |
+| PRB-002 | MR-002 | Cesar Chávez | Forzar un fallo de escritura en `AlertModel.create()` dentro de `checkThresholdsAndAlert()` con un umbral crítico superado | Falla reproducida: la alerta se devuelve en memoria (`triggered`) pero nunca se persiste ni llega al centro de notificaciones. Cerrado parcialmente el 2026-12-12: el `catch` ahora también reporta a Sentry; el reintento sigue sin implementarse |
 | PRB-003 | MR-003 | Cesar Chávez | Ejecutar `npm audit` en `web/` sobre la cadena de dependencias de `react-scripts` | 33 vulnerabilidades confirmadas (31 moderadas, 2 altas); fix disponible solo vía `npm audit fix --force`, cambio disruptivo sobre `react-scripts` |
 | PRB-004 | MR-004 | Cesar Chávez | Ejecutar `npm audit` en `backend/` sobre `mongoose`/`mongodb` | 3 vulnerabilidades confirmadas (2 críticas: SRV redirect, OIDC `ALLOWED_HOSTS` bypass); fix disponible solo vía upgrade mayor a `mongoose` 9.x |
 | PRB-005 | MR-005 | Cesar Chávez | Revisar la topología de Redis en `docker-​compose.​vm.​yml` y el roadmap de escalabilidad | Confirmado: un único contenedor `respicare-redis`, sin réplicas; el roadmap ya marca Redis Cluster como pendiente |
 
 #### Plantilla 4 — Registro de Opciones
 
-> Las columnas Extensión/Impacto/Riesgo se describen cualitativamente aquí y se puntúan 1 (más favorable) a 5 (menos favorable) en la matriz comparativa de la sección 4.7 (Actividad 7). Ninguna opción se ha implementado todavía; "(recomendada)" es la decisión de planificación de este plan, a ejecutar en 2027.
+> Las columnas Extensión/Impacto/Riesgo se describen cualitativamente aquí y se puntúan 1 (más favorable) a 5 (menos favorable) en la matriz comparativa de la sección 4.7 (Actividad 7). Ninguna opción se ha implementado todavía, salvo la mitad de la Opción 2 de MR-001 y MR-002 (reporte a Sentry, mergeado el 2026-12-12); "(recomendada)" es la decisión de planificación de este plan, a ejecutar en 2027.
 
 **MR-001 — Requerimiento de la organización:** no perder trazabilidad auditable de las operaciones institucionales, sin introducir latencia perceptible en la API de interoperabilidad.
 
 | ID Opción | Descripción | Extensión | Impacto | Riesgos |
 |---|---|---|---|---|
 | 1 | No actuar: mantener solo el `logger.error` en Winston que existe hoy | Nula | Bajo esfuerzo, pero mantiene la brecha de trazabilidad regulatoria frente a MINSA/DIRESA | Alto (auditoría sin evidencia) |
-| 2 (recomendada) | Reportar el fallo a Sentry en el `catch` (diagnóstico ya prototipado localmente, sin mergear) + cola de reintento simple sobre Redis para reescribir el log fallido | Baja (un middleware + un worker) | Bajo: corrige la causa raíz sin rediseñar el flujo institucional | Bajo |
+| 2 (recomendada — implementada parcialmente el 2026-12-12) | Reportar el fallo a Sentry en el `catch` (mergeado el 2026-12-12, commit `02821b1a`) + cola de reintento simple sobre Redis para reescribir el log fallido (pendiente) | Baja (un middleware + un worker) | Bajo: corrige la causa raíz sin rediseñar el flujo institucional | Bajo |
 | 3 | Reescribir el middleware para que el audit log sea síncrono y bloqueante antes de responder al cliente institucional | Media | Alto: riesgo de timeouts en la API institucional por acoplar la respuesta a la escritura del log | Alto |
 
 **MR-002 — Requerimiento de la organización:** garantizar que ninguna alerta clínica detectada se pierda por un fallo de persistencia, sin rediseñar el pipeline de alertas completo.
@@ -195,7 +197,7 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 | ID Opción | Descripción | Extensión | Impacto | Riesgos |
 |---|---|---|---|---|
 | 1 | No actuar: mantener solo el `logger.error` que existe hoy | Nula | Bajo esfuerzo, pero deja alertas clínicas sin notificación ante un fallo transitorio de BD | Alto (riesgo clínico) |
-| 2 (recomendada) | Reportar el fallo a Sentry en el `catch` (diagnóstico ya prototipado localmente, sin mergear) + cola de reintento con Redis/BullMQ para reescribir la alerta no persistida | Baja (un servicio + un worker) | Bajo: corrige la causa raíz con el mismo mecanismo de reintento planificado para MR-001 | Bajo |
+| 2 (recomendada — implementada parcialmente el 2026-12-12) | Reportar el fallo a Sentry en el `catch` (mergeado el 2026-12-12, commit `02821b1a`) + cola de reintento con Redis/BullMQ para reescribir la alerta no persistida (pendiente) | Baja (un servicio + un worker) | Bajo: corrige la causa raíz con el mismo mecanismo de reintento planificado para MR-001 | Bajo |
 | 3 | Mover todo el pipeline de alertas a un bus de mensajería (RabbitMQ, ya contemplado en el roadmap de microservicios) | Alta (adelanta trabajo de Fase 6) | Alto, pero desproporcionado para resolver un fallo puntual de persistencia | Alto |
 
 **MR-003 — Requerimiento de la organización:** eliminar la dependencia de un toolchain en fin de vida sin detener el desarrollo de `web` durante la migración.
@@ -224,15 +226,15 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 
 #### Plantilla 5 — Registro de Asignación de Recursos
 
-*(Costo estimado a una tarifa interna referencial de S/ 25/hora-persona; horas proyectadas para 2027, aún no ejecutadas.)*
+*(Costo estimado a una tarifa interna referencial de S/ 25/hora-persona; horas proyectadas para 2027, aún no ejecutadas, salvo la porción de Sentry de MR-001/MR-002 ya mergeada el 2026-12-12.)*
 
 | ID MR | ID Opción | N° Personas | N° Horas | Costo | Observación |
 |---|---|---|---|---|---|
 | MR-001 | 1 | 1 | 0 | S/ 0 | Mantiene la brecha de trazabilidad |
-| MR-001 | 2 | 1 | 6 | S/ 150 | Opción recomendada |
+| MR-001 | 2 | 1 | 6 | S/ 150 | Opción recomendada — porción Sentry implementada el 2026-12-12; reintento pendiente |
 | MR-001 | 3 | 1 | 12 | S/ 300 | Riesgo de latencia en la API institucional |
 | MR-002 | 1 | 1 | 0 | S/ 0 | Riesgo clínico de alertas no notificadas |
-| MR-002 | 2 | 1 | 8 | S/ 200 | Opción recomendada |
+| MR-002 | 2 | 1 | 8 | S/ 200 | Opción recomendada — porción Sentry implementada el 2026-12-12; reintento pendiente |
 | MR-002 | 3 | 1 | 40 | S/ 1000 | Adelanta trabajo de Fase 6, fuera de la urgencia del MR |
 | MR-003 | 1 | 1 | 3 | S/ 75 | Recurrente; la brecha vuelve a crecer |
 | MR-003 | 2 | 1 | 60 | S/ 1500 | Opción recomendada |
@@ -266,14 +268,14 @@ Las cinco solicitudes de modificación (MR-001 a MR-005) analizadas en este plan
 | MR-005 | **2** | 2 | 1 | 2 | **5** |
 | MR-005 | 3 | 2 | 2 | 2 | 6 |
 
-En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige la causa raíz identificada en la Plantilla 3 con el menor costo y riesgo razonables. Es la opción recomendada por este plan **para ejecutarse en 2027**; ninguna se ha implementado a la fecha de este documento.
+En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige la causa raíz identificada en la Plantilla 3 con el menor costo y riesgo razonables. Es la opción recomendada por este plan **para ejecutarse en 2027**; a la fecha de esta actualización (14 de diciembre de 2026), solo la mitad de la Opción 2 de MR-001 y MR-002 se implementó (reporte a Sentry, el 2026-12-12) — el resto, incluida esa misma cola de reintento, sigue sin implementarse.
 
 #### Plantilla 6 — Registro del Análisis de la Solicitud de Modificación
 
 | ID MR | Descripción de la solución planificada | Estado del MR | Motivo del rechazo | Responsable del análisis |
 |---|---|---|---|---|
-| MR-001 | Reporte a Sentry + cola de reintento sobre Redis para el log de auditoría institucional | Aprobado para implementación en 2027 | — | Cesar Chávez |
-| MR-002 | Reporte a Sentry + cola de reintento sobre Redis/BullMQ para la alerta de wearable no persistida | Aprobado para implementación en 2027 | — | Cesar Chávez |
+| MR-001 | Reporte a Sentry + cola de reintento sobre Redis para el log de auditoría institucional | Implementado parcialmente (reporte a Sentry, 2026-12-12); cola de reintento aprobada para implementación en 2027 | — | Cesar Chávez |
+| MR-002 | Reporte a Sentry + cola de reintento sobre Redis/BullMQ para la alerta de wearable no persistida | Implementado parcialmente (reporte a Sentry, 2026-12-12); cola de reintento aprobada para implementación en 2027 | — | Cesar Chávez |
 | MR-003 | Migración incremental de `web` de Create React App a Vite + Vitest | Aprobado para implementación en 2027 | — | Cesar Chávez |
 | MR-004 | Actualización de `mongoose` 8.x → 9.x con regresión completa de la suite de integración | Aprobado para implementación en 2027 | — | Cesar Chávez |
 | MR-005 | Redis Cluster de 3 nodos para caché y sesiones | Aprobado para implementación en 2027 | — | Cesar Chávez |
@@ -282,7 +284,7 @@ En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige l
 
 | Detalle del mantenimiento | Nombre y apellido | Rol | Observación |
 |---|---|---|---|
-| Implementación planificada de las 5 correcciones (MR-001 a MR-005) durante 2027 | Cesar Fabian Chávez Linares | Mantenedor / Desarrollador Full-Stack | Trabajo aún no iniciado; cronograma de ejecución en la Plantilla 8 |
+| Implementación planificada de las 5 correcciones (MR-001 a MR-005) durante 2027 | Cesar Fabian Chávez Linares | Mantenedor / Desarrollador Full-Stack | MR-001 y MR-002 iniciaron de forma adelantada (reporte a Sentry mergeado el 2026-12-12); MR-003 a MR-005, y la cola de reintento de MR-001/MR-002, siguen sin iniciar; cronograma de ejecución en la Plantilla 8 |
 | Documentación del plan de mantenimiento | Piero Alexander Paja de la Cruz (2020067576) | Apoyo documental | No participa en la implementación técnica; su rol en el equipo es exclusivamente documental, por acuerdo registrado en `Documentation/​actas/​Acta_​Reunion_​4.​docx` |
 
 ### 4.8 Fase 3 — Implementación de la Modificación (Actividades 8-9)
@@ -294,10 +296,10 @@ En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige l
 | 1 | `backend/​src/​middleware/​institutional​Auth.​ts` (MR-004, prioridad 1) | Dependencias / Datos | Actualizar `mongoose` 8.18.0 → 9.x y ajustar sintaxis afectada en los modelos que este middleware consume | Cesar Chávez | — | Q1 (ene-feb) |
 | 2 | `backend/​package.​json`, `backend/​src/​models/​**` (MR-004) | Dependencias / Datos | Bump de `mongoose` + ajuste de breaking changes en los esquemas Mongoose | Cesar Chávez | 16 h | Q1 (ene-feb) |
 | 3 | `backend/​tests/​**` (MR-004) | Pruebas | Correr y corregir la suite de integración (~272 archivos) tras el bump de `mongoose` | Cesar Chávez | 8 h | Q1 (ene-feb) |
-| 4 | `backend/​src/​services/​wearable​Alert​Service.​ts`, nuevo worker de reintento (MR-002, prioridad 2) | Lógica de negocio / Infraestructura | Integrar `captureMessage` (ya prototipado) + cola de reintento Redis/BullMQ para alertas no persistidas | Cesar Chávez | 8 h | Q1 (feb-mar) |
-| 5 | `backend/​tests/​unit/​services/​wearable​Alert​Service.​test.​ts` (MR-002) | Pruebas | Casos de prueba sobre fallo de persistencia y reintento exitoso | Cesar Chávez | incluida en ítem 4 | Q1 (feb-mar) |
-| 6 | `backend/​src/​middleware/​institutional​Auth.​ts`, worker de reintento compartido (MR-001, prioridad 3) | Lógica de negocio / Infraestructura | Integrar `captureMessage` (ya prototipado) + reutilizar la cola de reintento del ítem 4 para el log de auditoría institucional | Cesar Chávez | 6 h | Q2 (abr-may) |
-| 7 | `backend/​tests/​unit/​middleware/​institutional​Auth.​test.​ts` (MR-001) | Pruebas | Casos de prueba sobre fallo de escritura del audit log y reintento | Cesar Chávez | incluida en ítem 6 | Q2 (abr-may) |
+| 4 | `backend/​src/​services/​wearable​Alert​Service.​ts`, nuevo worker de reintento (MR-002, prioridad 2) | Lógica de negocio / Infraestructura | `captureMessage` **ya integrado** el 2026-12-12 (commit `02821b1a`), adelantado a este cronograma; falta integrar la cola de reintento Redis/BullMQ para alertas no persistidas | Cesar Chávez | 8 h (porción Sentry ya ejecutada) | Q1 (feb-mar) |
+| 5 | `backend/​tests/​unit/​services/​wearable​Alert​Service.​test.​ts` (MR-002) | Pruebas | Casos de prueba sobre fallo de persistencia y reintento exitoso (pendiente; el commit del 2026-12-12 no agregó pruebas nuevas) | Cesar Chávez | incluida en ítem 4 | Q1 (feb-mar) |
+| 6 | `backend/​src/​middleware/​institutional​Auth.​ts`, worker de reintento compartido (MR-001, prioridad 3) | Lógica de negocio / Infraestructura | `captureMessage` **ya integrado** el 2026-12-12 (commit `02821b1a`), adelantado a este cronograma; falta reutilizar la cola de reintento del ítem 4 para el log de auditoría institucional | Cesar Chávez | 6 h (porción Sentry ya ejecutada) | Q2 (abr-may) |
+| 7 | `backend/​tests/​unit/​middleware/​institutional​Auth.​test.​ts` (MR-001) | Pruebas | Casos de prueba sobre fallo de escritura del audit log y reintento (pendiente; el commit del 2026-12-12 no agregó pruebas nuevas) | Cesar Chávez | incluida en ítem 6 | Q2 (abr-may) |
 | 8 | `docker-​compose.​vm.​yml` (MR-005, prioridad 4) | Infraestructura | Agregar 2 nodos secundarios de Redis y configuración de cluster | Cesar Chávez | 6 h | Q2-Q3 (jun-ago) |
 | 9 | `backend/​src/​config/​redis​Client.​ts` (MR-005) | Infraestructura | Cliente Redis con awareness de cluster (hash slots, reconexión) | Cesar Chávez | 6 h | Q2-Q3 (jun-ago) |
 | 10 | Pruebas de carga sobre caché/sesiones (MR-005) | Pruebas | Verificar reparto de carga y failover entre nodos | Cesar Chávez | 4 h | Q2-Q3 (jun-ago) |
@@ -309,8 +311,8 @@ En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige l
 
 | ID MR | Tipo de prueba | Elemento a probar | Precondición | Datos de entrada | Resultados esperados | Resultados obtenidos |
 |---|---|---|---|---|---|---|
-| MR-001 | Unitaria, Integración | `writeAuditLog()` en `institutionalAuth.ts` | `InstitutionalAuditLog.create()` falla de forma forzada | Request institucional válido con BD de auditoría caída | Se reporta a Sentry y el log se reescribe vía la cola de reintento sin perder el registro | Pendiente — se ejecutará junto con la implementación en 2027 |
-| MR-002 | Unitaria, Integración | `checkThresholdsAndAlert()` en `wearableAlertService.ts` | `AlertModel.create()` falla de forma forzada | Lectura de wearable que supera un umbral crítico | Se reporta a Sentry y la alerta se reescribe vía la cola de reintento hasta persistir y notificar | Pendiente — se ejecutará junto con la implementación en 2027 |
+| MR-001 | Unitaria, Integración | `writeAuditLog()` en `institutionalAuth.ts` | `InstitutionalAuditLog.create()` falla de forma forzada | Request institucional válido con BD de auditoría caída | Se reporta a Sentry y el log se reescribe vía la cola de reintento sin perder el registro | Parcial — verificado en producción el 2026-12-12 que el fallo ya se reporta a Sentry; la reescritura vía cola de reintento no se ha probado porque esa cola aún no se implementa |
+| MR-002 | Unitaria, Integración | `checkThresholdsAndAlert()` en `wearableAlertService.ts` | `AlertModel.create()` falla de forma forzada | Lectura de wearable que supera un umbral crítico | Se reporta a Sentry y la alerta se reescribe vía la cola de reintento hasta persistir y notificar | Parcial — verificado en producción el 2026-12-12 que el fallo ya se reporta a Sentry; la reescritura vía cola de reintento no se ha probado porque esa cola aún no se implementa |
 | MR-003 | Instalación / compilación, Aceptación (E2E) | Build y suite E2E de `web` sobre Vite | `web` migrado a `vite.config.js`, suites convertidas a `vitest` | `npm run build`, `npx cypress run` | Build e instalación exitosos, 0 vulnerabilidades heredadas de `react-scripts`, suites E2E en verde | Pendiente — se ejecutará junto con la implementación en 2027 |
 | MR-004 | Regresión (Integración completa) | Suite de integración de `backend` (~272 archivos) tras bump de `mongoose` | `mongoose` actualizado a 9.x en rama de prueba | `npm run test:integration` | 0 fallas de regresión, `npm audit` sin las 2 CVE críticas previas | Pendiente — se ejecutará junto con la implementación en 2027 |
 | MR-005 | Carga / infraestructura | Redis Cluster (3 nodos) en `docker-​compose.​vm.​yml` | Cluster inicializado en entorno de prueba | Tráfico simulado de caché/sesiones con caída de un nodo | Failover automático sin pérdida de sesiones activas | Pendiente — se ejecutará junto con la implementación en 2027 |
@@ -323,8 +325,8 @@ En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige l
 
 | ID MR | Elemento a probar | Resultados esperados | Resultados obtenidos | Estado | Observaciones |
 |---|---|---|---|---|---|
-| MR-001 | `writeAuditLog()` en `institutionalAuth.ts` | Sentry + reintento evitan la pérdida de trazabilidad | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q2 2027 |
-| MR-002 | `checkThresholdsAndAlert()` en `wearableAlertService.ts` | Sentry + reintento evitan la pérdida de alertas clínicas | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q1 2027 |
+| MR-001 | `writeAuditLog()` en `institutionalAuth.ts` | Sentry + reintento evitan la pérdida de trazabilidad | Sentry ya reporta el fallo en producción desde el 2026-12-12; el reintento no aplica aún | Implementado parcialmente | Porción Sentry adelantada respecto a la Q2 2027 proyectada; el reintento se ejecutará junto con su implementación |
+| MR-002 | `checkThresholdsAndAlert()` en `wearableAlertService.ts` | Sentry + reintento evitan la pérdida de alertas clínicas | Sentry ya reporta el fallo en producción desde el 2026-12-12; el reintento no aplica aún | Implementado parcialmente | Porción Sentry adelantada respecto a la Q1 2027 proyectada; el reintento se ejecutará junto con su implementación |
 | MR-003 | Build y E2E de `web` sobre Vite | Build limpio, 0 vulnerabilidades heredadas de CRA | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q3-Q4 2027 |
 | MR-004 | Suite de integración tras bump de `mongoose` | 0 regresiones, CVE críticas resueltas | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q1 2027 |
 | MR-005 | Redis Cluster (3 nodos) | Failover automático sin pérdida de sesiones | No aplica aún | Pendiente | Se ejecutará tras la implementación proyectada en Q2-Q3 2027 |
@@ -418,7 +420,7 @@ En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige l
 
 ### Conclusiones
 
-- **¿Qué aportó este plan a la mantenibilidad de RespiCare?** Convirtió cinco riesgos reales y hoy abiertos (dos fugas de trazabilidad, un toolchain en fin de vida, dos vulnerabilidades críticas de dependencias, un punto único de fallo en caché) en un plan de mantenimiento priorizado y con cronograma, en vez de esperar a que se manifiesten como incidentes.
+- **¿Qué aportó este plan a la mantenibilidad de RespiCare?** Convirtió cinco riesgos reales (dos fugas de trazabilidad, un toolchain en fin de vida, dos vulnerabilidades críticas de dependencias, un punto único de fallo en caché) en un plan de mantenimiento priorizado y con cronograma, en vez de esperar a que se manifiesten como incidentes. De las dos fugas de trazabilidad, la porción de observabilidad (reporte a Sentry) ya se cerró el 2026-12-12, de forma adelantada al cronograma proyectado; las otras tres siguen abiertas, igual que la cola de reintento de las dos primeras.
 - **¿Qué dificultades surgieron al aplicar las fases?** La primera versión de este plan documentó mantenimiento ya ejecutado (commits ya mergeados), lo que el docente observó como un informe retrospectivo, no un plan; se corrigió seleccionando cinco problemas reales pero deliberadamente aún no resueltos, sustentados en `npm audit`, revisión de código y el roadmap de escalabilidad. La Fase 4 (validación entre grupos) tampoco pudo ejecutarse como un intercambio real por tratarse de un desarrollo individual, por lo que se adaptó a una revisión por rol separado a futuro (sección 4.9).
 - **¿Qué diferencias existieron entre los tipos de mantenimiento?** Los correctivos (MR-001, MR-002) corrigen fugas de trazabilidad ya detectadas en el código actual; el adaptativo (MR-003) responde al fin de vida de una herramienta externa (Create React App) fuera del control del equipo; el preventivo (MR-004) anticipa la explotación de 2 CVE críticas aún no materializadas; el perfectivo (MR-005) no corrige un error sino una limitación de disponibilidad ya anticipada en el roadmap.
 - **Mejoras recomendadas para futuras intervenciones:** registrar estos 5 MR en una herramienta de seguimiento de incidencias ANTES de iniciar su implementación en 2027, para que la ejecución quede trazada desde el día uno; y revisar trimestralmente `npm audit` en los 4 proyectos para detectar preventivos como MR-004 antes de que una vulnerabilidad crítica permanezca abierta por meses.
@@ -460,4 +462,4 @@ En los cinco MR, la Opción 2 obtiene el total más bajo: en cada caso corrige l
 - ISO/IEC 14764:2006 — Software Engineering — Software Life Cycle Processes — Maintenance.
 - ISO/IEC 12207:2008 — Systems and Software Engineering — Software Life Cycle Processes.
 - IEEE Std 610.12-1990 — IEEE Standard Glossary of Software Engineering Terminology.
-- Evidencia técnica del repositorio RespiCare (rama `fabian`) a la fecha de este plan (2026-12-11): salida de `npm audit` en `backend/` y `web/`; diagnóstico local sin mergear en `backend/src/middleware/institutionalAuth.ts` y `backend/src/services/wearableAlertService.ts`; roadmap de escalabilidad `docs/architecture/SCALABILITY_ARCHITECTURE.md`.
+- Evidencia técnica del repositorio RespiCare (rama `fabian`) a la fecha de este plan (2026-12-11): salida de `npm audit` en `backend/` y `web/`; diagnóstico de código en `backend/src/middleware/institutionalAuth.ts` y `backend/src/services/wearableAlertService.ts` (el reporte a Sentry se mergeó a `fabian` el 2026-12-12, commit `02821b1a`; la cola de reintento sigue sin mergear); roadmap de escalabilidad `docs/architecture/SCALABILITY_ARCHITECTURE.md`.
