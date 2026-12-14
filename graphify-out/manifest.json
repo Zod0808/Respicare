@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "ai-services/ml_models/hybrid_system.py": {
-    "mtime": 1789241694.013977,
-    "ast_hash": "181291fdec021fa8f4ae0239db2e8fb1",
+    "mtime": 1796871694.4168835,
+    "ast_hash": "2e40f2b3c3beaf4ba5a93f10db94b1fd",
     "semantic_hash": ""
   },
   "ai-services/ml_models/image_classifier.py": {
@@ -497,11 +497,6 @@
   "ai-services/ml_models/neural_network_wrapper.py": {
     "mtime": 1794175454.347032,
     "ast_hash": "51f84eaf9ad59da09cb523a439e1ad55",
-    "semantic_hash": ""
-  },
-  "ai-services/ml_models/nlp_advanced.py": {
-    "mtime": 1794175454.3472292,
-    "ast_hash": "dfe33b2de771b60e591e844155184945",
     "semantic_hash": ""
   },
   "ai-services/ml_models/prediction_monitor.py": {
@@ -575,8 +570,8 @@
     "semantic_hash": ""
   },
   "ai-services/models/model_manager.py": {
-    "mtime": 1794175454.3492696,
-    "ast_hash": "8ddd664aff99baae3b8b57d2e9458d61",
+    "mtime": 1797038684.205371,
+    "ast_hash": "cf420bfeab4e2b7120afffb7534118f3",
     "semantic_hash": ""
   },
   "ai-services/observability/otel_setup.py": {
@@ -1135,8 +1130,8 @@
     "semantic_hash": ""
   },
   "ai-services/tests/ml_models/test_rl_reminder_optimizer.py": {
-    "mtime": 1785621303.5223138,
-    "ast_hash": "24c36277802f5a4440becece88b05185",
+    "mtime": 1796868929.7854922,
+    "ast_hash": "42a5e81803f552c8493b479bf51d9a14",
     "semantic_hash": ""
   },
   "ai-services/tests/ml_models/test_xgboost_model.py": {
@@ -1360,8 +1355,8 @@
     "semantic_hash": ""
   },
   "backend/package.json": {
-    "mtime": 1795212612.1694942,
-    "ast_hash": "2c73b13157de0d725fcc469e92d24afa",
+    "mtime": 1796665076.2415533,
+    "ast_hash": "cef0026394ad0057030dcf4eca542914",
     "semantic_hash": ""
   },
   "backend/railway.json": {
@@ -1830,8 +1825,8 @@
     "semantic_hash": ""
   },
   "backend/src/middleware/institutionalAuth.ts": {
-    "mtime": 1790989920.3348777,
-    "ast_hash": "eee390e5d0b1abf511eb54ecfd725b90",
+    "mtime": 1797028476.9560452,
+    "ast_hash": "d91a0d3bde39253b5174e726aa684b03",
     "semantic_hash": ""
   },
   "backend/src/middleware/rateLimiter.ts": {
@@ -1880,8 +1875,8 @@
     "semantic_hash": ""
   },
   "backend/src/models/ChatConversation.js": {
-    "mtime": 1794175454.2950447,
-    "ast_hash": "4fab4e3a4c9b3e3a8826d35859b21dd7",
+    "mtime": 1797002407.5983446,
+    "ast_hash": "452ace8ba8f1fc2fa1beaea182632a64",
     "semantic_hash": ""
   },
   "backend/src/models/ConsentLog.ts": {
@@ -2465,8 +2460,8 @@
     "semantic_hash": ""
   },
   "backend/src/services/wearableAlertService.ts": {
-    "mtime": 1794175454.308001,
-    "ast_hash": "2542b23eae9d069853ef5f720053b851",
+    "mtime": 1797028436.7616985,
+    "ast_hash": "459c0120a36c4571150dc53806894ddc",
     "semantic_hash": ""
   },
   "backend/src/sockets/doctorSocketHandler.ts": {
@@ -2660,8 +2655,8 @@
     "semantic_hash": ""
   },
   "backend/tests/integration/analytics.integration.test.ts": {
-    "mtime": 1785106956.699678,
-    "ast_hash": "ba8a5917058f47dbd5de8da5b5a590d1",
+    "mtime": 1797002987.7347243,
+    "ast_hash": "90fb9c3e78a88b1eb91bf26e1908e550",
     "semantic_hash": ""
   },
   "backend/tests/integration/api.test.ts": {
@@ -2790,8 +2785,8 @@
     "semantic_hash": ""
   },
   "backend/tests/load/k6-load-tests.js": {
-    "mtime": 1789080770.0516918,
-    "ast_hash": "0a3861ce9bc8052c153fe08222424617",
+    "mtime": 1796869409.9891193,
+    "ast_hash": "0223fd0f7fd54dcfcf12400d56855746",
     "semantic_hash": ""
   },
   "backend/tests/mutation/stryker.config.js": {
@@ -2800,8 +2795,8 @@
     "semantic_hash": ""
   },
   "backend/tests/performance/api-performance.perf.test.ts": {
-    "mtime": 1796638993.1815965,
-    "ast_hash": "70e4cb2496161408688731303f900536",
+    "mtime": 1797042129.765529,
+    "ast_hash": "4d8495905bb1807aceb0784e41de1eab",
     "semantic_hash": ""
   },
   "backend/tests/performance/concurrency.perf.test.ts": {
@@ -3635,8 +3630,8 @@
     "semantic_hash": ""
   },
   "mobile/medical-app/capacitor.config.ts": {
-    "mtime": 1790992119.7787824,
-    "ast_hash": "14c7df24739c75c73f33acf3219f9c9e",
+    "mtime": 1796664340.7031035,
+    "ast_hash": "b9de081638264581b561a9f237986031",
     "semantic_hash": ""
   },
   "mobile/medical-app/components.json": {
@@ -4410,8 +4405,8 @@
     "semantic_hash": ""
   },
   "mobile/medical-app/package.json": {
-    "mtime": 1794099838.692877,
-    "ast_hash": "b8e6e310d38d1f5b19b31fcb6075f63a",
+    "mtime": 1796664819.3218694,
+    "ast_hash": "94c8eb8851abce5d550600fbbeddec8c",
     "semantic_hash": ""
   },
   "mobile/medical-app/postcss.config.mjs": {
@@ -4535,8 +4530,8 @@
     "semantic_hash": ""
   },
   "mobile/package.json": {
-    "mtime": 1792648207.3915882,
-    "ast_hash": "13cd3a2fd5888712f35485a6d569e45a",
+    "mtime": 1796665084.1091163,
+    "ast_hash": "604ba1a3df250bccb20d9a62fd0a42bc",
     "semantic_hash": ""
   },
   "mobile/scripts/coverage-report.js": {
@@ -4660,8 +4655,8 @@
     "semantic_hash": ""
   },
   "web/cypress/e2e/analytics.cy.js": {
-    "mtime": 1795832121.946515,
-    "ast_hash": "3f67db690a7eafd6937c19d304a41ab2",
+    "mtime": 1797088549.6206915,
+    "ast_hash": "cf543112632ce547c50a3bd39c08ea70",
     "semantic_hash": ""
   },
   "web/cypress/e2e/authentication.cy.js": {
@@ -4725,8 +4720,8 @@
     "semantic_hash": ""
   },
   "web/package.json": {
-    "mtime": 1795135766.5336156,
-    "ast_hash": "b9bb40bcb3fdc42627dc508d1b88df5d",
+    "mtime": 1797086342.5143573,
+    "ast_hash": "e54f00a6e57eb9f4aaa9101754134fa8",
     "semantic_hash": ""
   },
   "web/public/manifest.json": {
@@ -4745,7 +4740,7 @@
     "semantic_hash": ""
   },
   "web/src/components/AnalyticsDashboard.js": {
-    "mtime": 1794175454.310331,
+    "mtime": 1797086693.0494916,
     "ast_hash": "7cd33f61b7f46c679455e1d7534aabe6",
     "semantic_hash": ""
   },
@@ -4785,8 +4780,8 @@
     "semantic_hash": ""
   },
   "web/src/components/EducationalContentManagement.js": {
-    "mtime": 1790446292.8932261,
-    "ast_hash": "b7827e682bb856fa7e0d18e47fc325b7",
+    "mtime": 1796920222.0604277,
+    "ast_hash": "c12e0dea2960489442c436f6b97eae2a",
     "semantic_hash": ""
   },
   "web/src/components/EpidemiologicalHeatmap.js": {
@@ -5040,8 +5035,8 @@
     "semantic_hash": ""
   },
   "web/src/components/__tests__/ThemeProvider.test.js": {
-    "mtime": 1792808387.715928,
-    "ast_hash": "e9cad33c01fa0458c6ca0aad05be18d3",
+    "mtime": 1797000887.4978383,
+    "ast_hash": "31444c98755f2c4891c632e933e53a7b",
     "semantic_hash": ""
   },
   "web/src/components/__tests__/ThemeToggle.test.js": {
@@ -5150,8 +5145,8 @@
     "semantic_hash": ""
   },
   "web/src/pages/PatientMonitoringPage.js": {
-    "mtime": 1793262691.843974,
-    "ast_hash": "6ab65d5461cef1b9aaf8b2904479c629",
+    "mtime": 1797040143.5041575,
+    "ast_hash": "e9689b97879c141c2da96f590d1ddb30",
     "semantic_hash": ""
   },
   "web/src/pages/PrescriptionsPage.js": {
@@ -5175,8 +5170,8 @@
     "semantic_hash": ""
   },
   "web/src/pages/__tests__/ClinicalPages.test.js": {
-    "mtime": 1793139908.2637167,
-    "ast_hash": "fafad16cd33f1d7fa8d4c7e130a02249",
+    "mtime": 1797039771.8492177,
+    "ast_hash": "e28230dab5451d898f27c22e85c3091e",
     "semantic_hash": ""
   },
   "web/src/pages/__tests__/Dashboard.test.js": {
@@ -5220,8 +5215,8 @@
     "semantic_hash": ""
   },
   "web/src/services/__tests__/i18nService.test.js": {
-    "mtime": 1792809844.5706208,
-    "ast_hash": "7fa1fb4fc425a394b5701e516f0a5198",
+    "mtime": 1797001130.252075,
+    "ast_hash": "d4541b44a98e048a7a4a1f58ca00c5f3",
     "semantic_hash": ""
   },
   "web/src/services/i18nService.js": {
@@ -5375,8 +5370,8 @@
     "semantic_hash": ""
   },
   "web/src/utils/__tests__/apiBase.test.js": {
-    "mtime": 1789860772.596038,
-    "ast_hash": "854992a5d32ee86d8b529628f652ed4c",
+    "mtime": 1797000859.714555,
+    "ast_hash": "5138f5731b315a87ed01ef0d0bb1caa2",
     "semantic_hash": ""
   },
   "web/src/utils/__tests__/cspEnforcer.test.js": {
@@ -5405,8 +5400,8 @@
     "semantic_hash": ""
   },
   "web/src/utils/apiBase.js": {
-    "mtime": 1790989962.603209,
-    "ast_hash": "a18fee974ec13effb8a9cf0a04377dec",
+    "mtime": 1796664336.2693903,
+    "ast_hash": "03d708b0b13ffb33279b94c931077eb5",
     "semantic_hash": ""
   },
   "web/src/utils/cspEnforcer.js": {
@@ -6625,8 +6620,8 @@
     "semantic_hash": ""
   },
   "Documentation/Diagramas/DIAGRAMAS_MERMAID.md": {
-    "mtime": 1794111911.2254,
-    "ast_hash": "b95cdd5e2efa5b3f42caaa7a5d116240",
+    "mtime": 1797088284.0941985,
+    "ast_hash": "9ea001b62febe2852a5a034ec44cb512",
     "semantic_hash": ""
   },
   "Documentation/ENCUESTA_VALIDACION.md": {
@@ -6930,8 +6925,8 @@
     "semantic_hash": ""
   },
   "docker-compose.dev.yml": {
-    "mtime": 1794071921.7448943,
-    "ast_hash": "d683f6501d12695b13030a09f553dcc4",
+    "mtime": 1796664337.599766,
+    "ast_hash": "c0b7e8e574610ee82d4d36a80e81a3b7",
     "semantic_hash": ""
   },
   "docker-compose.prod.yml": {
@@ -7755,18 +7750,18 @@
     "semantic_hash": ""
   },
   "Documentation/Diagramas/Diagrama de Base de Datos - MongoDB.png": {
-    "mtime": 1788273893.8054361,
-    "ast_hash": "96a7f7ef7768266f602e175ce18a7a68",
+    "mtime": 1797088324.3330472,
+    "ast_hash": "0320775f565de710d1de4f158001728a",
     "semantic_hash": ""
   },
   "Documentation/Diagramas/Diagrama de Clases (Dominio Backend).png": {
-    "mtime": 1785106956.601738,
-    "ast_hash": "2b63f607e1fb8e2374e3d987921ec0ec",
+    "mtime": 1797088307.8082616,
+    "ast_hash": "b1a125027747d27f869a94ea73d7a34f",
     "semantic_hash": ""
   },
   "Documentation/Diagramas/Diagrama de Flujo - Autenticaci\u00f3n y Autorizaci\u00f3n.png": {
-    "mtime": 1785106956.6034865,
-    "ast_hash": "fd437ecde7fc6ede759786ee3a96793d",
+    "mtime": 1797086591.7105782,
+    "ast_hash": "8a206e794f0c325bc5133c45e5272db2",
     "semantic_hash": ""
   },
   "Documentation/Diagramas/Diagrama de Flujo - Chatbot M\u00e9dico con ML.png": {
@@ -7995,8 +7990,8 @@
     "semantic_hash": ""
   },
   "Documentation/informes/Informe_Ejecutivo_RespiCare.md": {
-    "mtime": 1789782520.4567742,
-    "ast_hash": "010e4fd669f76434073f2dc60a90693d",
+    "mtime": 1797042397.5566034,
+    "ast_hash": "093301804f2c53b587fbad766dcdc53f",
     "semantic_hash": ""
   },
   "backend/openapi/institutional-api.yaml": {
@@ -8120,8 +8115,8 @@
     "semantic_hash": ""
   },
   "Documentation/DOCUMENTO_CONFIGURACION_AMBIENTES_DESPLIEGUE.md": {
-    "mtime": 1792860415.6921263,
-    "ast_hash": "b79994fe8b290a3a103b06c69c899c08",
+    "mtime": 1797042397.4120831,
+    "ast_hash": "f4f39c50094ae16f29facf60da4ea9e7",
     "semantic_hash": ""
   },
   "Documentation/PLAN_DE_DESPLIEGUE.md": {
@@ -8140,8 +8135,8 @@
     "semantic_hash": ""
   },
   "Documentation/Diagramas/arquitectura-respicare-produccion.png": {
-    "mtime": 1792860195.4949243,
-    "ast_hash": "6cc0b75fddf1693493f2ce729cb394e1",
+    "mtime": 1797086538.6985455,
+    "ast_hash": "e5e400ced4a17b2124fc2650a0acebe3",
     "semantic_hash": ""
   },
   "web/src/components/__tests__/AppointmentCalendar.patient.test.js": {
@@ -8170,8 +8165,8 @@
     "semantic_hash": ""
   },
   "Documentation/laboratorios/Lab02_Plan_de_Pruebas_RespiCare.md": {
-    "mtime": 1795883948.9481819,
-    "ast_hash": "b3202adc8640f8284cae8276eeb5f7a0",
+    "mtime": 1797089778.1966007,
+    "ast_hash": "f5c7fdae3eff9dd89af3e220e17e35f9",
     "semantic_hash": ""
   },
   "docs/testing/GUIA_QA_EJECUCION_CLI.md": {
@@ -8255,8 +8250,8 @@
     "semantic_hash": ""
   },
   "web/src/components/AIAnalysisReview.js": {
-    "mtime": 1795226770.8492954,
-    "ast_hash": "981a2c891edde01a41174dfa300fb94f",
+    "mtime": 1796919871.635708,
+    "ast_hash": "21e3383e9ee534d6839c4f817ca3ee02",
     "semantic_hash": ""
   },
   "web/src/pages/DoctorReviewPage.js": {
@@ -8315,8 +8310,8 @@
     "semantic_hash": ""
   },
   "web/cypress/e2e/symptom-analyzer-ml-analyze.cy.js": {
-    "mtime": 1795878990.7761195,
-    "ast_hash": "477d6abf087f6b1294a3bf15f73a537b",
+    "mtime": 1797042399.0050256,
+    "ast_hash": "a1a708f2529576d3d33a35a7a6181449",
     "semantic_hash": ""
   },
   "web/cypress/e2e/symptom-analyzer-ml-analyze.demo.cy.js": {
@@ -8325,8 +8320,8 @@
     "semantic_hash": ""
   },
   "Documentation/laboratorios/Lab03_Plan_Mantenimiento_Software_RespiCare.md": {
-    "mtime": 1795886458.075926,
-    "ast_hash": "5e328f8cffeadd13ac820ef73ace217f",
+    "mtime": 1797035179.9964736,
+    "ast_hash": "bd3565d9080ec21dc7e2eb55175e9ddc",
     "semantic_hash": ""
   },
   "Documentation/laboratorios/RESUMEN_SESION_CP-002-01_Exposicion.md": {
@@ -8340,13 +8335,98 @@
     "semantic_hash": ""
   },
   "Documentation/laboratorios/Lab03_Plan_Mantenimiento_Software_RespiCare.pdf": {
-    "mtime": 1795887075.310911,
-    "ast_hash": "c0b9f341640008b5e393bb5296ddf191",
+    "mtime": 1797036456.245857,
+    "ast_hash": "623635033ceb92b1166bfdba2406649c",
     "semantic_hash": ""
   },
   "web/cypress/fixtures/map-tile.png": {
     "mtime": 1795833379.182309,
     "ast_hash": "a8c20784631765bb657616a6edc51f34",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/data/test_disease_parser.py": {
+    "mtime": 1797038410.6503901,
+    "ast_hash": "5d329f374d8be45afa5c958e1e4b29e3",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/medical_history_processor/test_processor.py": {
+    "mtime": 1796871901.895664,
+    "ast_hash": "0227010a85d1f18e724915b720c85fb0",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/ml_models/test_auto_retraining_coverage.py": {
+    "mtime": 1796871029.053733,
+    "ast_hash": "4145c40edced5b9a837d149073e26d56",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/ml_models/test_hybrid_system.py": {
+    "mtime": 1796871623.8625216,
+    "ast_hash": "62ef6db40de39fd5a62b93177beb7ec0",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/ml_models/test_image_classifier.py": {
+    "mtime": 1797039394.063352,
+    "ast_hash": "9f924fbec7ed593e4f5f52753d654d54",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/ml_models/test_medical_bert.py": {
+    "mtime": 1797039242.3028781,
+    "ast_hash": "659cccb3beba2ac0923fc6c2174b09fc",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/ml_models/test_time_series_predictor.py": {
+    "mtime": 1797038945.624449,
+    "ast_hash": "b424184bc77f90629d4c3e6629990ee2",
+    "semantic_hash": ""
+  },
+  "ai-services/tests/models/test_model_manager.py": {
+    "mtime": 1797038731.037843,
+    "ast_hash": "ccb93295d8885054d5f7c52fd85da251",
+    "semantic_hash": ""
+  },
+  "backend/tests/integration/chatConversations.integration.test.ts": {
+    "mtime": 1797003162.6180842,
+    "ast_hash": "38e33937b0c2275f5e8db971ce4bac9a",
+    "semantic_hash": ""
+  },
+  "web/src/components/__tests__/AIAnalysisReview.test.js": {
+    "mtime": 1796919827.416479,
+    "ast_hash": "2be997a64eff6aa4cf78e3df0465fd0a",
+    "semantic_hash": ""
+  },
+  "web/src/components/__tests__/EducationalContentManagement.test.js": {
+    "mtime": 1796920176.5426998,
+    "ast_hash": "51d941641b26ab70fd41940bca91038a",
+    "semantic_hash": ""
+  },
+  "web/src/pages/__tests__/DoctorReviewPage.test.js": {
+    "mtime": 1796920315.113039,
+    "ast_hash": "41e9e78898e39702fdadd1ffa636679c",
+    "semantic_hash": ""
+  },
+  "web/src/pages/__tests__/EducationalContentPage.test.js": {
+    "mtime": 1796920477.4965093,
+    "ast_hash": "a020d31f1af80d0d4d24dc8f8efeee2d",
+    "semantic_hash": ""
+  },
+  "web/src/pages/__tests__/PatientMonitoringPage.test.js": {
+    "mtime": 1797039869.250837,
+    "ast_hash": "d7dd6e5c2939fd6f1f2c0bb08b5f7014",
+    "semantic_hash": ""
+  },
+  "Documentation/BAT_Pruebas_Aceptacion_Negocio.md": {
+    "mtime": 1796867565.4016397,
+    "ast_hash": "dafd91bbffce0245bb2c51f5e3d76bd6",
+    "semantic_hash": ""
+  },
+  "Documentation/UAT_Pruebas_Aceptacion_Usuario.md": {
+    "mtime": 1796867492.3713937,
+    "ast_hash": "af1eea4226e6fcd4a25b601c6c5b7f92",
+    "semantic_hash": ""
+  },
+  "Documentation/Diagramas/Diagrama de Clases - RespiCare.png": {
+    "mtime": 1797088302.5417728,
+    "ast_hash": "b1a125027747d27f869a94ea73d7a34f",
     "semantic_hash": ""
   }
 }
