@@ -1,0 +1,124 @@
+@startuml ER Logico - RespiCare
+
+!theme plain
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam roundcorner 10
+skinparam shadowing false
+skinparam entity {
+    BackgroundColor #E8F4F8
+    BorderColor #2C3E50
+    FontSize 11
+}
+
+left to right direction
+
+title RespiCare - Diagrama Entidad-Relacion Logico\n(Modelo conceptual, sin tipos de dato ni detalles de implementacion)
+
+entity "USUARIO" as usuario {
+  nombre
+  email
+  rol (paciente, doctor, admin)
+  telefono
+  activo
+}
+
+entity "HISTORIA_CLINICA" as historia {
+  paciente
+  doctor
+  sintomas
+  diagnostico
+  fecha
+  ubicacion
+}
+
+entity "ANALISIS_IA" as analisis_ia {
+  historia_clinica
+  sintomas
+  posibles_diagnosticos
+  nivel_urgencia
+  confianza
+}
+
+entity "CITA" as cita {
+  paciente
+  doctor
+  fecha_programada
+  estado
+  recordatorio
+}
+
+entity "PRESCRIPCION" as prescripcion {
+  paciente
+  doctor
+  diagnostico
+  medicamentos
+  estado_validacion
+}
+
+entity "ALERTA" as alerta {
+  usuario_destino
+  paciente_relacionado
+  categoria
+  prioridad
+  estado
+}
+
+entity "REPORTE_SINTOMAS" as reporte_sintomas {
+  paciente (opcional)
+  sintomas
+  severidad
+  ubicacion
+  estado
+}
+
+entity "CONVERSACION_CHAT" as conversacion {
+  usuario (opcional)
+  mensajes
+  resumen_diagnosticos
+  estado
+}
+
+entity "DATO_WEARABLE" as wearable {
+  paciente
+  frecuencia_cardiaca
+  saturacion_oxigeno
+  pasos
+  fuente
+}
+
+entity "REPORTE_AUTOMATICO" as reporte_auto {
+  tipo_reporte
+  periodo
+  metricas
+  estado
+}
+
+entity "REGISTRO_CONSENTIMIENTO" as consentimiento {
+  usuario
+  version
+  fecha
+}
+
+entity "REGISTRO_AUDITORIA" as auditoria {
+  usuario (opcional)
+  metodo
+  ruta
+  codigo_estado
+}
+
+usuario ||--o{ historia : "doctor crea para paciente"
+historia |o--o| analisis_ia : "genera"
+usuario ||--o{ cita : "paciente/doctor programa"
+usuario ||--o{ alerta : "recibe"
+usuario ||--o{ prescripcion : "doctor prescribe a paciente"
+usuario ||--o{ conversacion : "participa"
+usuario ||--o{ reporte_sintomas : "reporta (opcional)"
+usuario ||--o{ wearable : "genera datos"
+usuario ||--o{ auditoria : "genera logs"
+usuario ||--o{ consentimiento : "consiente"
+usuario ||--o{ reporte_auto : "admin genera"
+historia }o--o{ cita : "puede estar relacionada"
+cita ||--o{ prescripcion : "puede resultar en"
+
+@enduml

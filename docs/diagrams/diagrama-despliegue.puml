@@ -1,0 +1,56 @@
+@startuml Diagrama de Despliegue - RespiCare
+
+!theme plain
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam componentStyle rectangle
+skinparam node {
+  BackgroundColor #F5F7FA
+  BorderColor #34495E
+}
+skinparam database {
+  BackgroundColor #E8F6EF
+  BorderColor #1E8449
+}
+skinparam component {
+  BackgroundColor #EAF2FB
+  BorderColor #2E6DA4
+}
+skinparam cloud {
+  BackgroundColor #FEF9E7
+  BorderColor #B7950B
+}
+
+title Diagrama de Despliegue - RespiCare (SAD 8.1, Docker Compose)
+
+cloud "Internet" as internet
+
+node "Dispositivo movil Android" as mobile {
+  component "App Movil\n(APK generado con Capacitor)" as app
+}
+
+node "Servidor (Docker Compose)" as vm {
+  component "nginx\nReverse Proxy / TLS\n:80 / :443" as nginx
+  component "web\nReact 19 (CRA)" as web
+  component "backend\nNode.js / TypeScript\nClean Architecture" as backend
+  component "ai-service\nPython / FastAPI\nML, CNN, SHAP" as ai
+  database "mongodb\nPersistencia clinica" as mongo
+  database "redis\nCache y sesiones" as redis
+}
+
+internet --> nginx
+mobile --> internet : "consume API REST"
+nginx --> web
+nginx --> backend
+backend --> ai
+backend --> mongo
+backend --> redis
+ai --> mongo
+
+note right of vm
+  Despliegue en servidores del MINSA
+  o en nube, segun SAD seccion 8.1
+end note
+
+@enduml

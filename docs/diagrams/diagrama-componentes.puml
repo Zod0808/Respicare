@@ -1,0 +1,62 @@
+@startuml Diagrama de Componentes - RespiCare
+
+!theme plain
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam componentStyle rectangle
+skinparam component {
+  BackgroundColor #EAF2FB
+  BorderColor #2E6DA4
+}
+skinparam database {
+  BackgroundColor #E8F6EF
+  BorderColor #1E8449
+}
+skinparam package {
+  BackgroundColor #FDFEFE
+  BorderColor #566573
+}
+
+title Arquitectura de Componentes - RespiCare (Vista de Implementacion, SAD 9.1)
+
+package "Frontend (React 19 / Capacitor)" {
+  component "Capa de UI" as ui
+  component "Cliente de API\n(interceptores de autenticacion)" as apiclient
+  component "Enrutamiento\n(react-router-dom)" as router
+}
+
+package "Backend (Node.js / TypeScript - Clean Architecture)" {
+  component "Modulo de Autenticacion\n(JWT, sesiones, roles)" as auth
+  component "AIIntegrationService\n(Circuit Breaker)" as aiintegration
+  component "Motor de Alertas y Reportes\n(EmergencyService)" as alertengine
+  component "Repositorios\n(patron Repository)" as repos
+}
+
+package "Servicio de IA (Python / FastAPI)" {
+  component "Modelos de Clasificacion\n(Random Forest, XGBoost, MLP)" as mlmodels
+  component "CNN\n(analisis espectral de audio)" as cnn
+  component "MedicalValidationRules" as validation
+  component "Explicabilidad (SHAP)" as shap
+}
+
+package "Acceso a Datos" {
+  database "MongoDB" as mongo
+  database "Redis\n(cache / sesiones)" as redis
+}
+
+ui --> apiclient
+apiclient --> router
+apiclient --> auth : "HTTPS / JWT"
+auth --> aiintegration
+aiintegration --> mlmodels
+aiintegration --> cnn
+mlmodels --> validation
+cnn --> validation
+validation --> shap
+alertengine --> repos
+auth --> repos
+repos --> mongo
+auth --> redis : "sesiones"
+
+@enduml
