@@ -1,5 +1,9 @@
 /**
- * Script para actualizar .env.local con la URL del túnel
+ * Nombre de Objeto: update-env-from-tunnel
+ * Fecha de Creación: 2026-04-25
+ * Propietario: Cesar Fabian Chavez Linares
+ * Requerimiento: Transversal/Infraestructura - utilidades de configuración de entorno de la app móvil
+ * Descripción: Script para actualizar .env.local con la URL del túnel.
  * Uso: node scripts/update-env-from-tunnel.js <tipo> <url>
  * Ejemplo: node scripts/update-env-from-tunnel.js ngrok https://abc123.ngrok.io
  */

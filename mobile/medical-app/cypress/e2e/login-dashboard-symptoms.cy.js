@@ -1,7 +1,13 @@
-// E2E — RespiCare Mobile (CP-018)
-// Flujo: login -> dashboard -> análisis de síntomas.
-// Ejercita la capa web del híbrido Capacitor (misma UI del WebView nativo)
-// contra un `next dev` real, interceptando las llamadas al backend.
+/**
+ * Nombre de Objeto: login-dashboard-symptoms.cy
+ * Fecha de Creación: 2026-09-12
+ * Propietario: Cesar Fabian Chavez Linares
+ * Requerimiento: RNF-012 - Cobertura de pruebas (calidad verificable del código)
+ * Descripción: E2E — RespiCare Mobile (CP-018).
+ * Flujo: login -> dashboard -> análisis de síntomas.
+ * Ejercita la capa web del híbrido Capacitor (misma UI del WebView nativo)
+ * contra un `next dev` real, interceptando las llamadas al backend.
+ */
 
 describe('Login -> Dashboard -> Análisis de síntomas', () => {
   const user = {

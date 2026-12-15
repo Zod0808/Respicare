@@ -1,9 +1,15 @@
-// E2E — RespiCare Mobile (CP-018)
-// Flujo: modo offline -> sincronización.
-// hooks/useNetworkStatus.ts usa @capacitor/network en nativo, pero en web
-// (navegador dentro del WebView / esta suite) cae al fallback de
-// window.addEventListener('online'|'offline', ...) + navigator.onLine,
-// por lo que la prueba simula la conectividad forzando esos mismos eventos.
+/**
+ * Nombre de Objeto: offline-sync.cy
+ * Fecha de Creación: 2026-09-12
+ * Propietario: Cesar Fabian Chavez Linares
+ * Requerimiento: RNF-012 - Cobertura de pruebas (calidad verificable del código)
+ * Descripción: E2E — RespiCare Mobile (CP-018).
+ * Flujo: modo offline -> sincronización.
+ * hooks/useNetworkStatus.ts usa @capacitor/network en nativo, pero en web
+ * (navegador dentro del WebView / esta suite) cae al fallback de
+ * window.addEventListener('online'|'offline', ...) + navigator.onLine,
+ * por lo que la prueba simula la conectividad forzando esos mismos eventos.
+ */
 
 describe('Modo offline -> sincronización', () => {
   const user = {

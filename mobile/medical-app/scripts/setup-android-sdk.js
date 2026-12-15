@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Script para configurar automáticamente la ubicación del Android SDK
+ * Nombre de Objeto: setup-android-sdk
+ * Fecha de Creación: 2026-04-25
+ * Propietario: Cesar Fabian Chavez Linares
+ * Requerimiento: Transversal/Infraestructura - utilidades de configuración de entorno de la app móvil
+ * Descripción: Script para configurar automáticamente la ubicación del Android SDK.
  */
 
 const fs = require('fs');

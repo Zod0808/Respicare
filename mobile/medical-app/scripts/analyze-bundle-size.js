@@ -1,6 +1,10 @@
 /**
- * Script para analizar el tamaño del bundle de la aplicación mobile
- * 
+ * Nombre de Objeto: analyze-bundle-size
+ * Fecha de Creación: 2026-04-25
+ * Propietario: Cesar Fabian Chavez Linares
+ * Requerimiento: Transversal/Infraestructura - utilidades de build y optimización de la app móvil
+ * Descripción: Script para analizar el tamaño del bundle de la aplicación mobile.
+ *
  * Analiza:
  * - Tamaño total del bundle
  * - Tamaño de cada chunk

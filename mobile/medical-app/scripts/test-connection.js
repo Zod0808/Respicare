@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Script para verificar la conexión con el backend y servicios de IA
+ * Nombre de Objeto: test-connection
+ * Fecha de Creación: 2026-04-25
+ * Propietario: Cesar Fabian Chavez Linares
+ * Requerimiento: Transversal/Infraestructura - utilidades de diagnóstico de conectividad de la app móvil
+ * Descripción: Script para verificar la conexión con el backend y servicios de IA.
  */
 
 const http = require('http');
