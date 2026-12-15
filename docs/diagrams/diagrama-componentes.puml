@@ -20,16 +20,21 @@ skinparam package {
 
 title Arquitectura de Componentes - RespiCare (Vista de Implementacion, SAD 9.1)
 
-package "Frontend (React 19 / Capacitor)" {
+package "Frontend (React 19 / Capacitor 6)" {
   component "Capa de UI" as ui
   component "Cliente de API\n(interceptores de autenticacion)" as apiclient
   component "Enrutamiento\n(react-router-dom)" as router
+  component "Plugins nativos\n(BLE, Health Connect, HealthKit)" as nativeplugins
 }
 
 package "Backend (Node.js / TypeScript - Clean Architecture)" {
   component "Modulo de Autenticacion\n(JWT, sesiones, roles)" as auth
   component "AIIntegrationService\n(Circuit Breaker)" as aiintegration
-  component "Motor de Alertas y Reportes\n(EmergencyService)" as alertengine
+  component "Motor de Alertas y Reportes\n(EmergencyService,\nautomaticReportService)" as alertengine
+  component "Gestion clinica\n(appointment / prescription /\nreferral / lab Service)" as clinical
+  component "Interoperabilidad\n(fhirService, institutionalIntegration-\nService, smsService)" as interop
+  component "Wearables\n(wearableController,\nwearableAlertService)" as wearable
+  component "Cumplimiento y auditoria\n(consentService, dsrController,\nAuditLog)" as compliance
   component "Repositorios\n(patron Repository)" as repos
 }
 
@@ -38,6 +43,9 @@ package "Servicio de IA (Python / FastAPI)" {
   component "CNN\n(analisis espectral de audio)" as cnn
   component "MedicalValidationRules" as validation
   component "Explicabilidad (SHAP)" as shap
+  component "NLP\n(nlp_process)" as nlp
+  component "Federated Learning\n(fl_register)" as fl
+  component "Agente RL\n(get_rl_agent)" as rlagent
 }
 
 package "Acceso a Datos" {
@@ -47,14 +55,22 @@ package "Acceso a Datos" {
 
 ui --> apiclient
 apiclient --> router
+apiclient --> nativeplugins
 apiclient --> auth : "HTTPS / JWT"
 auth --> aiintegration
 aiintegration --> mlmodels
 aiintegration --> cnn
+aiintegration --> nlp
+aiintegration --> fl
+aiintegration --> rlagent
 mlmodels --> validation
 cnn --> validation
 validation --> shap
 alertengine --> repos
+clinical --> repos
+interop --> repos
+wearable --> repos
+compliance --> repos
 auth --> repos
 repos --> mongo
 auth --> redis : "sesiones"

@@ -22,35 +22,54 @@ skinparam cloud {
   BorderColor #B7950B
 }
 
-title Diagrama de Despliegue - RespiCare (SAD 8.1, Docker Compose)
+title Diagrama de Despliegue - RespiCare (SAD 8.1, topologia real de produccion)
 
 cloud "Internet" as internet
 
-node "Dispositivo movil Android" as mobile {
-  component "App Movil\n(APK generado con Capacitor)" as app
+node "Vercel\n(hosting estatico, autodeploy en push)" as vercel {
+  component "web\nReact 19 (CRA)" as web
 }
 
-node "Servidor (Docker Compose)" as vm {
-  component "nginx\nReverse Proxy / TLS\n:80 / :443" as nginx
-  component "web\nReact 19 (CRA)" as web
-  component "backend\nNode.js / TypeScript\nClean Architecture" as backend
-  component "ai-service\nPython / FastAPI\nML, CNN, SHAP" as ai
+node "Dispositivo movil Android" as mobile {
+  component "App Movil\n(APK generado con Capacitor 6)" as app
+}
+
+cloud "Cloudflare Tunnel\n(cloudflared, proceso a nivel de host,\nquick tunnel *.trycloudflare.com, URL efimera)" as tunnel
+
+node "VM de produccion (38.250.158.233 /\nrespicare.sytes.net)\nDocker Compose: docker-compose.vm.yml" as vm {
+  component "nginx\nReverse Proxy\n:80" as nginx
+  component "backend\nNode.js / TypeScript\nClean Architecture\n:3001" as backend
+  component "ai-services\nPython / FastAPI\nML, CNN, SHAP\n:8000" as ai
   database "mongodb\nPersistencia clinica" as mongo
   database "redis\nCache y sesiones" as redis
+  component "mongo-express /\nredis-commander\n(herramientas admin)" as adminTools
 }
 
-internet --> nginx
-mobile --> internet : "consume API REST"
-nginx --> web
+internet --> vercel : "HTTPS"
+internet --> tunnel
+tunnel --> nginx : "http://localhost:80\n(host de la VM)"
+mobile --> internet : "consume API REST\n(via dominio/IP o tunel)"
+web --> internet : "consume API REST\n(CORS: *.vercel.app)"
+internet ..> nginx : "acceso directo por IP\no DDNS (respicare.sytes.net)"
 nginx --> backend
+nginx --> ai
+nginx --> adminTools
 backend --> ai
 backend --> mongo
 backend --> redis
 ai --> mongo
 
 note right of vm
-  Despliegue en servidores del MINSA
-  o en nube, segun SAD seccion 8.1
+  nginx.vm.conf expone /api, /ai, /socket.io,
+  /mongo-express y /redis-commander.
+  El frontend web NO vive en este stack.
+end note
+
+note bottom of tunnel
+  Alternativa de exposicion publica a la IP/DDNS
+  directa. tunnel-manager.sh reescribe .env,
+  nginx.vm.conf y apiBase.js cuando la URL rota,
+  con commit+push automatico a la rama fabian.
 end note
 
 @enduml
