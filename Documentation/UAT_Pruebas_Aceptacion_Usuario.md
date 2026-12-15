@@ -64,6 +64,26 @@ Los escenarios 1–8 son los definidos en el Anexo D de `Lab02_Plan_de_Pruebas_R
 | 10. Dashboard ejecutivo | RF-010 | Administrador | | | | |
 | 11. Wearables | RF-014 | Paciente | | | | |
 
+### 3.5 Verificación técnica preliminar (smoke test técnico — NO es UAT, no sustituye la sección 3.4)
+
+Esta subsección registra una verificación técnica de los 11 flujos, ejecutada por el equipo de desarrollo directamente contra la API del sistema desplegado (no por un usuario final ni representante real, y sin guion de Cypress). Confirma que el flujo backend/IA responde correctamente; **no reemplaza la ejecución por representantes reales de la sección 3.4**, que sigue pendiente.
+
+| # Escenario | RF | Resultado técnico | Fecha | Observaciones técnicas |
+|---|---|---|---|---|
+| 1. Inicio de sesión | RF-001 | OK | 2026-12-15 | Login verificado para los 3 roles (paciente, médico, admin) |
+| 2. Diagnóstico IA | RF-002 | OK | 2026-12-15 | `POST /api/v1/symptom-analyzer/analyze` responde con clasificación real del servicio de IA |
+| 3. Escalamiento de emergencia | RF-004 | OK | 2026-12-15 | Endpoint de emergencias responde correctamente |
+| 4. Mapa de centros de salud | RF-012 | OK | 2026-12-15 | Solo el endpoint `/nearby` (con lat/long) está implementado; no existe un índice plano |
+| 5. Validación médica | RF-007 | OK | 2026-12-15 | Revisión de análisis IA (`/api/v1/ai-analysis/pending`) verificada |
+| 6. Control de acceso al historial | RF-008 | OK | 2026-12-15 | RBAC correcto: paciente sin permiso recibe 403 como se espera |
+| 7. Alertas | RF-009 | OK | 2026-12-15 | — |
+| 8. Contenido educativo | RF-011 | OK | 2026-12-15 | — |
+| 9. Chatbot clínico | RF-002 | OK | 2026-12-15 | `chat-conversations` responde en el mismo idioma con orientación relacionada al síntoma |
+| 10. Dashboard ejecutivo | RF-010 | OK con observación | 2026-12-15 | Se confirma el defecto conocido `CP-010-01`: `location.district` no existe en el esquema real, la distribución cae en "Desconocido" |
+| 11. Wearables | RF-014 | OK | 2026-12-15 | Vitales sincronizados visibles con marca de tiempo |
+
+**Hallazgo adicional (fuera de los 11 escenarios, pero descubierto en esta verificación):** el endpoint de exportación RGPD/DSR (`GET /api/v1/dsr/export/:userId`) devolvía error 500 para todo usuario, incluyendo administradores con permiso válido, por falta de la variable de entorno `ANONYMIZATION_SALT` en el stack Docker desplegado. Corregido y verificado (commit `0941d619`).
+
 ## 4. Evidencia complementaria ya recopilada (satisfacción, no sustituye la ejecución de escenarios)
 
 `Documentation/ENCUESTA_VALIDACION.md` ya recogió una encuesta real a **50 personas** (2026-06-15 a 2026-07-10, Google Forms autoadministrado), incluyendo personal de salud (rol SAL). Resultado: media de aceptación de **4,63/5** (sección 5.1), con el personal de salud validando el sistema "con puntaje máximo en aceptación, confianza en la IA y valoración general" (conclusión 8 de ese documento).
