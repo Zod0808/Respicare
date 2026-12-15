@@ -118,6 +118,7 @@ services:
       # Siempre define JWT_SECRET, FIELD_ENCRYPTION_KEY y JWT_REFRESH_SECRET en produccion via .env
       JWT_SECRET: ${JWT_SECRET:-dev-secret-key-change-in-production}
       FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:-Kyt8wribxKkJ++NfSPZW3d75TbZgWuefrOHbjdg31DM=}
+      ANONYMIZATION_SALT: ${ANONYMIZATION_SALT:-dev-anonymization-salt-change-in-production}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev-refresh-secret-change-in-production}
       JWT_EXPIRE: ${JWT_EXPIRE:-7d}
       JWT_REFRESH_EXPIRE: ${JWT_REFRESH_EXPIRE:-30d}

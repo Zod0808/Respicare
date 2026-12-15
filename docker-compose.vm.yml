@@ -83,6 +83,7 @@ services:
       PUSH_PROVIDER: none
       LOG_LEVEL: ${LOG_LEVEL:-info}
       FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY}
+      ANONYMIZATION_SALT: ${ANONYMIZATION_SALT}
     depends_on:
       mongodb:
         condition: service_healthy
