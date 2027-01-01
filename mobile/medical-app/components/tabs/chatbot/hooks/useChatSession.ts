@@ -72,7 +72,7 @@ export function useChatSession({ userId, isEmergencyMode, t, storage }: UseChatS
             userId: uid,
             userInfo: {
               name: (userId && 'Usuario') || 'Usuario de Emergencia',
-              email: 'chat@respicare.local',
+              email: 'chat@respicare.com',
               role: 'patient',
               isEmergency: isEmergencyMode,
             },

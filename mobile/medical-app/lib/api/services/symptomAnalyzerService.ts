@@ -83,7 +83,8 @@ export class SymptomAnalyzerService {
         })),
         context: request.context,
         metadata: request.metadata,
-        patientId: request.patientId,
+        // Nota: no enviar patientId: el backend lo toma de req.user._id y
+        // checkExactBody rechaza campos no declarados en el validador de la ruta.
         location: request.location,
       }
     )

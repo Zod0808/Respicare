@@ -95,6 +95,15 @@ export class AuthService {
     )
     return Array.isArray(response) ? response : (response as any)?.data ?? []
   }
+
+  // GET /auth/users es solo-admin; /auth/doctors está abierto a cualquier
+  // usuario autenticado (p. ej. pacientes eligiendo doctor para una cita).
+  async listDoctors(): Promise<Pick<User, '_id' | 'name'>[]> {
+    const response = await apiClient.get<{ data: Pick<User, '_id' | 'name'>[] }>(
+      API_ENDPOINTS.auth.doctors
+    )
+    return Array.isArray(response) ? response : (response as any)?.data ?? []
+  }
 }
 
 export const authService = new AuthService()

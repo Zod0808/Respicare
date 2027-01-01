@@ -84,6 +84,9 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY}
       ANONYMIZATION_SALT: ${ANONYMIZATION_SALT}
+      # Sin EMERGENCY_SERVICE_API_URL/KEY configurados, el servicio opera en modo
+      # simulado (dispatchToEmergencyService -> createSimulatedResponse).
+      EMERGENCY_SERVICE_ENABLED: ${EMERGENCY_SERVICE_ENABLED:-true}
     depends_on:
       mongodb:
         condition: service_healthy

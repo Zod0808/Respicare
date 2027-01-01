@@ -77,13 +77,14 @@ export interface MedicalHistory {
 export interface SymptomAnalysisRequest {
   symptoms: Array<{
     symptom: string
-    /** UI severity levels sent to AI service (not stored in backend) */
+    /** UI severity levels; symptomAnalyzerService las mapea a mild|moderate|severe */
     severity: 'low' | 'moderate' | 'high' | 'severe'
     duration: string // e.g. "2-3 días", "1 semana"
   }>
   context?: string
   metadata?: Record<string, any>
-  patientId?: string
+  // Nota: patientId NO va aquí: el backend lo toma de req.user._id y
+  // checkExactBody rechaza campos no declarados en el validador de la ruta.
   location?: {
     district: string
     city: string

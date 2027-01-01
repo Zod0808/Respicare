@@ -15,15 +15,20 @@ export interface Emergency {
   _id: string
   patientId: string
   reportedBy: string
-  type: 'respiratory_distress' | 'chest_pain' | 'unconscious' | 'severe_allergic' | 'other'
+  // GET /emergencies devuelve registros de despacho en memoria, no el shape
+  // de la petición original: usan emergencyType/chiefComplaint en vez de
+  // type/description, y status es del dispatch ('dispatched', etc).
+  type?: 'respiratory_distress' | 'chest_pain' | 'unconscious' | 'severe_allergic' | 'other'
+  emergencyType?: 'respiratory_distress' | 'chest_pain' | 'unconscious' | 'severe_allergic' | 'other'
   severity: 'critical' | 'high' | 'medium'
-  description: string
+  description?: string
+  chiefComplaint?: string
   location?: {
     latitude: number
     longitude: number
     address?: string
   }
-  status: 'active' | 'responding' | 'resolved' | 'cancelled'
+  status: 'active' | 'responding' | 'resolved' | 'cancelled' | 'dispatched' | 'in_transit' | 'on_scene' | 'completed'
   assignedTo?: string
   responseTime?: number // minutos
   resolvedAt?: string

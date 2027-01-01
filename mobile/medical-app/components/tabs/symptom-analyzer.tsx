@@ -184,8 +184,9 @@ export function SymptomAnalyzer({ t, setCurrentView }: SymptomAnalyzerProps) {
         metadata: {
           source: 'mobile_app',
           emergency_mode: isEmergencyMode
-        },
-        patientId: user?._id
+        }
+        // Nota: patientId NO se envía: el backend lo toma de req.user._id y
+        // checkExactBody rechaza cualquier campo no declarado en el validador.
       }
 
       const result = await symptomAnalyzerService.analyze(request)

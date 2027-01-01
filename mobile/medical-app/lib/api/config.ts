@@ -56,6 +56,7 @@ export const API_ENDPOINTS = {
     profile: buildEndpoint('/auth/profile'),
     changePassword: buildEndpoint('/auth/change-password'),
     users: buildEndpoint('/auth/users'),
+    doctors: buildEndpoint('/auth/doctors'),
   },
   
   // Pacientes (búsqueda por doctor)

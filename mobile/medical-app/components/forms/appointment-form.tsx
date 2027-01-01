@@ -97,14 +97,14 @@ export function AppointmentForm({
   )
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSaving, setIsSaving] = useState(false)
-  const [doctors, setDoctors] = useState<Array<{ _id: string; name: string; email: string }>>([])
+  const [doctors, setDoctors] = useState<Array<{ _id: string; name: string }>>([])
   const [isLoadingDoctors, setIsLoadingDoctors] = useState(false)
 
   useEffect(() => {
     setIsLoadingDoctors(true)
-    authService.listByRole('doctor')
+    authService.listDoctors()
       .then((list) => {
-        setDoctors(list.map(d => ({ _id: d._id, name: d.name, email: d.email })))
+        setDoctors(list)
         if (!doctorId && list.length > 0) setDoctorId(list[0]._id)
       })
       .catch(() => setDoctors([]))

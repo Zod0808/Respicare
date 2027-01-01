@@ -40,11 +40,15 @@ const EMERGENCY_TYPES: { value: Emergency['type']; label: string; icon: string }
   { value: 'other',                label: 'Otra Emergencia',         icon: '🚨' },
 ]
 
-const STATUS_CONFIG: Record<Emergency['status'], { label: string; color: string }> = {
-  active:     { label: 'Activa',     color: 'bg-red-100 text-red-700' },
-  responding: { label: 'Respondiendo', color: 'bg-orange-100 text-orange-700' },
-  resolved:   { label: 'Resuelta',   color: 'bg-green-100 text-green-700' },
-  cancelled:  { label: 'Cancelada',  color: 'bg-gray-100 text-gray-600' },
+const STATUS_CONFIG: Partial<Record<Emergency['status'], { label: string; color: string }>> = {
+  active:      { label: 'Activa',       color: 'bg-red-100 text-red-700' },
+  dispatched:  { label: 'Despachada',   color: 'bg-orange-100 text-orange-700' },
+  in_transit:  { label: 'En camino',    color: 'bg-orange-100 text-orange-700' },
+  on_scene:    { label: 'En el lugar',  color: 'bg-blue-100 text-blue-700' },
+  responding:  { label: 'Respondiendo', color: 'bg-orange-100 text-orange-700' },
+  resolved:    { label: 'Resuelta',     color: 'bg-green-100 text-green-700' },
+  completed:   { label: 'Completada',   color: 'bg-green-100 text-green-700' },
+  cancelled:   { label: 'Cancelada',    color: 'bg-gray-100 text-gray-600' },
 }
 
 const HEALTH_CENTER_TYPE_LABELS: Record<HealthCenter['type'], string> = {
@@ -117,6 +121,8 @@ export function EmergencyView({ t: _t }: EmergencyViewProps) {
     if (phone.trim() && !/^[\d\s+\-().]{7,20}$/.test(phone.trim())) {
       toast.error("Ingresa un número de teléfono válido"); return
     }
+    // El backend requiere coordenadas GPS para poder despachar ayuda.
+    if (!location) { toast.error("Comparte tu ubicación para reportar la emergencia"); return }
 
     setIsSubmitting(true)
     try {
@@ -238,7 +244,7 @@ export function EmergencyView({ t: _t }: EmergencyViewProps) {
         <div className="flex items-center gap-3">
           <ModernButton variant="ghost" size="sm" onClick={getLocation} disabled={isGettingLocation}>
             {isGettingLocation ? <Loader2 className="w-4 h-4 animate-spin mr-1" /> : <MapPin className="w-4 h-4 mr-1" />}
-            {location ? 'Ubicación obtenida ✓' : 'Compartir ubicación'}
+            {location ? 'Ubicación obtenida ✓' : 'Compartir ubicación *'}
           </ModernButton>
           {location && <span className="text-xs text-green-600">📍 {location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}</span>}
         </div>
@@ -343,15 +349,15 @@ export function EmergencyView({ t: _t }: EmergencyViewProps) {
         ) : (
           <div className="space-y-3">
             {history.map(em => {
-              const sc = STATUS_CONFIG[em.status]
-              const et = EMERGENCY_TYPES.find(t => t.value === em.type)
+              const sc = STATUS_CONFIG[em.status] ?? { label: em.status, color: 'bg-gray-100 text-gray-700' }
+              const et = EMERGENCY_TYPES.find(t => t.value === (em.type ?? em.emergencyType))
               return (
                 <ModernCard key={em._id} className="p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold dark:text-white">{et?.icon} {et?.label}</span>
                     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${sc.color}`}>{sc.label}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground line-clamp-2">{em.description}</p>
+                  <p className="text-sm text-muted-foreground line-clamp-2">{em.description ?? em.chiefComplaint}</p>
                   <p className="text-xs text-muted-foreground">{format(new Date(em.createdAt), "PPP 'a las' HH:mm", { locale: es })}</p>
                 </ModernCard>
               )
